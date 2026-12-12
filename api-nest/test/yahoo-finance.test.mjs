@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createApp } from '../dist/app.js';
+
+test('Yahoo Finance serves three markets with local currencies and trading-session dates', async (t) => {
+  const fixtures = new Map([
+    ['AAPL', ['USD', 'America/New_York', 'US']],
+    ['SAP.DE', ['EUR', 'Europe/Berlin', 'Europe']],
+    ['RELIANCE.NS', ['INR', 'Asia/Kolkata', 'India']],
+  ]);
+  const originalFetch = globalThis.fetch;
+  const previousKey = process.env.TWELVE_DATA_API_KEY;
+  const previousSymbols = process.env.SYMBOLS;
+  delete process.env.TWELVE_DATA_API_KEY;
+  process.env.SYMBOLS = [...fixtures.keys()].join(',');
+  t.after(() => {
+    globalThis.fetch = originalFetch;
+    if (previousKey !== undefined) process.env.TWELVE_DATA_API_KEY = previousKey;
+    if (previousSymbols === undefined) delete process.env.SYMBOLS;
+    else process.env.SYMBOLS = previousSymbols;
+  });
+
+  const last = Date.parse('2025-12-15T17:00:00Z') / 1000;
+  let unavailable;
+  globalThis.fetch = async (input) => {
+    const url = new URL(input);
+    assert.equal(url.origin, 'https://query1.finance.yahoo.com');
+    const symbol = url.pathname.split('/').at(-1);
+    const [currency, exchangeTimezoneName] = fixtures.get(symbol);
+    const interval = url.searchParams.get('interval');
+    if (unavailable === symbol && interval === '1d') return new Response(null, { status: 503 });
+    return Response.json({ chart: { result: [{
+      meta: { symbol, currency, exchangeTimezoneName, regularMarketPrice: 103, regularMarketTime: last },
+      timestamp: [last - 86400, last - 3600, last],
+      indicators: { quote: [{
+        open: [99, null, 102], high: [102, null, 104], low: [98, null, 101],
+        close: [100, null, 103], volume: [200, null, 300],
+      }] },
+    }] } });
+  };
+
+  const app = await createApp();
+  t.after(() => app.close());
+  await app.listen(0, '127.0.0.1');
+  const base = (await app.getUrl()) + '/api/v1/stocks';
+  unavailable = 'SAP.DE';
+  const unavailableList = await originalFetch(base);
+  assert.equal(unavailableList.status, 200);
+  assert.deepEqual((await unavailableList.json()).map(quote => quote.symbol), ['AAPL', 'RELIANCE.NS']);
+  assert.equal((await originalFetch(base + '?symbols=SAP.DE')).status, 502);
+  const quotes = await (await originalFetch(base + '?symbols=AAPL,RELIANCE.NS')).json();
+  assert.equal(quotes[0].change_percent, 3);
+  assert.equal(quotes[1].market, 'India');
+  assert.equal(quotes[1].currency, 'INR');
+
+  for (const [symbol] of fixtures) {
+    const response = await originalFetch(base + '/' + symbol + '/history?timeframe=1d');
+    assert.equal(response.status, 200);
+    const history = await response.json();
+    assert.equal(history.data.length, 1);
+    assert.equal(history.data[0].timestamp, '2025-12-15T17:00:00.000Z');
+  }
+  const daily = await originalFetch(base + '/RELIANCE.NS/history?timeframe=1m');
+  assert.equal(daily.status, 200);
+  assert.deepEqual((await daily.json()).data.map(row => row.timestamp), [
+    '2025-12-14T00:00:00.000Z', '2025-12-15T00:00:00.000Z',
+  ]);
+});

@@ -6,10 +6,10 @@ export async function fetchData<T>(path: string, signal: AbortSignal): Promise<T
   return response.json()
 }
 
-export const dollars = (value: number) => value.toLocaleString('en-US', {
-  style: 'currency', currency: 'USD', minimumFractionDigits: 2,
+export const money = (value: number, currency: string) => value.toLocaleString('en-US', {
+  style: 'currency', currency, minimumFractionDigits: 2,
 })
-export const compact = (value: number) => Intl.NumberFormat('en-US', {
+export const compact = (value: number | null) => value === null ? '—' : Intl.NumberFormat('en-US', {
   notation: 'compact', maximumFractionDigits: 1,
 }).format(value)
 export const signed = (value: number) => (value > 0 ? '+' : '') + value.toFixed(2)

@@ -1,12 +1,16 @@
 export interface StockQuote {
   symbol: string
   company_name: string
+  currency: 'USD' | 'EUR' | 'INR'
+  market: 'US' | 'Europe' | 'India'
+  exchange: string
+  source: 'Yahoo Finance' | 'Twelve Data'
   latest_price: number
   change: number
   change_percent: number
-  volume: number
-  avg_volume: number
-  market_cap: number
+  volume: number | null
+  avg_volume: number | null
+  market_cap: number | null
   last_updated: string
 }
 
@@ -16,7 +20,7 @@ export interface Candle {
   high: number
   low: number
   close: number
-  volume: number
+  volume: number | null
 }
 
 export interface StockHistory {

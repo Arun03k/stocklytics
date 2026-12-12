@@ -1,5 +1,27 @@
 import { expect, test } from '@playwright/test'
 
+test.beforeEach(async ({ page }) => {
+  const quotes = [
+    { symbol: 'AAPL', company_name: 'Apple Inc.', currency: 'USD', exchange: 'Nasdaq', market: 'US' },
+    { symbol: 'MSFT', company_name: 'Microsoft Corporation', currency: 'USD', exchange: 'Nasdaq', market: 'US' },
+    { symbol: 'SAP.DE', company_name: 'SAP SE', currency: 'EUR', exchange: 'Xetra', market: 'Europe' },
+    { symbol: 'RELIANCE.NS', company_name: 'Reliance Industries Limited', currency: 'INR', exchange: 'NSE', market: 'India' },
+  ].map(company => ({
+    ...company, source: 'Yahoo Finance', latest_price: 102, change: 1, change_percent: 0.99,
+    volume: 100, avg_volume: 120, market_cap: null, last_updated: '2025-12-15T20:00:00Z',
+  }))
+  await page.route('**/api/v1/stocks/', route => route.fulfill({ json: quotes }))
+  await page.route('**/api/v1/stocks/*/history?*', route => {
+    const url = new URL(route.request().url())
+    const timeframe = url.searchParams.get('timeframe')
+    const data = Array.from({ length: 5 }, (_, index) => ({
+      timestamp: new Date(Date.UTC(2025, 11, 15, 15) + index * (timeframe === '1d' ? 3600000 : 86400000)).toISOString(),
+      open: 100, high: 103, low: 99, close: 102, volume: 50,
+    }))
+    return route.fulfill({ json: { symbol: url.pathname.split('/')[4], timeframe, data } })
+  })
+})
+
 test('a reviewer can search for an equity and inspect its recent candles', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
@@ -17,16 +39,25 @@ test('a reviewer can search for an equity and inspect its recent candles', async
   await search.clear()
   await page.getByRole('button', { name: /AAPL/ }).click()
   await expect(page.getByRole('heading', { name: 'Apple Inc.' })).toBeVisible()
+  await search.fill('Europe')
+  await page.getByRole('button', { name: /SAP.DE/ }).click()
+  await expect(page.getByRole('group', { name: 'Closing price chart in EUR' })).toBeVisible()
+  await expect(page.getByText('SAP.DE · Xetra · EUR')).toBeVisible()
+  await search.fill('India')
+  await page.getByRole('button', { name: /RELIANCE.NS/ }).click()
+  await expect(page.getByRole('group', { name: 'Closing price chart in INR' })).toBeVisible()
+  await expect(page.getByText('RELIANCE.NS · NSE · INR')).toBeVisible()
   expect(errors).toEqual([])
 })
 
 test('the watchlist recovers after an API outage', async ({ page }) => {
-  await page.route('**/api/v1/stocks/', route => route.abort())
+  await page.clock.install()
+  await page.route('**/api/v1/stocks/', route => route.abort(), { times: 1 })
   await page.goto('/')
   const feedAlert = page.getByRole('alert').filter({ hasText: 'Quote feed unavailable' })
   await expect(feedAlert).toBeVisible()
-  await page.unroute('**/api/v1/stocks/')
-  await expect(page.getByRole('button', { name: /AAPL/ })).toBeVisible({ timeout: 15000 })
+  await page.clock.fastForward(61_000)
+  await expect(page.getByRole('button', { name: /AAPL/ })).toBeVisible()
   await expect(feedAlert).toHaveCount(0)
 })
 

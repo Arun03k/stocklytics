@@ -4,7 +4,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Stocklytics | Market overview',
-  description: 'Explore a simulated equity watchlist with updating quotes and interactive price history.',
+  description: 'Explore equity quotes and price history from the U.S., Europe and India.',
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

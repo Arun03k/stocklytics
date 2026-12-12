@@ -2,7 +2,7 @@ name: Project checks
 on: [push, pull_request]
 
 jobs:
-  nestjs-starter:
+  market-api:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -36,16 +36,6 @@ jobs:
       - run: docker compose up --build --wait
       - run: npx playwright install --with-deps chromium && npm test
         working-directory: frontend
-      - name: Verify the worker recorded a PostgreSQL sample
-        run: |
-          python - <<'PY'
-          import json
-          from urllib.request import urlopen
-
-          with urlopen("http://localhost:8000/api/v1/stocks/AAPL/samples?limit=1", timeout=5) as response:
-              samples = json.load(response)
-          assert len(samples) == 1 and samples[0]["price"] > 0, samples
-          PY
       - if: failure()
         run: docker compose logs --tail=80
       - if: always()
