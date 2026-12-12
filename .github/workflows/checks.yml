@@ -1,0 +1,52 @@
+name: Project checks
+on: [push, pull_request]
+
+jobs:
+  nestjs-starter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api-nest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: api-nest/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  portfolio-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install uv==0.13.13
+      - run: uv run --project backend --locked --extra test pytest backend/tests
+      - run: npm ci && npm run lint && npm run typecheck
+        working-directory: frontend
+      - run: docker compose up --build --wait
+      - run: npx playwright install --with-deps chromium && npm test
+        working-directory: frontend
+      - name: Verify the worker recorded a PostgreSQL sample
+        run: |
+          python - <<'PY'
+          import json
+          from urllib.request import urlopen
+
+          with urlopen("http://localhost:8000/api/v1/stocks/AAPL/samples?limit=1", timeout=5) as response:
+              samples = json.load(response)
+          assert len(samples) == 1 and samples[0]["price"] > 0, samples
+          PY
+      - if: failure()
+        run: docker compose logs --tail=80
+      - if: always()
+        run: docker compose down

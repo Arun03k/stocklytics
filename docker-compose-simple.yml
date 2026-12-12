@@ -1,0 +1,18 @@
+name: stocklytics-simple
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      SYMBOLS: ${SYMBOLS:-AAPL,GOOGL,MSFT,TSLA,AMZN}
+
+  frontend:
+    extends:
+      file: docker-compose.yml
+      service: frontend
+    depends_on:
+      api: {condition: service_healthy}

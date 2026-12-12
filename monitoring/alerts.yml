@@ -1,0 +1,13 @@
+groups:
+  - name: stocklytics
+    rules:
+      - alert: StocklyticsAPIDown
+        expr: up{job="api"} == 0
+        for: 1m
+        annotations:
+          summary: Stocklytics API has been unreachable for one minute
+      - alert: StocklyticsAPIErrors
+        expr: sum(rate(stocklytics_http_requests_total{job="api", status=~"5.."}[5m])) > 0.1
+        for: 2m
+        annotations:
+          summary: Stocklytics API is returning more than 0.1 server errors per second

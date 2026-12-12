@@ -1,0 +1,91 @@
+name: stocklytics
+
+x-api-image: &api-image
+  image: stocklytics-api:local
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+
+x-feed: &feed
+  DATABASE_URL: postgresql+psycopg://stocklytics:stocklytics@postgres/stocklytics_db
+  REDIS_URL: redis://redis:6379/0
+  SYMBOLS: ${SYMBOLS:-AAPL,GOOGL,MSFT,TSLA,AMZN}
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: stocklytics
+      POSTGRES_PASSWORD: stocklytics
+      POSTGRES_DB: stocklytics_db
+    volumes:
+      - market_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stocklytics -d stocklytics_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    <<: *api-image
+    environment:
+      <<: *feed
+      BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    ports: ["127.0.0.1:8000:8000"]
+
+  ingestion:
+    image: stocklytics-api:local
+    pull_policy: never
+    healthcheck: {disable: true}
+    command: ["python", "-m", "src.worker"]
+    environment:
+      <<: *feed
+      INGESTION_INTERVAL_SECONDS: ${INGESTION_INTERVAL_SECONDS:-5}
+    depends_on:
+      api: {condition: service_healthy}
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:3000:3000"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/dashboard').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    profiles: [monitoring]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["127.0.0.1:9090:9090"]
+
+  grafana:
+    image: grafana/grafana:12.3.0
+    profiles: [monitoring]
+    depends_on: [prometheus]
+    volumes:
+      - ./monitoring/datasources.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
+      - grafana_data:/var/lib/grafana
+    ports: ["127.0.0.1:3001:3000"]
+
+volumes:
+  market_data:
+  grafana_data:
