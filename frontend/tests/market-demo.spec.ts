@@ -6,6 +6,7 @@ test.beforeEach(async ({ page }) => {
     body: `
       (() => {
         const config = JSON.parse(document.currentScript.textContent);
+        document.currentScript.parentElement.style.cssText = 'width: 100%; height: 100%';
         const chart = document.createElement('iframe');
         chart.title = config.symbol;
         chart.dataset.compact = String(config.hide_top_toolbar);
@@ -46,6 +47,7 @@ test('the chart and stock picker fit small phones and tablets', async ({ page })
     const box = await chart.boundingBox()
     expect(box).not.toBeNull()
     expect(box!.x + box!.width).toBeLessThanOrEqual(width)
+    expect(box!.height).toBeGreaterThanOrEqual(320)
   }
   await expect(chart).toHaveAttribute('data-compact', 'false')
 })

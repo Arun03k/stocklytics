@@ -49,7 +49,9 @@ function TradingViewChart({ symbol }: { symbol: string }) {
   }, [symbol])
 
   return <>
-    <div ref={host} className="tradingview-widget-container demo-chart" aria-label={`Interactive price chart for ${symbol}`} />
+    <div className="demo-chart" aria-label={`Interactive price chart for ${symbol}`}>
+      <div ref={host} className="tradingview-widget-container" />
+    </div>
     {unavailable && <p className="notice" role="status">The embedded chart is unavailable. Use the link below to open it in TradingView.</p>}
     <div className="tradingview-widget-copyright demo-credit">
       <a href={chartUrl} target="_blank" rel="noopener nofollow">{symbol} chart by TradingView</a>
