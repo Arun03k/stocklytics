@@ -3,7 +3,7 @@ import { MarketDemo } from '../../src/components/MarketDemo'
 
 export const metadata: Metadata = {
   title: 'Stocklytics | Global equity demo',
-  description: 'Explore Apple, SAP and Reliance on an interactive three-market dashboard.',
+  description: 'Browse 24 stocks across the United States, Germany and India with interactive TradingView charts.',
 }
 
 export default function Demo() {

@@ -2,12 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-
-const markets = [
-  { region: 'United States', name: 'Apple Inc.', ticker: 'AAPL', exchange: 'Nasdaq', currency: 'USD', symbol: 'NASDAQ:AAPL' },
-  { region: 'Germany', name: 'SAP SE', ticker: 'SAP', exchange: 'Xetra', currency: 'EUR', symbol: 'XETR:SAP' },
-  { region: 'India', name: 'Reliance Industries', ticker: 'RELIANCE', exchange: 'BSE', currency: 'INR', symbol: 'BSE:RELIANCE' },
-] as const
+import { markets } from '../lib/demo-markets'
 
 function TradingViewChart({ symbol }: { symbol: string }) {
   const host = useRef<HTMLDivElement>(null)
@@ -17,19 +12,40 @@ function TradingViewChart({ symbol }: { symbol: string }) {
   useEffect(() => {
     const container = host.current
     if (!container) return
-    const widget = document.createElement('div')
-    widget.className = 'tradingview-widget-container__widget'
-    const script = document.createElement('script')
-    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'
-    script.async = true
-    script.textContent = JSON.stringify({
-      symbol, autosize: true, interval: 'D', locale: 'en', timezone: 'Etc/UTC',
-      theme: 'light', style: '1', hide_side_toolbar: true, allow_symbol_change: false,
-      withdateranges: true, backgroundColor: '#ffffff',
-    })
-    script.addEventListener('error', () => setUnavailable(true), { once: true })
-    container.replaceChildren(widget, script)
-    return () => container.replaceChildren()
+    let compact: boolean | undefined
+
+    function renderChart() {
+      if (!container) return
+      const narrow = container.clientWidth < 520
+      if (compact === narrow) return
+      compact = narrow
+
+      const widget = document.createElement('div')
+      widget.className = 'tradingview-widget-container__widget'
+      const script = document.createElement('script')
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js'
+      script.async = true
+      script.textContent = JSON.stringify({
+        symbol, autosize: true, interval: 'D', locale: 'en', timezone: 'Etc/UTC',
+        theme: 'light', style: '1', hide_side_toolbar: true, allow_symbol_change: false,
+        hide_top_toolbar: narrow, withdateranges: !narrow, backgroundColor: '#ffffff',
+      })
+      script.addEventListener('error', () => {
+        if (script.isConnected) setUnavailable(true)
+      }, { once: true })
+      script.addEventListener('load', () => {
+        if (script.isConnected) setUnavailable(false)
+      }, { once: true })
+      container.replaceChildren(widget, script)
+    }
+
+    renderChart()
+    const observer = new ResizeObserver(renderChart)
+    observer.observe(container)
+    return () => {
+      observer.disconnect()
+      container.replaceChildren()
+    }
   }, [symbol])
 
   return <>
@@ -42,32 +58,62 @@ function TradingViewChart({ symbol }: { symbol: string }) {
 }
 
 export function MarketDemo() {
-  const [selected, setSelected] = useState(0)
-  const market = markets[selected]
+  const [region, setRegion] = useState(0)
+  const [ticker, setTicker] = useState(markets[0].listings[0].ticker)
+  const [search, setSearch] = useState('')
+  const market = markets[region]
+  const listing = market.listings.find(item => item.ticker === ticker) ?? market.listings[0]
+  const exchange = listing.exchange ?? market.exchange
+  const exchangeLabel = exchange === 'XETR' ? 'Xetra' : exchange
+  const symbol = exchange + ':' + listing.ticker
+  const query = search.trim().toLowerCase()
+  const matches = market.listings.filter(item => `${item.ticker} ${item.name}`.toLowerCase().includes(query))
 
   return <>
-    <header className="mast"><div className="wrap mast-inner">
+    <header className="mast demo-mast"><div className="wrap mast-inner">
       <Link className="brand" href="/"><span className="mark" aria-hidden="true"><i /><i /><i /></span>Stocklytics</Link>
       <span className="feed-tag">U.S. · Germany · India</span>
     </div></header>
-    <main className="wrap">
+    <main className="wrap demo-main">
       <div className="intro"><h1>Market overview</h1></div>
-      <div className="workspace">
-        <aside className="panel watch"><div className="watch-head"><h2>Markets</h2></div>
-          <div className="symbols">{markets.map((item, index) =>
-            <button type="button" className="symbol" key={item.symbol} aria-pressed={selected === index}
-              onClick={() => setSelected(index)}>
-              <span><strong>{item.region}</strong><small>{item.name}</small></span>
-              <small>{item.exchange}</small>
+      <div className="workspace demo-workspace">
+        <aside className="panel watch demo-watch">
+          <div className="watch-head"><h2>Watchlist</h2><span className="count">{market.listings.length} stocks</span></div>
+          <div className="demo-markets" role="group" aria-label="Market">{markets.map((item, index) =>
+            <button type="button" key={item.label} aria-label={item.label} aria-pressed={region === index}
+              onClick={() => {
+                if (region === index) return
+                setRegion(index)
+                setTicker(item.listings[0].ticker)
+                setSearch('')
+              }}>
+              {item.shortLabel}
             </button>
           )}</div>
+          <div className="demo-list">
+            <input type="search" aria-label="Filter stocks" placeholder="Filter by ticker or company"
+              value={search} onChange={event => setSearch(event.target.value)} />
+            {matches.map(item =>
+              <button type="button" className="symbol" key={item.ticker} aria-pressed={listing.ticker === item.ticker}
+                onClick={() => setTicker(item.ticker)}>
+                <span><strong>{item.ticker}</strong><small>{item.name}</small></span>
+              </button>
+            )}
+            {matches.length === 0 && <p className="empty" role="status">No stocks match your search.</p>}
+          </div>
+          <label className="demo-picker">
+            <span>Stock</span>
+            <select value={listing.ticker} onChange={event => setTicker(event.target.value)}>
+              {market.listings.map(item => <option value={item.ticker} key={item.ticker}>{item.ticker} · {item.name}</option>)}
+            </select>
+          </label>
         </aside>
         <section className="panel detail" aria-label="Selected equity">
           <div className="equity"><div>
-            <p className="eyebrow">{market.ticker} · {market.exchange} · {market.currency}</p>
-            <h2>{market.name}</h2>
+            <p className="eyebrow">{listing.ticker} · {exchangeLabel} · {market.currency}</p>
+            <h2>{listing.name}</h2>
           </div></div>
-          <TradingViewChart key={market.symbol} symbol={market.symbol} />
+          <TradingViewChart key={symbol} symbol={symbol} />
         </section>
       </div>
     </main>
