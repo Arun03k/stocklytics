@@ -2,7 +2,12 @@
 
 Stocklytics is a Next.js dashboard for exploring U.S., European and Indian equities. Its NestJS API serves quotes and historical open, high, low, close and volume data from [Yahoo Finance](https://finance.yahoo.com/), with support for [Twelve Data](https://twelvedata.com/) as a configurable provider. The watchlist supports search by ticker or company, and the dashboard pairs the closing-price chart with a table of recent candles.
 
-## Run the demo
+## Public demo
+
+The Next.js frontend includes a standalone recruiter demo with TradingView charts for Nasdaq, Xetra and BSE. It works without a backend service or API key. To deploy it on Vercel Hobby, import this repository using the Next.js preset and set the root directory to `frontend`. Keep Vercel system environment variables enabled so the site root opens the demo. Locally, preview it at [localhost:3000/demo](http://localhost:3000/demo).
+
+
+## Run the full stack
 
 Start Docker, then run this from the project root:
 
