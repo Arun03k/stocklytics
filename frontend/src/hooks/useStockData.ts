@@ -3,7 +3,7 @@ import { fetchData } from '../lib/api'
 
 type Result<T> = { path: string; data?: T; failed?: boolean }
 
-export function useStockData<T>(path: string | null, interval = 5000) {
+export function useStockData<T>(path: string | null, interval: number | null = 5000) {
   const [result, setResult] = useState<Result<T> | null>(null)
   useEffect(() => {
     if (!path) return
@@ -18,7 +18,7 @@ export function useStockData<T>(path: string | null, interval = 5000) {
           path: resource, failed: true, data: previous?.path === resource ? previous.data : undefined,
         }))
       } finally {
-        if (!controller.signal.aborted) timer = setTimeout(() => refresh(resource), interval)
+        if (!controller.signal.aborted && interval !== null) timer = setTimeout(() => refresh(resource), interval)
       }
     }
     void refresh(path)

@@ -1,15 +1,18 @@
-import { BadGatewayException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadGatewayException, BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { numeric, record, TwelveData } from './twelve-data.js';
-import { companies, type Symbol } from './markets.js';
+import { companies, listing } from './markets.js';
 import { YahooFinance } from './yahoo-finance.js';
+import { HistoryStore, type History } from './history-store.js';
 
 const dailyRanges = { '5d': 5, '1w': 7, '1m': 30, '3m': 90, '6m': 180, y: 365 };
 const weeklyRanges = { '2y': 104, '5y': 260 };
 type Timeframe = '1d' | keyof typeof dailyRanges | keyof typeof weeklyRanges;
-const yahooRanges: Record<Timeframe, string> = {
-  '1d': '5d', '5d': '5d', '1w': '1mo', '1m': '1mo', '3m': '3mo',
-  '6m': '6mo', y: '1y', '2y': '5y', '5y': '5y',
-};
+type Backfill = '1d' | 'y' | '5y';
+const backfills = {
+  '1d': { interval: '1h', yahooRange: '5d', yahooInterval: '1h', outputsize: '24' },
+  y: { interval: '1day', yahooRange: '1y', yahooInterval: '1d', outputsize: '366' },
+  '5y': { interval: '1week', yahooRange: '5y', yahooInterval: '1wk', outputsize: '260' },
+} as const;
 const day = 86_400_000;
 
 export function isTimeframe(value: unknown): value is Timeframe {
@@ -19,22 +22,21 @@ export function isTimeframe(value: unknown): value is Timeframe {
 
 @Injectable()
 export class StocksService {
-  private readonly watchlist: Symbol[];
+  private readonly watchlist: string[];
   private readonly useTwelveData = Boolean(process.env.TWELVE_DATA_API_KEY?.trim());
 
-  constructor(private readonly provider: TwelveData, private readonly yahoo: YahooFinance) {
+  constructor(private readonly provider: TwelveData, private readonly yahoo: YahooFinance, private readonly store: HistoryStore) {
     const demo = this.useTwelveData && provider.demo;
     const configured = process.env.SYMBOLS?.trim() || (demo ? 'AAPL' : Object.keys(companies).join(','));
     const symbols = [...new Set(configured.split(',').map(symbol => symbol.trim().toUpperCase()).filter(Boolean))];
-    if (!symbols.length || symbols.some(symbol => !Object.hasOwn(companies, symbol) || (demo && symbol !== 'AAPL'))) {
-      throw new Error('SYMBOLS must be a non-empty subset of ' + Object.keys(companies).join(', ') + '. The Twelve Data demo key supports AAPL only.');
-    }
-    this.watchlist = symbols as Symbol[];
+    if (!symbols.length || symbols.length > 25) throw new Error('SYMBOLS must have between 1 and 25 tickers.');
+    this.watchlist = symbols.map(symbol => this.tracked(symbol));
   }
 
   async list(symbols?: string) {
-    const requested = symbols === undefined ? this.watchlist : symbols.split(',').map(symbol => this.tracked(symbol));
-    const quotes = [...new Set(requested)].map(symbol => this.quote(symbol));
+    const requested = symbols === undefined ? this.watchlist : symbols.split(',');
+    if (requested.length > 25) throw new BadRequestException('Request at most 25 symbols at a time.');
+    const quotes = [...new Set(requested.map(symbol => this.tracked(symbol)))].map(symbol => this.quote(symbol));
     if (symbols !== undefined) return Promise.all(quotes);
     const results = await Promise.allSettled(quotes);
     const available = results.flatMap(result => result.status === 'fulfilled' ? [result.value] : []);
@@ -43,7 +45,7 @@ export class StocksService {
 
   async quote(input: string) {
     const symbol = this.tracked(input);
-    const { name, currency, market, exchange } = companies[symbol];
+    const { name, currency, market, exchange } = listing(symbol)!;
     const identity = { symbol, company_name: name, currency, market, exchange };
     if (!this.useTwelveData) {
       const { meta, candles, dateFor } = await this.yahoo.chart(symbol, '5d', '1d');
@@ -55,6 +57,8 @@ export class StocksService {
       if (!previous || previous < 0) throw new BadGatewayException('Previous market close is unavailable.');
       return {
         ...identity, source: 'Yahoo Finance',
+        company_name: typeof meta.longName === 'string' ? meta.longName : name,
+        exchange: typeof meta.fullExchangeName === 'string' ? meta.fullExchangeName : exchange,
         latest_price: latest, change: Number((latest - previous).toFixed(2)),
         change_percent: Number((100 * (latest / previous - 1)).toFixed(4)),
         volume: numeric(meta.regularMarketVolume, true), avg_volume: null, market_cap: null,
@@ -71,6 +75,7 @@ export class StocksService {
     return {
       ...identity,
       source: 'Twelve Data',
+      company_name: typeof quote.name === 'string' ? quote.name : name,
       latest_price: numeric(quote.close),
       change: numeric(quote.change),
       change_percent: numeric(quote.percent_change),
@@ -81,27 +86,47 @@ export class StocksService {
     };
   }
 
+  search(query: string, market?: string) {
+    return this.yahoo.search(query, market);
+  }
+
   async history(input: string, timeframe: Timeframe) {
     const symbol = this.tracked(input);
+    const coverage: Backfill = timeframe === '1d' ? '1d' : Object.hasOwn(weeklyRanges, timeframe) ? '5y' : 'y';
+    const { interval } = backfills[coverage];
+    const source = this.useTwelveData ? 'twelve-data' : 'yahoo';
+    const history = await this.store.get(
+      { source, symbol, interval, timeframe: coverage },
+      () => this.fetchHistory(symbol, coverage),
+    );
+    if (timeframe === coverage) return history;
+    const last = Date.parse(history.data.at(-1)!.timestamp);
+    const data = Object.hasOwn(weeklyRanges, timeframe)
+      ? history.data.slice(-weeklyRanges[timeframe as keyof typeof weeklyRanges])
+      : history.data.filter(candle => Date.parse(candle.timestamp) >= last - (dailyRanges[timeframe as keyof typeof dailyRanges] - 1) * day);
+    return { ...history, data, timeframe };
+  }
+
+  private async fetchHistory(symbol: string, timeframe: Backfill): Promise<History> {
+    const info = listing(symbol)!;
     const intraday = timeframe === '1d';
-    const weekly = Object.hasOwn(weeklyRanges, timeframe);
+    const { interval, yahooRange, yahooInterval, outputsize } = backfills[timeframe];
     if (!this.useTwelveData) {
-      const { candles } = await this.yahoo.chart(symbol, yahooRanges[timeframe], intraday ? '1h' : weekly ? '1wk' : '1d');
-      const latestSession = candles[candles.length - 1].session;
-      const data = this.sliceCandles(candles, timeframe, latestSession).map(({ session: _session, ...candle }) => candle);
-      return { symbol, company_name: companies[symbol].name, data, timeframe };
+      const { candles, meta } = await this.yahoo.chart(symbol, yahooRange, yahooInterval);
+      const data = this.backfillCandles(candles, timeframe).map(({ session: _session, ...candle }) => candle);
+      return { symbol, company_name: typeof meta.longName === 'string' ? meta.longName : info.name, data, timeframe };
     }
 
     const params = this.twelveParams(symbol);
     const series = await this.provider.request('/time_series', {
       ...params,
-      interval: intraday ? '1h' : weekly ? '1week' : '1day',
-      outputsize: intraday ? '24' : weekly ? '260' : '366',
+      interval,
+      outputsize,
       ...(intraday ? { timezone: 'UTC' } : {}),
     }, 60 * 60_000);
 
     const meta = record(series.meta);
-    if (meta.symbol !== params.symbol || meta.currency !== companies[symbol].currency || !Array.isArray(series.values) || series.values.length === 0) {
+    if (meta.symbol !== params.symbol || meta.currency !== info.currency || !Array.isArray(series.values) || series.values.length === 0) {
       throw new BadGatewayException('Market history is unavailable.');
     }
 
@@ -121,25 +146,29 @@ export class StocksService {
       };
     }).sort((a, b) => a.timestamp.localeCompare(b.timestamp));
 
-    const data = this.sliceCandles(candles, timeframe, candles[candles.length - 1].session)
+    const data = this.backfillCandles(candles, timeframe)
       .map(({ session: _session, ...candle }) => candle);
-    return { symbol, company_name: companies[symbol].name, data, timeframe };
+    return { symbol, company_name: info.name, data, timeframe };
   }
 
-  private sliceCandles<T extends { session: string }>(candles: T[], timeframe: Timeframe, latest: string) {
+  private backfillCandles<T extends { session: string }>(candles: T[], timeframe: Backfill) {
+    const latest = candles.at(-1)!.session;
     if (timeframe === '1d') return candles.filter(candle => candle.session === latest);
-    if (Object.hasOwn(weeklyRanges, timeframe)) return candles.slice(-weeklyRanges[timeframe as keyof typeof weeklyRanges]);
-    const cutoff = Date.parse(latest) - (dailyRanges[timeframe as keyof typeof dailyRanges] - 1) * day;
+    if (timeframe === '5y') return candles.slice(-weeklyRanges['5y']);
+    const cutoff = Date.parse(latest) - (dailyRanges.y - 1) * day;
     return candles.filter(candle => Date.parse(candle.session) >= cutoff);
   }
 
-  private twelveParams(symbol: Symbol): Record<string, string> {
-    return this.provider.demo ? { symbol } : { symbol: symbol.split('.')[0], mic_code: companies[symbol].mic };
+  private twelveParams(symbol: string): Record<string, string> {
+    const mic = listing(symbol)?.mic;
+    return { symbol: symbol.split('.')[0], ...(mic && !this.provider.demo ? { mic_code: mic } : {}) };
   }
 
   private tracked(input: string) {
-    const symbol = input.trim().toUpperCase() as Symbol;
-    if (!this.watchlist.includes(symbol)) throw new NotFoundException('Symbol is outside the watchlist.');
+    const symbol = input.trim().toUpperCase();
+    if (!listing(symbol) || (this.useTwelveData && this.provider.demo && symbol !== 'AAPL')) {
+      throw new NotFoundException('Stock is unavailable for the selected provider.');
+    }
     return symbol;
   }
 }

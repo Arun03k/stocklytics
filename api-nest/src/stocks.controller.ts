@@ -13,6 +13,17 @@ export class StocksController {
     return this.stocks.list(symbols);
   }
 
+  @Get('search')
+  search(@Query('q') query: unknown, @Query('market') market?: string) {
+    if (typeof query !== 'string' || query.trim().length < 2 || query.length > 80) {
+      throw new BadRequestException('Enter a ticker or company name of 2 to 80 characters.');
+    }
+    if (market !== undefined && !['US', 'Europe', 'India'].includes(market)) {
+      throw new BadRequestException('Market must be US, Europe, or India.');
+    }
+    return this.stocks.search(query.trim(), market);
+  }
+
   @Get(':symbol')
   quote(@Param('symbol') symbol: string) {
     return this.stocks.quote(symbol);

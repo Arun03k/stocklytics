@@ -1,7 +1,7 @@
 export interface StockQuote {
   symbol: string
   company_name: string
-  currency: 'USD' | 'EUR' | 'INR'
+  currency: string
   market: 'US' | 'Europe' | 'India'
   exchange: string
   source: 'Yahoo Finance' | 'Twelve Data'
@@ -27,4 +27,6 @@ export interface StockHistory {
   symbol: string
   timeframe: string
   data: Candle[]
+  stale?: boolean
+  fetched_at?: string
 }

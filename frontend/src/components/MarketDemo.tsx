@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { markets } from '../lib/demo-markets'
+import { markets, type Listing } from '../lib/demo-markets'
 
 function TradingViewChart({ symbol }: { symbol: string }) {
   const host = useRef<HTMLDivElement>(null)
@@ -61,10 +61,11 @@ function TradingViewChart({ symbol }: { symbol: string }) {
 
 export function MarketDemo() {
   const [region, setRegion] = useState(0)
-  const [ticker, setTicker] = useState(markets[0].listings[0].ticker)
+  const [listing, select] = useState<Listing>(markets[0].listings[0])
   const [search, setSearch] = useState('')
   const market = markets[region]
-  const listing = market.listings.find(item => item.ticker === ticker) ?? market.listings[0]
+  const [lookupTicker, setLookupTicker] = useState('')
+  const [lookupVenue, setLookupVenue] = useState(markets[0].exchange)
   const exchange = listing.exchange ?? market.exchange
   const exchangeLabel = exchange === 'XETR' ? 'Xetra' : exchange
   const symbol = exchange + ':' + listing.ticker
@@ -74,7 +75,7 @@ export function MarketDemo() {
   return <>
     <header className="mast demo-mast"><div className="wrap mast-inner">
       <Link className="brand" href="/"><span className="mark" aria-hidden="true"><i /><i /><i /></span>Stocklytics</Link>
-      <span className="feed-tag">U.S. · Germany · India</span>
+      <span className="feed-tag">U.S. · Europe · India</span>
     </div></header>
     <main className="wrap demo-main">
       <div className="intro"><h1>Market overview</h1></div>
@@ -86,8 +87,10 @@ export function MarketDemo() {
               onClick={() => {
                 if (region === index) return
                 setRegion(index)
-                setTicker(item.listings[0].ticker)
+                select(item.listings[0])
                 setSearch('')
+                setLookupTicker('')
+                setLookupVenue(item.exchange)
               }}>
               {item.shortLabel}
             </button>
@@ -96,8 +99,8 @@ export function MarketDemo() {
             <input type="search" aria-label="Filter stocks" placeholder="Filter by ticker or company"
               value={search} onChange={event => setSearch(event.target.value)} />
             {matches.map(item =>
-              <button type="button" className="symbol" key={item.ticker} aria-pressed={listing.ticker === item.ticker}
-                onClick={() => setTicker(item.ticker)}>
+              <button type="button" className="symbol" key={item.ticker} aria-pressed={symbol === (item.exchange ?? market.exchange) + ':' + item.ticker}
+                onClick={() => select(item)}>
                 <span><strong>{item.ticker}</strong><small>{item.name}</small></span>
               </button>
             )}
@@ -105,10 +108,37 @@ export function MarketDemo() {
           </div>
           <label className="demo-picker">
             <span>Stock</span>
-            <select value={listing.ticker} onChange={event => setTicker(event.target.value)}>
-              {market.listings.map(item => <option value={item.ticker} key={item.ticker}>{item.ticker} · {item.name}</option>)}
+            <select value={symbol} onChange={event => {
+              const featured = market.listings.find(item => (item.exchange ?? market.exchange) + ':' + item.ticker === event.target.value)
+              if (featured) select(featured)
+            }}>
+              {!market.listings.some(item => (item.exchange ?? market.exchange) + ':' + item.ticker === symbol) &&
+                <option value={symbol}>{listing.ticker} · {exchangeLabel}</option>}
+              {market.listings.map(item => <option value={(item.exchange ?? market.exchange) + ':' + item.ticker} key={item.ticker}>{item.ticker} · {item.name}</option>)}
             </select>
           </label>
+          <details className="demo-lookup">
+            <summary>Open another ticker</summary>
+            <form onSubmit={event => {
+              event.preventDefault()
+              const ticker = lookupTicker.trim().toUpperCase()
+              if (!/^[A-Z0-9][A-Z0-9._-]{0,24}$/.test(ticker)) return
+              const featured = market.listings.find(item => item.ticker === ticker && (item.exchange ?? market.exchange) === lookupVenue)
+              select(featured ?? { ticker, name: ticker, exchange: lookupVenue })
+            }}>
+              <label>Exchange
+                <select value={lookupVenue} onChange={event => setLookupVenue(event.target.value)}>
+                  {market.venues.map(venue => <option key={venue}>{venue}</option>)}
+                </select>
+              </label>
+              <label>Ticker
+                <input required value={lookupTicker} onChange={event => setLookupTicker(event.target.value)}
+                  maxLength={25} pattern={'[A-Za-z0-9][A-Za-z0-9._\\-]{0,24}'} placeholder="Ticker symbol" />
+              </label>
+              <button type="submit">Open chart</button>
+            </form>
+            <p>Chart availability depends on the exchange and TradingView.</p>
+          </details>
         </aside>
         <section className="panel detail" aria-label="Selected equity">
           <div className="equity"><div>

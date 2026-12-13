@@ -67,3 +67,20 @@ test('the dashboard fits a phone viewport', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Recent candles' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
 })
+
+test('a provider lookup opens a stock outside the watchlist', async ({ page }) => {
+  const listing = { symbol: 'SIE.DE', company_name: 'Siemens', exchange: 'Xetra' }
+  await page.route('**/api/v1/stocks/search?q=siemens', route => route.fulfill({ json: [listing] }))
+  await page.route('**/api/v1/stocks/SIE.DE', route => route.fulfill({ json: {
+    ...listing, currency: 'EUR', market: 'Europe', source: 'Yahoo Finance',
+    latest_price: 241, change: 1, change_percent: 0.42, volume: 100,
+    avg_volume: null, market_cap: null, last_updated: '2025-12-15T20:00:00Z',
+  } }))
+  await page.goto('/dashboard')
+  await page.getByText('Find more stocks', { exact: true }).click()
+  await page.getByRole('searchbox', { name: 'Ticker or company' }).fill('siemens')
+  await page.getByRole('button', { name: 'Search market listings' }).click()
+  await page.getByRole('button', { name: /SIE.DE Siemens/ }).click()
+  await expect(page.getByRole('heading', { name: 'Siemens' })).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Closing price chart in EUR' })).toBeVisible()
+})

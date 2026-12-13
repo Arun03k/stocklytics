@@ -4,6 +4,22 @@ on: [push, pull_request]
 jobs:
   market-api:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: stocklytics
+          POSTGRES_PASSWORD: stocklytics
+          POSTGRES_DB: stocklytics_test
+        options: >-
+          --health-cmd "pg_isready -U stocklytics -d stocklytics_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+        ports:
+          - 5432:5432
+    env:
+      TEST_DATABASE_URL: postgresql://stocklytics:stocklytics@127.0.0.1:5432/stocklytics_test
     defaults:
       run:
         working-directory: api-nest
@@ -34,6 +50,8 @@ jobs:
       - run: npm ci && npm run lint && npm run typecheck
         working-directory: frontend
       - run: docker compose up --build --wait
+        env:
+          HISTORY_REFRESH_SYMBOLS: ""
       - run: npx playwright install --with-deps chromium && npm test
         working-directory: frontend
       - if: failure()

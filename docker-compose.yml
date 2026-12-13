@@ -1,13 +1,33 @@
 name: stocklytics
 
 services:
+  history-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: stocklytics
+      POSTGRES_PASSWORD: stocklytics
+      POSTGRES_DB: stocklytics_history
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - historical_prices:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stocklytics -d stocklytics_history"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
   market-api:
     build: ./api-nest
     environment:
       TWELVE_DATA_API_KEY: ${TWELVE_DATA_API_KEY:-}
       SYMBOLS: ${SYMBOLS:-}
+      DATABASE_URL: postgresql://stocklytics:stocklytics@history-db:5432/stocklytics_history
+      HISTORY_REFRESH_SYMBOLS: ${HISTORY_REFRESH_SYMBOLS-AAPL,SAP.DE,RELIANCE.NS}
+      HISTORY_REFRESH_INTERVAL_MINUTES: ${HISTORY_REFRESH_INTERVAL_MINUTES:-60}
       BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
     ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      history-db: {condition: service_healthy}
 
   frontend:
     build:
@@ -22,3 +42,6 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+
+volumes:
+  historical_prices:

@@ -2,9 +2,12 @@ name: stocklytics-simple
 
 services:
   market-api:
-    extends:
-      file: docker-compose.yml
-      service: market-api
+    build: ./api-nest
+    environment:
+      TWELVE_DATA_API_KEY: ${TWELVE_DATA_API_KEY:-}
+      SYMBOLS: ${SYMBOLS:-}
+      BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+    ports: ["127.0.0.1:8000:8000"]
 
   frontend:
     extends:

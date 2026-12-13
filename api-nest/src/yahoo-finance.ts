@@ -1,5 +1,5 @@
-import { BadGatewayException, Injectable, ServiceUnavailableException } from '@nestjs/common';
-import { companies, type Symbol } from './markets.js';
+import { BadGatewayException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { listing } from './markets.js';
 import { numeric, record } from './twelve-data.js';
 
 function array(value: unknown): unknown[] {
@@ -11,10 +11,32 @@ function array(value: unknown): unknown[] {
 export class YahooFinance {
   private readonly cache = new Map<string, { expires: number; pending: ReturnType<YahooFinance['load']> }>();
 
-  chart(symbol: Symbol, range: string, interval: string) {
+  async search(query: string, market?: string) {
+    const url = new URL('/v1/finance/search', 'https://query1.finance.yahoo.com');
+    url.search = new URLSearchParams({ q: query, quotesCount: '25', newsCount: '0' }).toString();
+    const payload = await this.request(url);
+    return array(payload.quotes).flatMap(value => {
+      const item = record(value);
+      if (item.quoteType !== 'EQUITY' || typeof item.symbol !== 'string') return [];
+      const info = listing(item.symbol);
+      if (!info || (market && info.market !== market)) return [];
+      return [{
+        symbol: item.symbol, company_name: typeof item.shortname === 'string' ? item.shortname.trim() : info.name,
+        market: info.market, exchange: typeof item.exchDisp === 'string' ? item.exchDisp : info.exchange,
+        currency: info.currency,
+      }];
+    });
+  }
+
+  chart(symbol: string, range: string, interval: string) {
     const key = [symbol, range, interval].join(':');
     const cached = this.cache.get(key);
     if (cached && cached.expires > Date.now()) return cached.pending;
+    if (!cached && this.cache.size >= 512) {
+      const idle = [...this.cache].find(([, entry]) => entry.expires !== Infinity);
+      if (!idle) throw new ServiceUnavailableException('Too many market-data requests. Try again shortly.');
+      this.cache.delete(idle[0]);
+    }
 
     const entry = {
       expires: Infinity,
@@ -29,22 +51,14 @@ export class YahooFinance {
     return entry.pending;
   }
 
-  private async load(symbol: Symbol, range: string, interval: string) {
+  private async load(symbol: string, range: string, interval: string) {
     const url = new URL('/v8/finance/chart/' + encodeURIComponent(symbol), 'https://query1.finance.yahoo.com');
     url.search = new URLSearchParams({ range, interval, includePrePost: 'false' }).toString();
-    let response: Response;
-    try {
-      response = await fetch(url, { signal: AbortSignal.timeout(8000), redirect: 'error' });
-    } catch {
-      throw new BadGatewayException('Could not reach Yahoo Finance.');
-    }
-    if (response.status === 429) throw new ServiceUnavailableException('Yahoo Finance rate limit reached. Try again shortly.');
-    if (!response.ok) throw new BadGatewayException('Yahoo Finance rejected the market-data request.');
-    const payload = await response.json().catch(() => null);
-    const chart = record(record(payload).chart);
+    const chart = record((await this.request(url)).chart);
     const result = record(array(chart.result)[0]);
     const meta = record(result.meta);
-    if (meta.symbol !== symbol || meta.currency !== companies[symbol].currency || typeof meta.exchangeTimezoneName !== 'string') {
+    if (meta.symbol !== symbol || meta.currency !== listing(symbol)?.currency ||
+      (meta.instrumentType !== undefined && meta.instrumentType !== 'EQUITY') || typeof meta.exchangeTimezoneName !== 'string') {
       throw new BadGatewayException('Invalid Yahoo Finance market metadata.');
     }
 
@@ -66,5 +80,18 @@ export class YahooFinance {
     }).sort((a, b) => a.timestamp.localeCompare(b.timestamp));
     if (!candles.length) throw new BadGatewayException('Yahoo Finance returned no candles.');
     return { meta, candles, dateFor };
+  }
+
+  private async request(url: URL) {
+    let response: Response;
+    try {
+      response = await fetch(url, { signal: AbortSignal.timeout(8000), redirect: 'error' });
+    } catch {
+      throw new BadGatewayException('Could not reach Yahoo Finance.');
+    }
+    if (response.status === 404) throw new NotFoundException('Stock is unavailable from Yahoo Finance.');
+    if (response.status === 429) throw new ServiceUnavailableException('Yahoo Finance rate limit reached. Try again shortly.');
+    if (!response.ok) throw new BadGatewayException('Yahoo Finance rejected the market-data request.');
+    return record(await response.json().catch(() => null));
   }
 }

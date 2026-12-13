@@ -68,7 +68,7 @@ test('quotes and history translate provider data, share requests, and handle err
   assert.equal(calls.length, 4);
 
   assert.equal((await request('/stocks/AAPL/history?timeframe=toString')).status, 400);
-  assert.equal((await request('/stocks/UNKNOWN')).status, 404);
+  assert.equal((await request('/stocks/BAD!')).status, 404);
   assert.equal((await request('/stocks/TSLA')).status, 503);
   assert.equal((await request('/stocks/TSLA')).status, 503);
   assert.equal(calls.length, 5);

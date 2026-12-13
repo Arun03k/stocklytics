@@ -1,16 +1,17 @@
-type Listing = { ticker: string; name: string; exchange?: string }
+export type Listing = { ticker: string; name: string; exchange?: string }
 
 type Market = {
   label: string
   shortLabel: string
   exchange: string
+  venues: string[]
   currency: string
   listings: Listing[]
 }
 
 export const markets: Market[] = [
   {
-    label: 'United States', shortLabel: 'U.S.', exchange: 'NASDAQ', currency: 'USD',
+    label: 'United States', shortLabel: 'U.S.', exchange: 'NASDAQ', currency: 'USD', venues: ['NASDAQ', 'NYSE', 'AMEX'],
     listings: [
       { ticker: 'AAPL', name: 'Apple Inc.' },
       { ticker: 'MSFT', name: 'Microsoft' },
@@ -23,7 +24,7 @@ export const markets: Market[] = [
     ],
   },
   {
-    label: 'Germany', shortLabel: 'Germany', exchange: 'XETR', currency: 'EUR',
+    label: 'Europe', shortLabel: 'Europe', exchange: 'XETR', currency: 'EUR', venues: ['XETR', 'FWB', 'GETTEX', 'BME', 'MIL'],
     listings: [
       { ticker: 'SAP', name: 'SAP SE' },
       { ticker: 'SIE', name: 'Siemens' },
@@ -36,7 +37,7 @@ export const markets: Market[] = [
     ],
   },
   {
-    label: 'India', shortLabel: 'India', exchange: 'BSE', currency: 'INR',
+    label: 'India', shortLabel: 'India', exchange: 'BSE', currency: 'INR', venues: ['BSE'],
     listings: [
       { ticker: 'RELIANCE', name: 'Reliance Industries' },
       { ticker: 'TCS', name: 'Tata Consultancy Services' },
