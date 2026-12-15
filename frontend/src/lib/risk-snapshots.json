@@ -1,0 +1,6386 @@
+{
+  "AAPL": {
+    "asOf": "2026-12-11",
+    "model": "Extra Trees",
+    "forecast": 20.962,
+    "recent": 19.24,
+    "validation": {
+      "20-session average": 14.042,
+      "Log ridge": 12.483,
+      "Extra Trees": 10.9,
+      "Gradient boosting": 11.087
+    },
+    "mae": 8.72,
+    "baselineMae": 10.153,
+    "backtest": [
+      {
+        "end": "2025-12-19",
+        "prediction": 18.17,
+        "actual": 13.57
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 18.14,
+        "actual": 8.89
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 19.7,
+        "actual": 16.99
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 20.54,
+        "actual": 7.36
+      },
+      {
+        "end": "2026-01-21",
+        "prediction": 20.25,
+        "actual": 26.78
+      },
+      {
+        "end": "2026-01-28",
+        "prediction": 19.94,
+        "actual": 22.91
+      },
+      {
+        "end": "2026-02-04",
+        "prediction": 19.72,
+        "actual": 34.18
+      },
+      {
+        "end": "2026-02-11",
+        "prediction": 16.51,
+        "actual": 11.97
+      },
+      {
+        "end": "2026-02-19",
+        "prediction": 17.58,
+        "actual": 46.77
+      },
+      {
+        "end": "2026-02-26",
+        "prediction": 20.0,
+        "actual": 20.57
+      },
+      {
+        "end": "2026-03-05",
+        "prediction": 17.99,
+        "actual": 24.37
+      },
+      {
+        "end": "2026-03-12",
+        "prediction": 23.35,
+        "actual": 17.43
+      },
+      {
+        "end": "2026-03-19",
+        "prediction": 22.75,
+        "actual": 21.86
+      },
+      {
+        "end": "2026-03-26",
+        "prediction": 21.66,
+        "actual": 10.73
+      },
+      {
+        "end": "2026-04-02",
+        "prediction": 20.4,
+        "actual": 24.75
+      },
+      {
+        "end": "2026-04-10",
+        "prediction": 21.23,
+        "actual": 23.0
+      },
+      {
+        "end": "2026-04-17",
+        "prediction": 20.86,
+        "actual": 28.84
+      },
+      {
+        "end": "2026-04-24",
+        "prediction": 19.91,
+        "actual": 27.58
+      },
+      {
+        "end": "2026-05-01",
+        "prediction": 20.72,
+        "actual": 25.95
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 18.76,
+        "actual": 26.31
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 19.45,
+        "actual": 12.2
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 18.92,
+        "actual": 14.8
+      },
+      {
+        "end": "2026-06-01",
+        "prediction": 16.43,
+        "actual": 14.98
+      },
+      {
+        "end": "2026-06-08",
+        "prediction": 16.88,
+        "actual": 28.39
+      },
+      {
+        "end": "2026-06-15",
+        "prediction": 19.96,
+        "actual": 32.85
+      },
+      {
+        "end": "2026-06-23",
+        "prediction": 20.39,
+        "actual": 13.38
+      },
+      {
+        "end": "2026-06-30",
+        "prediction": 21.34,
+        "actual": 53.7
+      },
+      {
+        "end": "2026-07-08",
+        "prediction": 27.87,
+        "actual": 37.68
+      },
+      {
+        "end": "2026-07-15",
+        "prediction": 27.82,
+        "actual": 29.59
+      },
+      {
+        "end": "2026-07-22",
+        "prediction": 24.9,
+        "actual": 20.32
+      },
+      {
+        "end": "2026-07-29",
+        "prediction": 25.26,
+        "actual": 28.65
+      },
+      {
+        "end": "2026-08-05",
+        "prediction": 21.18,
+        "actual": 58.38
+      },
+      {
+        "end": "2026-08-12",
+        "prediction": 34.07,
+        "actual": 15.74
+      },
+      {
+        "end": "2026-08-19",
+        "prediction": 29.44,
+        "actual": 19.87
+      },
+      {
+        "end": "2026-08-26",
+        "prediction": 26.61,
+        "actual": 15.74
+      },
+      {
+        "end": "2026-09-02",
+        "prediction": 26.51,
+        "actual": 22.67
+      },
+      {
+        "end": "2026-09-10",
+        "prediction": 18.79,
+        "actual": 32.66
+      },
+      {
+        "end": "2026-09-17",
+        "prediction": 21.75,
+        "actual": 16.36
+      },
+      {
+        "end": "2026-09-24",
+        "prediction": 21.37,
+        "actual": 8.95
+      },
+      {
+        "end": "2026-10-01",
+        "prediction": 20.11,
+        "actual": 24.65
+      },
+      {
+        "end": "2026-10-08",
+        "prediction": 21.54,
+        "actual": 12.67
+      },
+      {
+        "end": "2026-10-15",
+        "prediction": 18.53,
+        "actual": 12.72
+      },
+      {
+        "end": "2026-10-22",
+        "prediction": 18.43,
+        "actual": 14.96
+      },
+      {
+        "end": "2026-10-29",
+        "prediction": 17.37,
+        "actual": 16.09
+      },
+      {
+        "end": "2026-11-05",
+        "prediction": 15.44,
+        "actual": 43.59
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 20.24,
+        "actual": 23.07
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 20.46,
+        "actual": 10.19
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 20.15,
+        "actual": 22.6
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 20.2,
+        "actual": 13.7
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 18.58,
+        "actual": 26.05
+      }
+    ]
+  },
+  "MSFT": {
+    "asOf": "2026-12-11",
+    "model": "Extra Trees",
+    "forecast": 28.967,
+    "recent": 35.068,
+    "validation": {
+      "20-session average": 9.375,
+      "Log ridge": 9.119,
+      "Extra Trees": 8.78,
+      "Gradient boosting": 9.829
+    },
+    "mae": 11.763,
+    "baselineMae": 16.02,
+    "backtest": [
+      {
+        "end": "2025-12-19",
+        "prediction": 20.16,
+        "actual": 13.39
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 18.12,
+        "actual": 3.74
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 17.64,
+        "actual": 18.84
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 16.72,
+        "actual": 14.97
+      },
+      {
+        "end": "2026-01-21",
+        "prediction": 14.82,
+        "actual": 26.05
+      },
+      {
+        "end": "2026-01-28",
+        "prediction": 20.84,
+        "actual": 30.53
+      },
+      {
+        "end": "2026-02-04",
+        "prediction": 18.59,
+        "actual": 78.75
+      },
+      {
+        "end": "2026-02-11",
+        "prediction": 33.93,
+        "actual": 46.8
+      },
+      {
+        "end": "2026-02-19",
+        "prediction": 33.46,
+        "actual": 10.56
+      },
+      {
+        "end": "2026-02-26",
+        "prediction": 31.65,
+        "actual": 32.41
+      },
+      {
+        "end": "2026-03-05",
+        "prediction": 32.95,
+        "actual": 23.51
+      },
+      {
+        "end": "2026-03-12",
+        "prediction": 29.75,
+        "actual": 8.97
+      },
+      {
+        "end": "2026-03-19",
+        "prediction": 23.75,
+        "actual": 20.03
+      },
+      {
+        "end": "2026-03-26",
+        "prediction": 24.3,
+        "actual": 25.6
+      },
+      {
+        "end": "2026-04-02",
+        "prediction": 24.37,
+        "actual": 29.76
+      },
+      {
+        "end": "2026-04-10",
+        "prediction": 26.75,
+        "actual": 6.39
+      },
+      {
+        "end": "2026-04-17",
+        "prediction": 23.45,
+        "actual": 46.67
+      },
+      {
+        "end": "2026-04-24",
+        "prediction": 28.44,
+        "actual": 37.81
+      },
+      {
+        "end": "2026-05-01",
+        "prediction": 26.22,
+        "actual": 32.56
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 26.51,
+        "actual": 16.21
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 22.62,
+        "actual": 24.87
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 23.72,
+        "actual": 12.81
+      },
+      {
+        "end": "2026-06-01",
+        "prediction": 21.67,
+        "actual": 48.08
+      },
+      {
+        "end": "2026-06-08",
+        "prediction": 24.1,
+        "actual": 43.3
+      },
+      {
+        "end": "2026-06-15",
+        "prediction": 28.62,
+        "actual": 27.36
+      },
+      {
+        "end": "2026-06-23",
+        "prediction": 28.04,
+        "actual": 39.38
+      },
+      {
+        "end": "2026-06-30",
+        "prediction": 30.34,
+        "actual": 50.85
+      },
+      {
+        "end": "2026-07-08",
+        "prediction": 32.14,
+        "actual": 27.19
+      },
+      {
+        "end": "2026-07-15",
+        "prediction": 29.38,
+        "actual": 24.97
+      },
+      {
+        "end": "2026-07-22",
+        "prediction": 27.23,
+        "actual": 27.12
+      },
+      {
+        "end": "2026-07-29",
+        "prediction": 26.91,
+        "actual": 23.04
+      },
+      {
+        "end": "2026-08-05",
+        "prediction": 23.6,
+        "actual": 110.48
+      },
+      {
+        "end": "2026-08-12",
+        "prediction": 21.18,
+        "actual": 25.78
+      },
+      {
+        "end": "2026-08-19",
+        "prediction": 22.01,
+        "actual": 23.32
+      },
+      {
+        "end": "2026-08-26",
+        "prediction": 22.62,
+        "actual": 12.33
+      },
+      {
+        "end": "2026-09-02",
+        "prediction": 22.08,
+        "actual": 21.91
+      },
+      {
+        "end": "2026-09-10",
+        "prediction": 25.3,
+        "actual": 25.42
+      },
+      {
+        "end": "2026-09-17",
+        "prediction": 25.51,
+        "actual": 23.71
+      },
+      {
+        "end": "2026-09-24",
+        "prediction": 23.95,
+        "actual": 14.53
+      },
+      {
+        "end": "2026-10-01",
+        "prediction": 24.61,
+        "actual": 27.84
+      },
+      {
+        "end": "2026-10-08",
+        "prediction": 25.68,
+        "actual": 16.59
+      },
+      {
+        "end": "2026-10-15",
+        "prediction": 23.98,
+        "actual": 24.01
+      },
+      {
+        "end": "2026-10-22",
+        "prediction": 24.14,
+        "actual": 22.11
+      },
+      {
+        "end": "2026-10-29",
+        "prediction": 26.52,
+        "actual": 12.01
+      },
+      {
+        "end": "2026-11-05",
+        "prediction": 16.49,
+        "actual": 60.69
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 23.34,
+        "actual": 30.65
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 23.23,
+        "actual": 23.2
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 23.81,
+        "actual": 25.6
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 24.31,
+        "actual": 35.67
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 26.67,
+        "actual": 49.53
+      }
+    ]
+  },
+  "NVDA": {
+    "asOf": "2026-12-11",
+    "model": "Extra Trees",
+    "forecast": 57.453,
+    "recent": 124.596,
+    "validation": {
+      "20-session average": 19.099,
+      "Log ridge": 15.418,
+      "Extra Trees": 14.925,
+      "Gradient boosting": 15.018
+    },
+    "mae": 14.846,
+    "baselineMae": 18.067,
+    "backtest": [
+      {
+        "end": "2025-12-19",
+        "prediction": 32.27,
+        "actual": 41.78
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 35.32,
+        "actual": 26.16
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 33.2,
+        "actual": 10.95
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 32.69,
+        "actual": 17.32
+      },
+      {
+        "end": "2026-01-21",
+        "prediction": 31.18,
+        "actual": 42.16
+      },
+      {
+        "end": "2026-01-28",
+        "prediction": 32.07,
+        "actual": 18.9
+      },
+      {
+        "end": "2026-02-04",
+        "prediction": 30.8,
+        "actual": 38.69
+      },
+      {
+        "end": "2026-02-11",
+        "prediction": 32.77,
+        "actual": 57.91
+      },
+      {
+        "end": "2026-02-19",
+        "prediction": 42.78,
+        "actual": 24.28
+      },
+      {
+        "end": "2026-02-26",
+        "prediction": 38.15,
+        "actual": 42.44
+      },
+      {
+        "end": "2026-03-05",
+        "prediction": 40.89,
+        "actual": 39.71
+      },
+      {
+        "end": "2026-03-12",
+        "prediction": 40.21,
+        "actual": 32.36
+      },
+      {
+        "end": "2026-03-19",
+        "prediction": 35.45,
+        "actual": 19.4
+      },
+      {
+        "end": "2026-03-26",
+        "prediction": 34.1,
+        "actual": 42.6
+      },
+      {
+        "end": "2026-04-02",
+        "prediction": 36.51,
+        "actual": 43.67
+      },
+      {
+        "end": "2026-04-10",
+        "prediction": 36.17,
+        "actual": 24.99
+      },
+      {
+        "end": "2026-04-17",
+        "prediction": 32.32,
+        "actual": 30.39
+      },
+      {
+        "end": "2026-04-24",
+        "prediction": 34.35,
+        "actual": 33.93
+      },
+      {
+        "end": "2026-05-01",
+        "prediction": 32.96,
+        "actual": 47.18
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 37.01,
+        "actual": 44.05
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 38.39,
+        "actual": 49.27
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 40.59,
+        "actual": 23.49
+      },
+      {
+        "end": "2026-06-01",
+        "prediction": 32.84,
+        "actual": 45.34
+      },
+      {
+        "end": "2026-06-08",
+        "prediction": 40.68,
+        "actual": 55.56
+      },
+      {
+        "end": "2026-06-15",
+        "prediction": 43.94,
+        "actual": 39.81
+      },
+      {
+        "end": "2026-06-23",
+        "prediction": 40.93,
+        "actual": 41.83
+      },
+      {
+        "end": "2026-06-30",
+        "prediction": 41.78,
+        "actual": 26.6
+      },
+      {
+        "end": "2026-07-08",
+        "prediction": 37.13,
+        "actual": 29.31
+      },
+      {
+        "end": "2026-07-15",
+        "prediction": 32.15,
+        "actual": 47.57
+      },
+      {
+        "end": "2026-07-22",
+        "prediction": 36.34,
+        "actual": 31.71
+      },
+      {
+        "end": "2026-07-29",
+        "prediction": 32.49,
+        "actual": 46.4
+      },
+      {
+        "end": "2026-08-05",
+        "prediction": 39.02,
+        "actual": 45.64
+      },
+      {
+        "end": "2026-08-12",
+        "prediction": 36.84,
+        "actual": 33.59
+      },
+      {
+        "end": "2026-08-19",
+        "prediction": 33.95,
+        "actual": 18.66
+      },
+      {
+        "end": "2026-08-26",
+        "prediction": 36.17,
+        "actual": 29.32
+      },
+      {
+        "end": "2026-09-02",
+        "prediction": 33.26,
+        "actual": 73.28
+      },
+      {
+        "end": "2026-09-10",
+        "prediction": 37.72,
+        "actual": 27.14
+      },
+      {
+        "end": "2026-09-17",
+        "prediction": 35.87,
+        "actual": 30.91
+      },
+      {
+        "end": "2026-09-24",
+        "prediction": 33.62,
+        "actual": 22.12
+      },
+      {
+        "end": "2026-10-01",
+        "prediction": 36.1,
+        "actual": 15.54
+      },
+      {
+        "end": "2026-10-08",
+        "prediction": 31.35,
+        "actual": 28.08
+      },
+      {
+        "end": "2026-10-15",
+        "prediction": 30.43,
+        "actual": 28.97
+      },
+      {
+        "end": "2026-10-22",
+        "prediction": 32.56,
+        "actual": 39.24
+      },
+      {
+        "end": "2026-10-29",
+        "prediction": 33.55,
+        "actual": 21.01
+      },
+      {
+        "end": "2026-11-05",
+        "prediction": 33.54,
+        "actual": 80.99
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 44.74,
+        "actual": 65.8
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 49.14,
+        "actual": 45.95
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 48.73,
+        "actual": 227.83
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 53.8,
+        "actual": 65.82
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 54.47,
+        "actual": 61.19
+      }
+    ]
+  },
+  "AMZN": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 32.65,
+    "recent": 38.965,
+    "validation": {
+      "20-session average": 15.4,
+      "Log ridge": 12.149,
+      "Extra Trees": 12.197,
+      "Gradient boosting": 12.576
+    },
+    "mae": 9.726,
+    "baselineMae": 13.67,
+    "backtest": [
+      {
+        "end": "2025-12-19",
+        "prediction": 26.35,
+        "actual": 21.37
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 25.45,
+        "actual": 12.03
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 24.1,
+        "actual": 34.29
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 25.54,
+        "actual": 18.33
+      },
+      {
+        "end": "2026-01-21",
+        "prediction": 24.62,
+        "actual": 30.69
+      },
+      {
+        "end": "2026-01-28",
+        "prediction": 28.57,
+        "actual": 25.72
+      },
+      {
+        "end": "2026-02-04",
+        "prediction": 25.21,
+        "actual": 25.15
+      },
+      {
+        "end": "2026-02-11",
+        "prediction": 26.61,
+        "actual": 53.3
+      },
+      {
+        "end": "2026-02-19",
+        "prediction": 36.87,
+        "actual": 22.11
+      },
+      {
+        "end": "2026-02-26",
+        "prediction": 27.54,
+        "actual": 29.3
+      },
+      {
+        "end": "2026-03-05",
+        "prediction": 27.42,
+        "actual": 29.29
+      },
+      {
+        "end": "2026-03-12",
+        "prediction": 25.61,
+        "actual": 22.46
+      },
+      {
+        "end": "2026-03-19",
+        "prediction": 26.39,
+        "actual": 26.33
+      },
+      {
+        "end": "2026-03-26",
+        "prediction": 25.55,
+        "actual": 30.45
+      },
+      {
+        "end": "2026-04-02",
+        "prediction": 26.6,
+        "actual": 39.56
+      },
+      {
+        "end": "2026-04-10",
+        "prediction": 28.24,
+        "actual": 49.1
+      },
+      {
+        "end": "2026-04-17",
+        "prediction": 24.28,
+        "actual": 27.26
+      },
+      {
+        "end": "2026-04-24",
+        "prediction": 24.96,
+        "actual": 29.88
+      },
+      {
+        "end": "2026-05-01",
+        "prediction": 23.73,
+        "actual": 16.11
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 22.65,
+        "actual": 15.57
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 21.91,
+        "actual": 20.53
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 24.3,
+        "actual": 24.08
+      },
+      {
+        "end": "2026-06-01",
+        "prediction": 24.74,
+        "actual": 32.3
+      },
+      {
+        "end": "2026-06-08",
+        "prediction": 26.47,
+        "actual": 33.25
+      },
+      {
+        "end": "2026-06-15",
+        "prediction": 31.2,
+        "actual": 31.7
+      },
+      {
+        "end": "2026-06-23",
+        "prediction": 29.18,
+        "actual": 47.36
+      },
+      {
+        "end": "2026-06-30",
+        "prediction": 34.87,
+        "actual": 36.56
+      },
+      {
+        "end": "2026-07-08",
+        "prediction": 31.45,
+        "actual": 14.16
+      },
+      {
+        "end": "2026-07-15",
+        "prediction": 26.08,
+        "actual": 24.5
+      },
+      {
+        "end": "2026-07-22",
+        "prediction": 24.13,
+        "actual": 20.79
+      },
+      {
+        "end": "2026-07-29",
+        "prediction": 26.27,
+        "actual": 36.1
+      },
+      {
+        "end": "2026-08-05",
+        "prediction": 28.41,
+        "actual": 111.45
+      },
+      {
+        "end": "2026-08-12",
+        "prediction": 25.68,
+        "actual": 22.76
+      },
+      {
+        "end": "2026-08-19",
+        "prediction": 30.71,
+        "actual": 20.36
+      },
+      {
+        "end": "2026-08-26",
+        "prediction": 24.85,
+        "actual": 18.86
+      },
+      {
+        "end": "2026-09-02",
+        "prediction": 23.51,
+        "actual": 37.25
+      },
+      {
+        "end": "2026-09-10",
+        "prediction": 31.91,
+        "actual": 17.34
+      },
+      {
+        "end": "2026-09-17",
+        "prediction": 30.16,
+        "actual": 27.39
+      },
+      {
+        "end": "2026-09-24",
+        "prediction": 30.02,
+        "actual": 23.95
+      },
+      {
+        "end": "2026-10-01",
+        "prediction": 29.76,
+        "actual": 12.72
+      },
+      {
+        "end": "2026-10-08",
+        "prediction": 28.47,
+        "actual": 25.23
+      },
+      {
+        "end": "2026-10-15",
+        "prediction": 27.89,
+        "actual": 27.52
+      },
+      {
+        "end": "2026-10-22",
+        "prediction": 28.28,
+        "actual": 49.73
+      },
+      {
+        "end": "2026-10-29",
+        "prediction": 31.69,
+        "actual": 33.92
+      },
+      {
+        "end": "2026-11-05",
+        "prediction": 29.18,
+        "actual": 50.73
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 27.31,
+        "actual": 26.54
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 27.35,
+        "actual": 45.62
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 31.18,
+        "actual": 53.03
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 34.1,
+        "actual": 22.52
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 31.64,
+        "actual": 25.94
+      }
+    ]
+  },
+  "GOOGL": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 34.717,
+    "recent": 46.057,
+    "validation": {
+      "20-session average": 12.992,
+      "Log ridge": 9.688,
+      "Extra Trees": 9.937,
+      "Gradient boosting": 10.449
+    },
+    "mae": 11.72,
+    "baselineMae": 14.647,
+    "backtest": [
+      {
+        "end": "2025-12-19",
+        "prediction": 24.19,
+        "actual": 29.38
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 24.57,
+        "actual": 12.1
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 25.77,
+        "actual": 7.88
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 24.77,
+        "actual": 22.82
+      },
+      {
+        "end": "2026-01-21",
+        "prediction": 22.67,
+        "actual": 23.99
+      },
+      {
+        "end": "2026-01-28",
+        "prediction": 25.93,
+        "actual": 14.19
+      },
+      {
+        "end": "2026-02-04",
+        "prediction": 23.95,
+        "actual": 20.73
+      },
+      {
+        "end": "2026-02-11",
+        "prediction": 25.71,
+        "actual": 28.51
+      },
+      {
+        "end": "2026-02-19",
+        "prediction": 29.9,
+        "actual": 12.77
+      },
+      {
+        "end": "2026-02-26",
+        "prediction": 26.7,
+        "actual": 31.97
+      },
+      {
+        "end": "2026-03-05",
+        "prediction": 25.16,
+        "actual": 17.93
+      },
+      {
+        "end": "2026-03-12",
+        "prediction": 25.2,
+        "actual": 23.02
+      },
+      {
+        "end": "2026-03-19",
+        "prediction": 23.01,
+        "actual": 16.63
+      },
+      {
+        "end": "2026-03-26",
+        "prediction": 21.48,
+        "actual": 40.07
+      },
+      {
+        "end": "2026-04-02",
+        "prediction": 28.2,
+        "actual": 46.25
+      },
+      {
+        "end": "2026-04-10",
+        "prediction": 26.6,
+        "actual": 31.81
+      },
+      {
+        "end": "2026-04-17",
+        "prediction": 25.55,
+        "actual": 30.68
+      },
+      {
+        "end": "2026-04-24",
+        "prediction": 25.56,
+        "actual": 23.46
+      },
+      {
+        "end": "2026-05-01",
+        "prediction": 24.21,
+        "actual": 68.53
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 20.28,
+        "actual": 20.91
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 19.25,
+        "actual": 36.1
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 21.48,
+        "actual": 19.16
+      },
+      {
+        "end": "2026-06-01",
+        "prediction": 21.22,
+        "actual": 22.47
+      },
+      {
+        "end": "2026-06-08",
+        "prediction": 27.05,
+        "actual": 40.26
+      },
+      {
+        "end": "2026-06-15",
+        "prediction": 32.77,
+        "actual": 24.92
+      },
+      {
+        "end": "2026-06-23",
+        "prediction": 28.76,
+        "actual": 42.74
+      },
+      {
+        "end": "2026-06-30",
+        "prediction": 32.27,
+        "actual": 36.86
+      },
+      {
+        "end": "2026-07-08",
+        "prediction": 30.29,
+        "actual": 18.12
+      },
+      {
+        "end": "2026-07-15",
+        "prediction": 26.54,
+        "actual": 28.66
+      },
+      {
+        "end": "2026-07-22",
+        "prediction": 26.72,
+        "actual": 39.98
+      },
+      {
+        "end": "2026-07-29",
+        "prediction": 31.91,
+        "actual": 57.29
+      },
+      {
+        "end": "2026-08-05",
+        "prediction": 28.6,
+        "actual": 65.12
+      },
+      {
+        "end": "2026-08-12",
+        "prediction": 33.47,
+        "actual": 30.75
+      },
+      {
+        "end": "2026-08-19",
+        "prediction": 35.51,
+        "actual": 7.15
+      },
+      {
+        "end": "2026-08-26",
+        "prediction": 27.84,
+        "actual": 17.26
+      },
+      {
+        "end": "2026-09-02",
+        "prediction": 25.92,
+        "actual": 22.04
+      },
+      {
+        "end": "2026-09-10",
+        "prediction": 25.23,
+        "actual": 21.93
+      },
+      {
+        "end": "2026-09-17",
+        "prediction": 27.16,
+        "actual": 29.08
+      },
+      {
+        "end": "2026-09-24",
+        "prediction": 26.73,
+        "actual": 32.29
+      },
+      {
+        "end": "2026-10-01",
+        "prediction": 28.56,
+        "actual": 14.88
+      },
+      {
+        "end": "2026-10-08",
+        "prediction": 26.21,
+        "actual": 14.72
+      },
+      {
+        "end": "2026-10-15",
+        "prediction": 23.98,
+        "actual": 14.86
+      },
+      {
+        "end": "2026-10-22",
+        "prediction": 23.36,
+        "actual": 32.97
+      },
+      {
+        "end": "2026-10-29",
+        "prediction": 28.2,
+        "actual": 97.48
+      },
+      {
+        "end": "2026-11-05",
+        "prediction": 30.31,
+        "actual": 29.24
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 22.57,
+        "actual": 21.97
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 19.4,
+        "actual": 40.71
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 24.47,
+        "actual": 50.97
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 31.22,
+        "actual": 57.52
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 32.79,
+        "actual": 30.35
+      }
+    ]
+  },
+  "META": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 34.738,
+    "recent": 49.356,
+    "validation": {
+      "20-session average": 16.544,
+      "Log ridge": 11.856,
+      "Extra Trees": 12.158,
+      "Gradient boosting": 11.882
+    },
+    "mae": 15.168,
+    "baselineMae": 18.06,
+    "backtest": [
+      {
+        "end": "2025-12-19",
+        "prediction": 27.93,
+        "actual": 22.14
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 25.54,
+        "actual": 8.66
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 25.72,
+        "actual": 17.22
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 27.05,
+        "actual": 23.01
+      },
+      {
+        "end": "2026-01-21",
+        "prediction": 29.02,
+        "actual": 28.43
+      },
+      {
+        "end": "2026-01-28",
+        "prediction": 31.05,
+        "actual": 43.62
+      },
+      {
+        "end": "2026-02-04",
+        "prediction": 24.44,
+        "actual": 79.23
+      },
+      {
+        "end": "2026-02-11",
+        "prediction": 31.38,
+        "actual": 20.49
+      },
+      {
+        "end": "2026-02-19",
+        "prediction": 26.43,
+        "actual": 23.62
+      },
+      {
+        "end": "2026-02-26",
+        "prediction": 26.35,
+        "actual": 28.6
+      },
+      {
+        "end": "2026-03-05",
+        "prediction": 25.95,
+        "actual": 19.3
+      },
+      {
+        "end": "2026-03-12",
+        "prediction": 27.64,
+        "actual": 26.25
+      },
+      {
+        "end": "2026-03-19",
+        "prediction": 30.18,
+        "actual": 34.93
+      },
+      {
+        "end": "2026-03-26",
+        "prediction": 31.84,
+        "actual": 63.54
+      },
+      {
+        "end": "2026-04-02",
+        "prediction": 38.15,
+        "actual": 56.97
+      },
+      {
+        "end": "2026-04-10",
+        "prediction": 36.98,
+        "actual": 48.42
+      },
+      {
+        "end": "2026-04-17",
+        "prediction": 32.68,
+        "actual": 35.17
+      },
+      {
+        "end": "2026-04-24",
+        "prediction": 28.0,
+        "actual": 30.71
+      },
+      {
+        "end": "2026-05-01",
+        "prediction": 27.97,
+        "actual": 64.17
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 34.26,
+        "actual": 14.81
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 27.99,
+        "actual": 21.53
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 28.47,
+        "actual": 11.85
+      },
+      {
+        "end": "2026-06-01",
+        "prediction": 27.15,
+        "actual": 45.37
+      },
+      {
+        "end": "2026-06-08",
+        "prediction": 30.38,
+        "actual": 51.09
+      },
+      {
+        "end": "2026-06-15",
+        "prediction": 35.78,
+        "actual": 36.68
+      },
+      {
+        "end": "2026-06-23",
+        "prediction": 34.87,
+        "actual": 45.42
+      },
+      {
+        "end": "2026-06-30",
+        "prediction": 39.36,
+        "actual": 27.18
+      },
+      {
+        "end": "2026-07-08",
+        "prediction": 33.36,
+        "actual": 76.34
+      },
+      {
+        "end": "2026-07-15",
+        "prediction": 33.59,
+        "actual": 58.49
+      },
+      {
+        "end": "2026-07-22",
+        "prediction": 31.24,
+        "actual": 32.66
+      },
+      {
+        "end": "2026-07-29",
+        "prediction": 32.48,
+        "actual": 29.08
+      },
+      {
+        "end": "2026-08-05",
+        "prediction": 32.21,
+        "actual": 75.63
+      },
+      {
+        "end": "2026-08-12",
+        "prediction": 39.9,
+        "actual": 25.34
+      },
+      {
+        "end": "2026-08-19",
+        "prediction": 36.99,
+        "actual": 46.09
+      },
+      {
+        "end": "2026-08-26",
+        "prediction": 40.76,
+        "actual": 20.34
+      },
+      {
+        "end": "2026-09-02",
+        "prediction": 30.8,
+        "actual": 22.82
+      },
+      {
+        "end": "2026-09-10",
+        "prediction": 30.54,
+        "actual": 51.4
+      },
+      {
+        "end": "2026-09-17",
+        "prediction": 29.04,
+        "actual": 22.37
+      },
+      {
+        "end": "2026-09-24",
+        "prediction": 24.22,
+        "actual": 84.67
+      },
+      {
+        "end": "2026-10-01",
+        "prediction": 27.13,
+        "actual": 49.83
+      },
+      {
+        "end": "2026-10-08",
+        "prediction": 32.25,
+        "actual": 21.98
+      },
+      {
+        "end": "2026-10-15",
+        "prediction": 27.31,
+        "actual": 38.21
+      },
+      {
+        "end": "2026-10-22",
+        "prediction": 28.67,
+        "actual": 59.29
+      },
+      {
+        "end": "2026-10-29",
+        "prediction": 45.14,
+        "actual": 25.21
+      },
+      {
+        "end": "2026-11-05",
+        "prediction": 36.29,
+        "actual": 37.54
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 36.88,
+        "actual": 39.03
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 35.88,
+        "actual": 36.66
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 36.47,
+        "actual": 71.04
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 39.71,
+        "actual": 27.02
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 35.25,
+        "actual": 51.23
+      }
+    ]
+  },
+  "TSLA": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 54.891,
+    "recent": 70.574,
+    "validation": {
+      "20-session average": 22.442,
+      "Log ridge": 18.919,
+      "Extra Trees": 19.022,
+      "Gradient boosting": 19.004
+    },
+    "mae": 15.652,
+    "baselineMae": 16.469,
+    "backtest": [
+      {
+        "end": "2025-12-19",
+        "prediction": 39.99,
+        "actual": 52.85
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 40.71,
+        "actual": 30.47
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 45.58,
+        "actual": 42.9
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 45.18,
+        "actual": 18.05
+      },
+      {
+        "end": "2026-01-21",
+        "prediction": 44.26,
+        "actual": 38.7
+      },
+      {
+        "end": "2026-01-28",
+        "prediction": 43.05,
+        "actual": 37.16
+      },
+      {
+        "end": "2026-02-04",
+        "prediction": 43.5,
+        "actual": 45.99
+      },
+      {
+        "end": "2026-02-11",
+        "prediction": 44.11,
+        "actual": 33.97
+      },
+      {
+        "end": "2026-02-19",
+        "prediction": 43.71,
+        "actual": 22.19
+      },
+      {
+        "end": "2026-02-26",
+        "prediction": 43.8,
+        "actual": 33.77
+      },
+      {
+        "end": "2026-03-05",
+        "prediction": 41.42,
+        "actual": 32.72
+      },
+      {
+        "end": "2026-03-12",
+        "prediction": 41.22,
+        "actual": 31.59
+      },
+      {
+        "end": "2026-03-19",
+        "prediction": 41.69,
+        "actual": 28.53
+      },
+      {
+        "end": "2026-03-26",
+        "prediction": 39.03,
+        "actual": 43.17
+      },
+      {
+        "end": "2026-04-02",
+        "prediction": 39.17,
+        "actual": 59.04
+      },
+      {
+        "end": "2026-04-10",
+        "prediction": 41.64,
+        "actual": 22.7
+      },
+      {
+        "end": "2026-04-17",
+        "prediction": 44.94,
+        "actual": 61.54
+      },
+      {
+        "end": "2026-04-24",
+        "prediction": 37.97,
+        "actual": 32.0
+      },
+      {
+        "end": "2026-05-01",
+        "prediction": 45.12,
+        "actual": 25.37
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 37.15,
+        "actual": 40.41
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 35.7,
+        "actual": 51.48
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 39.85,
+        "actual": 35.33
+      },
+      {
+        "end": "2026-06-01",
+        "prediction": 41.13,
+        "actual": 38.63
+      },
+      {
+        "end": "2026-06-08",
+        "prediction": 40.77,
+        "actual": 59.92
+      },
+      {
+        "end": "2026-06-15",
+        "prediction": 43.62,
+        "actual": 49.78
+      },
+      {
+        "end": "2026-06-23",
+        "prediction": 44.76,
+        "actual": 47.46
+      },
+      {
+        "end": "2026-06-30",
+        "prediction": 46.25,
+        "actual": 61.27
+      },
+      {
+        "end": "2026-07-08",
+        "prediction": 42.8,
+        "actual": 79.53
+      },
+      {
+        "end": "2026-07-15",
+        "prediction": 50.03,
+        "actual": 32.25
+      },
+      {
+        "end": "2026-07-22",
+        "prediction": 51.26,
+        "actual": 35.32
+      },
+      {
+        "end": "2026-07-29",
+        "prediction": 46.04,
+        "actual": 114.83
+      },
+      {
+        "end": "2026-08-05",
+        "prediction": 55.86,
+        "actual": 39.03
+      },
+      {
+        "end": "2026-08-12",
+        "prediction": 54.18,
+        "actual": 24.18
+      },
+      {
+        "end": "2026-08-19",
+        "prediction": 46.34,
+        "actual": 40.67
+      },
+      {
+        "end": "2026-08-26",
+        "prediction": 43.39,
+        "actual": 47.67
+      },
+      {
+        "end": "2026-09-02",
+        "prediction": 42.92,
+        "actual": 49.73
+      },
+      {
+        "end": "2026-09-10",
+        "prediction": 43.54,
+        "actual": 64.18
+      },
+      {
+        "end": "2026-09-17",
+        "prediction": 46.24,
+        "actual": 21.42
+      },
+      {
+        "end": "2026-09-24",
+        "prediction": 49.98,
+        "actual": 23.03
+      },
+      {
+        "end": "2026-10-01",
+        "prediction": 42.74,
+        "actual": 32.23
+      },
+      {
+        "end": "2026-10-08",
+        "prediction": 42.84,
+        "actual": 36.76
+      },
+      {
+        "end": "2026-10-15",
+        "prediction": 38.17,
+        "actual": 25.19
+      },
+      {
+        "end": "2026-10-22",
+        "prediction": 41.13,
+        "actual": 45.8
+      },
+      {
+        "end": "2026-10-29",
+        "prediction": 38.38,
+        "actual": 46.35
+      },
+      {
+        "end": "2026-11-05",
+        "prediction": 38.73,
+        "actual": 85.49
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 43.84,
+        "actual": 53.8
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 43.27,
+        "actual": 29.88
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 45.88,
+        "actual": 102.45
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 47.92,
+        "actual": 38.47
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 49.37,
+        "actual": 83.99
+      }
+    ]
+  },
+  "JPM": {
+    "asOf": "2026-12-11",
+    "model": "Extra Trees",
+    "forecast": 23.48,
+    "recent": 24.842,
+    "validation": {
+      "20-session average": 9.359,
+      "Log ridge": 7.876,
+      "Extra Trees": 7.636,
+      "Gradient boosting": 7.998
+    },
+    "mae": 6.444,
+    "baselineMae": 7.279,
+    "backtest": [
+      {
+        "end": "2025-12-19",
+        "prediction": 19.53,
+        "actual": 14.92
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 20.62,
+        "actual": 18.64
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 18.18,
+        "actual": 19.99
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 18.98,
+        "actual": 36.5
+      },
+      {
+        "end": "2026-01-21",
+        "prediction": 24.55,
+        "actual": 24.89
+      },
+      {
+        "end": "2026-01-28",
+        "prediction": 22.8,
+        "actual": 16.58
+      },
+      {
+        "end": "2026-02-04",
+        "prediction": 23.67,
+        "actual": 21.6
+      },
+      {
+        "end": "2026-02-11",
+        "prediction": 18.37,
+        "actual": 37.01
+      },
+      {
+        "end": "2026-02-19",
+        "prediction": 22.09,
+        "actual": 22.13
+      },
+      {
+        "end": "2026-02-26",
+        "prediction": 22.71,
+        "actual": 34.97
+      },
+      {
+        "end": "2026-03-05",
+        "prediction": 21.65,
+        "actual": 21.67
+      },
+      {
+        "end": "2026-03-12",
+        "prediction": 26.83,
+        "actual": 15.8
+      },
+      {
+        "end": "2026-03-19",
+        "prediction": 23.68,
+        "actual": 7.48
+      },
+      {
+        "end": "2026-03-26",
+        "prediction": 19.02,
+        "actual": 15.91
+      },
+      {
+        "end": "2026-04-02",
+        "prediction": 18.29,
+        "actual": 33.83
+      },
+      {
+        "end": "2026-04-10",
+        "prediction": 19.35,
+        "actual": 25.91
+      },
+      {
+        "end": "2026-04-17",
+        "prediction": 17.77,
+        "actual": 18.39
+      },
+      {
+        "end": "2026-04-24",
+        "prediction": 22.21,
+        "actual": 19.52
+      },
+      {
+        "end": "2026-05-01",
+        "prediction": 22.99,
+        "actual": 13.03
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 17.98,
+        "actual": 27.9
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 20.95,
+        "actual": 17.3
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 20.65,
+        "actual": 21.95
+      },
+      {
+        "end": "2026-06-01",
+        "prediction": 18.8,
+        "actual": 20.57
+      },
+      {
+        "end": "2026-06-08",
+        "prediction": 21.26,
+        "actual": 25.91
+      },
+      {
+        "end": "2026-06-15",
+        "prediction": 17.35,
+        "actual": 21.17
+      },
+      {
+        "end": "2026-06-23",
+        "prediction": 19.35,
+        "actual": 34.82
+      },
+      {
+        "end": "2026-06-30",
+        "prediction": 17.94,
+        "actual": 14.27
+      },
+      {
+        "end": "2026-07-08",
+        "prediction": 20.53,
+        "actual": 24.48
+      },
+      {
+        "end": "2026-07-15",
+        "prediction": 20.4,
+        "actual": 22.44
+      },
+      {
+        "end": "2026-07-22",
+        "prediction": 18.7,
+        "actual": 17.64
+      },
+      {
+        "end": "2026-07-29",
+        "prediction": 21.18,
+        "actual": 27.33
+      },
+      {
+        "end": "2026-08-05",
+        "prediction": 21.38,
+        "actual": 16.45
+      },
+      {
+        "end": "2026-08-12",
+        "prediction": 17.86,
+        "actual": 10.83
+      },
+      {
+        "end": "2026-08-19",
+        "prediction": 18.51,
+        "actual": 13.77
+      },
+      {
+        "end": "2026-08-26",
+        "prediction": 21.49,
+        "actual": 14.98
+      },
+      {
+        "end": "2026-09-02",
+        "prediction": 21.25,
+        "actual": 9.37
+      },
+      {
+        "end": "2026-09-10",
+        "prediction": 19.0,
+        "actual": 17.16
+      },
+      {
+        "end": "2026-09-17",
+        "prediction": 20.79,
+        "actual": 15.95
+      },
+      {
+        "end": "2026-09-24",
+        "prediction": 18.03,
+        "actual": 25.79
+      },
+      {
+        "end": "2026-10-01",
+        "prediction": 19.51,
+        "actual": 19.64
+      },
+      {
+        "end": "2026-10-08",
+        "prediction": 18.86,
+        "actual": 6.12
+      },
+      {
+        "end": "2026-10-15",
+        "prediction": 15.92,
+        "actual": 11.14
+      },
+      {
+        "end": "2026-10-22",
+        "prediction": 15.26,
+        "actual": 16.42
+      },
+      {
+        "end": "2026-10-29",
+        "prediction": 15.84,
+        "actual": 16.91
+      },
+      {
+        "end": "2026-11-05",
+        "prediction": 14.94,
+        "actual": 45.19
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 19.74,
+        "actual": 17.29
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 17.96,
+        "actual": 29.4
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 25.57,
+        "actual": 29.34
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 24.21,
+        "actual": 12.39
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 19.93,
+        "actual": 24.29
+      }
+    ]
+  },
+  "SAP.DE": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 29.241,
+    "recent": 37.09,
+    "validation": {
+      "20-session average": 11.514,
+      "Log ridge": 9.381,
+      "Extra Trees": 9.708,
+      "Gradient boosting": 9.54
+    },
+    "mae": 15.492,
+    "baselineMae": 17.779,
+    "backtest": [
+      {
+        "end": "2025-12-23",
+        "prediction": 20.25,
+        "actual": 9.1
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 18.83,
+        "actual": 30.4
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 22.42,
+        "actual": 30.43
+      },
+      {
+        "end": "2026-01-20",
+        "prediction": 19.13,
+        "actual": 36.12
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 28.98,
+        "actual": 38.81
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 25.31,
+        "actual": 132.61
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 42.3,
+        "actual": 24.76
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 20.67,
+        "actual": 41.77
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 25.61,
+        "actual": 34.65
+      },
+      {
+        "end": "2026-03-03",
+        "prediction": 24.74,
+        "actual": 29.55
+      },
+      {
+        "end": "2026-03-10",
+        "prediction": 23.07,
+        "actual": 21.19
+      },
+      {
+        "end": "2026-03-17",
+        "prediction": 22.37,
+        "actual": 19.78
+      },
+      {
+        "end": "2026-03-24",
+        "prediction": 23.9,
+        "actual": 46.03
+      },
+      {
+        "end": "2026-03-31",
+        "prediction": 35.39,
+        "actual": 26.79
+      },
+      {
+        "end": "2026-04-09",
+        "prediction": 28.84,
+        "actual": 58.13
+      },
+      {
+        "end": "2026-04-16",
+        "prediction": 36.14,
+        "actual": 33.04
+      },
+      {
+        "end": "2026-04-23",
+        "prediction": 25.62,
+        "actual": 57.25
+      },
+      {
+        "end": "2026-04-30",
+        "prediction": 32.96,
+        "actual": 36.47
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 25.51,
+        "actual": 30.54
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 22.53,
+        "actual": 44.71
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 29.01,
+        "actual": 49.32
+      },
+      {
+        "end": "2026-05-29",
+        "prediction": 21.9,
+        "actual": 27.28
+      },
+      {
+        "end": "2026-06-05",
+        "prediction": 21.78,
+        "actual": 78.22
+      },
+      {
+        "end": "2026-06-12",
+        "prediction": 24.79,
+        "actual": 57.63
+      },
+      {
+        "end": "2026-06-19",
+        "prediction": 40.32,
+        "actual": 36.9
+      },
+      {
+        "end": "2026-06-26",
+        "prediction": 36.2,
+        "actual": 26.01
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 38.2,
+        "actual": 40.56
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 33.56,
+        "actual": 35.65
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 30.92,
+        "actual": 26.29
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 26.1,
+        "actual": 70.66
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 29.14,
+        "actual": 72.15
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 28.82,
+        "actual": 44.71
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 23.34,
+        "actual": 27.96
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 23.65,
+        "actual": 19.94
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 19.02,
+        "actual": 44.32
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 22.72,
+        "actual": 31.79
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 26.42,
+        "actual": 23.68
+      },
+      {
+        "end": "2026-09-18",
+        "prediction": 27.18,
+        "actual": 40.35
+      },
+      {
+        "end": "2026-09-25",
+        "prediction": 30.05,
+        "actual": 19.5
+      },
+      {
+        "end": "2026-10-02",
+        "prediction": 27.33,
+        "actual": 14.61
+      },
+      {
+        "end": "2026-10-09",
+        "prediction": 24.47,
+        "actual": 31.83
+      },
+      {
+        "end": "2026-10-16",
+        "prediction": 23.59,
+        "actual": 22.71
+      },
+      {
+        "end": "2026-10-23",
+        "prediction": 21.79,
+        "actual": 34.04
+      },
+      {
+        "end": "2026-10-30",
+        "prediction": 20.31,
+        "actual": 15.04
+      },
+      {
+        "end": "2026-11-06",
+        "prediction": 20.83,
+        "actual": 33.82
+      },
+      {
+        "end": "2026-11-13",
+        "prediction": 22.34,
+        "actual": 9.54
+      },
+      {
+        "end": "2026-11-20",
+        "prediction": 20.87,
+        "actual": 56.79
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 34.77,
+        "actual": 24.27
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 25.17,
+        "actual": 27.15
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 26.46,
+        "actual": 30.83
+      }
+    ]
+  },
+  "SIE.DE": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 29.804,
+    "recent": 36.282,
+    "validation": {
+      "20-session average": 14.314,
+      "Log ridge": 11.311,
+      "Extra Trees": 11.471,
+      "Gradient boosting": 11.69
+    },
+    "mae": 9.818,
+    "baselineMae": 10.532,
+    "backtest": [
+      {
+        "end": "2025-12-23",
+        "prediction": 21.18,
+        "actual": 17.94
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 20.53,
+        "actual": 15.96
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 20.04,
+        "actual": 31.93
+      },
+      {
+        "end": "2026-01-20",
+        "prediction": 21.63,
+        "actual": 16.08
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 22.03,
+        "actual": 17.27
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 22.0,
+        "actual": 19.38
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 21.72,
+        "actual": 58.4
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 22.81,
+        "actual": 50.27
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 26.63,
+        "actual": 35.14
+      },
+      {
+        "end": "2026-03-03",
+        "prediction": 25.39,
+        "actual": 48.79
+      },
+      {
+        "end": "2026-03-10",
+        "prediction": 33.83,
+        "actual": 48.65
+      },
+      {
+        "end": "2026-03-17",
+        "prediction": 28.52,
+        "actual": 21.8
+      },
+      {
+        "end": "2026-03-24",
+        "prediction": 30.04,
+        "actual": 43.61
+      },
+      {
+        "end": "2026-03-31",
+        "prediction": 34.42,
+        "actual": 20.11
+      },
+      {
+        "end": "2026-04-09",
+        "prediction": 28.1,
+        "actual": 78.96
+      },
+      {
+        "end": "2026-04-16",
+        "prediction": 26.84,
+        "actual": 28.25
+      },
+      {
+        "end": "2026-04-23",
+        "prediction": 23.38,
+        "actual": 28.33
+      },
+      {
+        "end": "2026-04-30",
+        "prediction": 23.97,
+        "actual": 32.62
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 23.74,
+        "actual": 38.5
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 25.25,
+        "actual": 44.57
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 29.2,
+        "actual": 25.54
+      },
+      {
+        "end": "2026-05-29",
+        "prediction": 24.97,
+        "actual": 25.41
+      },
+      {
+        "end": "2026-06-05",
+        "prediction": 26.09,
+        "actual": 22.8
+      },
+      {
+        "end": "2026-06-12",
+        "prediction": 24.86,
+        "actual": 24.98
+      },
+      {
+        "end": "2026-06-19",
+        "prediction": 24.91,
+        "actual": 20.43
+      },
+      {
+        "end": "2026-06-26",
+        "prediction": 23.6,
+        "actual": 24.77
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 26.58,
+        "actual": 42.08
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 23.25,
+        "actual": 39.86
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 27.33,
+        "actual": 18.18
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 27.19,
+        "actual": 19.55
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 24.92,
+        "actual": 25.82
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 23.16,
+        "actual": 38.05
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 22.88,
+        "actual": 13.08
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 21.21,
+        "actual": 20.55
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 22.54,
+        "actual": 15.92
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 20.83,
+        "actual": 26.43
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 23.55,
+        "actual": 33.67
+      },
+      {
+        "end": "2026-09-18",
+        "prediction": 25.01,
+        "actual": 21.59
+      },
+      {
+        "end": "2026-09-25",
+        "prediction": 24.75,
+        "actual": 26.76
+      },
+      {
+        "end": "2026-10-02",
+        "prediction": 23.92,
+        "actual": 23.68
+      },
+      {
+        "end": "2026-10-09",
+        "prediction": 23.31,
+        "actual": 35.92
+      },
+      {
+        "end": "2026-10-16",
+        "prediction": 23.9,
+        "actual": 15.26
+      },
+      {
+        "end": "2026-10-23",
+        "prediction": 22.94,
+        "actual": 40.18
+      },
+      {
+        "end": "2026-10-30",
+        "prediction": 26.91,
+        "actual": 31.27
+      },
+      {
+        "end": "2026-11-06",
+        "prediction": 25.75,
+        "actual": 32.81
+      },
+      {
+        "end": "2026-11-13",
+        "prediction": 26.68,
+        "actual": 27.54
+      },
+      {
+        "end": "2026-11-20",
+        "prediction": 25.2,
+        "actual": 39.78
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 29.0,
+        "actual": 50.51
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 29.61,
+        "actual": 28.26
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 26.57,
+        "actual": 18.25
+      }
+    ]
+  },
+  "ALV.DE": {
+    "asOf": "2026-12-11",
+    "model": "Gradient boosting",
+    "forecast": 17.184,
+    "recent": 17.89,
+    "validation": {
+      "20-session average": 8.886,
+      "Log ridge": 7.428,
+      "Extra Trees": 7.085,
+      "Gradient boosting": 6.982
+    },
+    "mae": 5.771,
+    "baselineMae": 6.828,
+    "backtest": [
+      {
+        "end": "2025-12-23",
+        "prediction": 13.33,
+        "actual": 8.1
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 12.72,
+        "actual": 11.87
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 13.12,
+        "actual": 21.65
+      },
+      {
+        "end": "2026-01-20",
+        "prediction": 14.5,
+        "actual": 12.79
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 15.13,
+        "actual": 16.62
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 19.17,
+        "actual": 16.94
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 15.27,
+        "actual": 22.44
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 14.48,
+        "actual": 21.6
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 14.48,
+        "actual": 11.12
+      },
+      {
+        "end": "2026-03-03",
+        "prediction": 14.43,
+        "actual": 38.01
+      },
+      {
+        "end": "2026-03-10",
+        "prediction": 21.66,
+        "actual": 28.15
+      },
+      {
+        "end": "2026-03-17",
+        "prediction": 16.51,
+        "actual": 15.08
+      },
+      {
+        "end": "2026-03-24",
+        "prediction": 14.82,
+        "actual": 17.63
+      },
+      {
+        "end": "2026-03-31",
+        "prediction": 17.98,
+        "actual": 17.03
+      },
+      {
+        "end": "2026-04-09",
+        "prediction": 13.77,
+        "actual": 26.51
+      },
+      {
+        "end": "2026-04-16",
+        "prediction": 13.14,
+        "actual": 10.85
+      },
+      {
+        "end": "2026-04-23",
+        "prediction": 13.49,
+        "actual": 15.47
+      },
+      {
+        "end": "2026-04-30",
+        "prediction": 14.01,
+        "actual": 16.75
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 14.01,
+        "actual": 47.81
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 17.79,
+        "actual": 21.88
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 12.96,
+        "actual": 14.36
+      },
+      {
+        "end": "2026-05-29",
+        "prediction": 13.29,
+        "actual": 18.98
+      },
+      {
+        "end": "2026-06-05",
+        "prediction": 13.17,
+        "actual": 21.04
+      },
+      {
+        "end": "2026-06-12",
+        "prediction": 14.45,
+        "actual": 12.11
+      },
+      {
+        "end": "2026-06-19",
+        "prediction": 15.01,
+        "actual": 17.09
+      },
+      {
+        "end": "2026-06-26",
+        "prediction": 14.94,
+        "actual": 12.21
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 15.03,
+        "actual": 12.06
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 14.84,
+        "actual": 11.22
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 14.88,
+        "actual": 11.06
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 14.88,
+        "actual": 7.67
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 14.65,
+        "actual": 11.01
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 15.37,
+        "actual": 14.12
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 12.93,
+        "actual": 12.25
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 13.0,
+        "actual": 11.48
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 12.79,
+        "actual": 19.3
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 13.39,
+        "actual": 9.53
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 13.08,
+        "actual": 15.8
+      },
+      {
+        "end": "2026-09-18",
+        "prediction": 13.4,
+        "actual": 15.1
+      },
+      {
+        "end": "2026-09-25",
+        "prediction": 13.92,
+        "actual": 39.78
+      },
+      {
+        "end": "2026-10-02",
+        "prediction": 22.05,
+        "actual": 16.09
+      },
+      {
+        "end": "2026-10-09",
+        "prediction": 16.69,
+        "actual": 12.16
+      },
+      {
+        "end": "2026-10-16",
+        "prediction": 16.67,
+        "actual": 12.73
+      },
+      {
+        "end": "2026-10-23",
+        "prediction": 14.71,
+        "actual": 21.05
+      },
+      {
+        "end": "2026-10-30",
+        "prediction": 14.58,
+        "actual": 10.77
+      },
+      {
+        "end": "2026-11-06",
+        "prediction": 13.96,
+        "actual": 36.72
+      },
+      {
+        "end": "2026-11-13",
+        "prediction": 12.36,
+        "actual": 20.38
+      },
+      {
+        "end": "2026-11-20",
+        "prediction": 13.01,
+        "actual": 18.88
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 14.18,
+        "actual": 14.25
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 14.45,
+        "actual": 13.34
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 15.17,
+        "actual": 23.3
+      }
+    ]
+  },
+  "BMW.DE": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 23.221,
+    "recent": 29.426,
+    "validation": {
+      "20-session average": 12.227,
+      "Log ridge": 11.414,
+      "Extra Trees": 11.772,
+      "Gradient boosting": 12.078
+    },
+    "mae": 9.374,
+    "baselineMae": 11.269,
+    "backtest": [
+      {
+        "end": "2025-12-23",
+        "prediction": 21.91,
+        "actual": 9.95
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 21.9,
+        "actual": 32.39
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 23.57,
+        "actual": 20.8
+      },
+      {
+        "end": "2026-01-20",
+        "prediction": 20.54,
+        "actual": 33.75
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 22.2,
+        "actual": 12.62
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 22.4,
+        "actual": 6.33
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 21.48,
+        "actual": 33.05
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 21.74,
+        "actual": 19.5
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 20.54,
+        "actual": 27.45
+      },
+      {
+        "end": "2026-03-03",
+        "prediction": 20.71,
+        "actual": 42.73
+      },
+      {
+        "end": "2026-03-10",
+        "prediction": 21.39,
+        "actual": 24.84
+      },
+      {
+        "end": "2026-03-17",
+        "prediction": 20.99,
+        "actual": 21.77
+      },
+      {
+        "end": "2026-03-24",
+        "prediction": 21.38,
+        "actual": 31.75
+      },
+      {
+        "end": "2026-03-31",
+        "prediction": 22.34,
+        "actual": 12.2
+      },
+      {
+        "end": "2026-04-09",
+        "prediction": 21.49,
+        "actual": 39.19
+      },
+      {
+        "end": "2026-04-16",
+        "prediction": 23.14,
+        "actual": 20.39
+      },
+      {
+        "end": "2026-04-23",
+        "prediction": 20.94,
+        "actual": 32.26
+      },
+      {
+        "end": "2026-04-30",
+        "prediction": 22.07,
+        "actual": 22.67
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 21.58,
+        "actual": 43.85
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 24.13,
+        "actual": 45.1
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 22.85,
+        "actual": 7.8
+      },
+      {
+        "end": "2026-05-29",
+        "prediction": 22.95,
+        "actual": 24.06
+      },
+      {
+        "end": "2026-06-05",
+        "prediction": 23.34,
+        "actual": 23.16
+      },
+      {
+        "end": "2026-06-12",
+        "prediction": 21.47,
+        "actual": 20.91
+      },
+      {
+        "end": "2026-06-19",
+        "prediction": 22.05,
+        "actual": 69.94
+      },
+      {
+        "end": "2026-06-26",
+        "prediction": 22.84,
+        "actual": 23.45
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 23.87,
+        "actual": 33.12
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 24.97,
+        "actual": 27.32
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 23.75,
+        "actual": 22.45
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 25.09,
+        "actual": 13.53
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 24.07,
+        "actual": 29.31
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 25.05,
+        "actual": 20.38
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 22.99,
+        "actual": 17.97
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 22.86,
+        "actual": 19.33
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 22.81,
+        "actual": 42.42
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 24.77,
+        "actual": 21.71
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 23.39,
+        "actual": 15.54
+      },
+      {
+        "end": "2026-09-18",
+        "prediction": 21.44,
+        "actual": 35.76
+      },
+      {
+        "end": "2026-09-25",
+        "prediction": 21.65,
+        "actual": 29.57
+      },
+      {
+        "end": "2026-10-02",
+        "prediction": 20.87,
+        "actual": 17.93
+      },
+      {
+        "end": "2026-10-09",
+        "prediction": 21.6,
+        "actual": 28.33
+      },
+      {
+        "end": "2026-10-16",
+        "prediction": 22.34,
+        "actual": 31.22
+      },
+      {
+        "end": "2026-10-23",
+        "prediction": 23.94,
+        "actual": 13.67
+      },
+      {
+        "end": "2026-10-30",
+        "prediction": 21.74,
+        "actual": 16.09
+      },
+      {
+        "end": "2026-11-06",
+        "prediction": 21.74,
+        "actual": 48.36
+      },
+      {
+        "end": "2026-11-13",
+        "prediction": 22.69,
+        "actual": 15.32
+      },
+      {
+        "end": "2026-11-20",
+        "prediction": 21.31,
+        "actual": 23.92
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 21.15,
+        "actual": 42.23
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 24.68,
+        "actual": 20.36
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 22.29,
+        "actual": 26.32
+      }
+    ]
+  },
+  "DTE.DE": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 18.439,
+    "recent": 18.544,
+    "validation": {
+      "20-session average": 10.188,
+      "Log ridge": 8.392,
+      "Extra Trees": 8.831,
+      "Gradient boosting": 8.845
+    },
+    "mae": 10.937,
+    "baselineMae": 11.517,
+    "backtest": [
+      {
+        "end": "2025-12-23",
+        "prediction": 13.34,
+        "actual": 11.78
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 11.57,
+        "actual": 11.57
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 13.13,
+        "actual": 32.33
+      },
+      {
+        "end": "2026-01-20",
+        "prediction": 13.78,
+        "actual": 32.76
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 18.76,
+        "actual": 21.16
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 15.38,
+        "actual": 24.6
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 13.37,
+        "actual": 39.47
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 15.62,
+        "actual": 45.91
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 17.69,
+        "actual": 25.02
+      },
+      {
+        "end": "2026-03-03",
+        "prediction": 24.17,
+        "actual": 37.95
+      },
+      {
+        "end": "2026-03-10",
+        "prediction": 24.43,
+        "actual": 14.05
+      },
+      {
+        "end": "2026-03-17",
+        "prediction": 19.66,
+        "actual": 17.55
+      },
+      {
+        "end": "2026-03-24",
+        "prediction": 16.77,
+        "actual": 31.59
+      },
+      {
+        "end": "2026-03-31",
+        "prediction": 21.2,
+        "actual": 17.74
+      },
+      {
+        "end": "2026-04-09",
+        "prediction": 19.54,
+        "actual": 29.18
+      },
+      {
+        "end": "2026-04-16",
+        "prediction": 19.37,
+        "actual": 48.06
+      },
+      {
+        "end": "2026-04-23",
+        "prediction": 21.98,
+        "actual": 41.25
+      },
+      {
+        "end": "2026-04-30",
+        "prediction": 22.1,
+        "actual": 25.35
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 18.01,
+        "actual": 22.55
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 16.79,
+        "actual": 11.31
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 15.71,
+        "actual": 32.17
+      },
+      {
+        "end": "2026-05-29",
+        "prediction": 17.89,
+        "actual": 15.83
+      },
+      {
+        "end": "2026-06-05",
+        "prediction": 19.65,
+        "actual": 21.14
+      },
+      {
+        "end": "2026-06-12",
+        "prediction": 19.32,
+        "actual": 34.52
+      },
+      {
+        "end": "2026-06-19",
+        "prediction": 19.76,
+        "actual": 23.63
+      },
+      {
+        "end": "2026-06-26",
+        "prediction": 20.64,
+        "actual": 15.21
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 18.09,
+        "actual": 55.63
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 25.99,
+        "actual": 25.79
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 19.11,
+        "actual": 20.64
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 17.83,
+        "actual": 35.12
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 23.65,
+        "actual": 26.51
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 22.01,
+        "actual": 56.73
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 24.35,
+        "actual": 29.47
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 29.16,
+        "actual": 20.06
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 24.07,
+        "actual": 20.85
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 23.94,
+        "actual": 12.1
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 19.3,
+        "actual": 22.15
+      },
+      {
+        "end": "2026-09-18",
+        "prediction": 20.05,
+        "actual": 34.4
+      },
+      {
+        "end": "2026-09-25",
+        "prediction": 24.3,
+        "actual": 10.46
+      },
+      {
+        "end": "2026-10-02",
+        "prediction": 18.1,
+        "actual": 19.13
+      },
+      {
+        "end": "2026-10-09",
+        "prediction": 17.36,
+        "actual": 62.3
+      },
+      {
+        "end": "2026-10-16",
+        "prediction": 25.85,
+        "actual": 15.62
+      },
+      {
+        "end": "2026-10-23",
+        "prediction": 18.34,
+        "actual": 31.7
+      },
+      {
+        "end": "2026-10-30",
+        "prediction": 19.58,
+        "actual": 21.83
+      },
+      {
+        "end": "2026-11-06",
+        "prediction": 16.64,
+        "actual": 31.07
+      },
+      {
+        "end": "2026-11-13",
+        "prediction": 23.08,
+        "actual": 15.07
+      },
+      {
+        "end": "2026-11-20",
+        "prediction": 19.73,
+        "actual": 26.28
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 21.56,
+        "actual": 18.14
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 19.25,
+        "actual": 16.16
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 19.8,
+        "actual": 9.74
+      }
+    ]
+  },
+  "ADS.DE": {
+    "asOf": "2026-12-11",
+    "model": "Extra Trees",
+    "forecast": 29.5,
+    "recent": 24.424,
+    "validation": {
+      "20-session average": 16.694,
+      "Log ridge": 12.958,
+      "Extra Trees": 12.666,
+      "Gradient boosting": 13.134
+    },
+    "mae": 9.858,
+    "baselineMae": 12.452,
+    "backtest": [
+      {
+        "end": "2025-12-23",
+        "prediction": 22.02,
+        "actual": 23.1
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 27.03,
+        "actual": 33.55
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 27.72,
+        "actual": 27.0
+      },
+      {
+        "end": "2026-01-20",
+        "prediction": 26.69,
+        "actual": 42.71
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 29.35,
+        "actual": 44.62
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 32.31,
+        "actual": 31.29
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 28.66,
+        "actual": 18.41
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 25.14,
+        "actual": 16.53
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 24.7,
+        "actual": 19.2
+      },
+      {
+        "end": "2026-03-03",
+        "prediction": 22.21,
+        "actual": 46.14
+      },
+      {
+        "end": "2026-03-10",
+        "prediction": 24.3,
+        "actual": 37.82
+      },
+      {
+        "end": "2026-03-17",
+        "prediction": 27.14,
+        "actual": 19.39
+      },
+      {
+        "end": "2026-03-24",
+        "prediction": 27.68,
+        "actual": 28.95
+      },
+      {
+        "end": "2026-03-31",
+        "prediction": 28.72,
+        "actual": 22.54
+      },
+      {
+        "end": "2026-04-09",
+        "prediction": 21.76,
+        "actual": 42.94
+      },
+      {
+        "end": "2026-04-16",
+        "prediction": 24.99,
+        "actual": 20.08
+      },
+      {
+        "end": "2026-04-23",
+        "prediction": 21.89,
+        "actual": 34.18
+      },
+      {
+        "end": "2026-04-30",
+        "prediction": 25.34,
+        "actual": 58.97
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 26.35,
+        "actual": 51.24
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 29.86,
+        "actual": 30.96
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 30.41,
+        "actual": 25.09
+      },
+      {
+        "end": "2026-05-29",
+        "prediction": 26.99,
+        "actual": 40.85
+      },
+      {
+        "end": "2026-06-05",
+        "prediction": 26.35,
+        "actual": 25.73
+      },
+      {
+        "end": "2026-06-12",
+        "prediction": 26.24,
+        "actual": 29.97
+      },
+      {
+        "end": "2026-06-19",
+        "prediction": 24.94,
+        "actual": 25.13
+      },
+      {
+        "end": "2026-06-26",
+        "prediction": 25.83,
+        "actual": 29.71
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 25.33,
+        "actual": 15.26
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 25.37,
+        "actual": 36.43
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 28.13,
+        "actual": 17.77
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 29.44,
+        "actual": 18.16
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 28.55,
+        "actual": 90.91
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 33.66,
+        "actual": 32.63
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 31.2,
+        "actual": 32.09
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 32.19,
+        "actual": 37.54
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 29.87,
+        "actual": 19.84
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 27.48,
+        "actual": 22.72
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 30.07,
+        "actual": 21.01
+      },
+      {
+        "end": "2026-09-18",
+        "prediction": 30.81,
+        "actual": 21.01
+      },
+      {
+        "end": "2026-09-25",
+        "prediction": 27.13,
+        "actual": 32.26
+      },
+      {
+        "end": "2026-10-02",
+        "prediction": 25.32,
+        "actual": 19.21
+      },
+      {
+        "end": "2026-10-09",
+        "prediction": 27.31,
+        "actual": 24.35
+      },
+      {
+        "end": "2026-10-16",
+        "prediction": 24.11,
+        "actual": 23.57
+      },
+      {
+        "end": "2026-10-23",
+        "prediction": 24.67,
+        "actual": 15.91
+      },
+      {
+        "end": "2026-10-30",
+        "prediction": 26.57,
+        "actual": 42.98
+      },
+      {
+        "end": "2026-11-06",
+        "prediction": 21.82,
+        "actual": 49.46
+      },
+      {
+        "end": "2026-11-13",
+        "prediction": 24.49,
+        "actual": 16.72
+      },
+      {
+        "end": "2026-11-20",
+        "prediction": 22.91,
+        "actual": 33.8
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 25.5,
+        "actual": 21.29
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 23.32,
+        "actual": 16.12
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 28.99,
+        "actual": 23.04
+      }
+    ]
+  },
+  "BAS.DE": {
+    "asOf": "2026-12-11",
+    "model": "Extra Trees",
+    "forecast": 19.366,
+    "recent": 25.009,
+    "validation": {
+      "20-session average": 8.676,
+      "Log ridge": 8.878,
+      "Extra Trees": 8.345,
+      "Gradient boosting": 8.785
+    },
+    "mae": 8.74,
+    "baselineMae": 10.47,
+    "backtest": [
+      {
+        "end": "2025-12-23",
+        "prediction": 24.13,
+        "actual": 7.3
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 22.27,
+        "actual": 23.72
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 22.02,
+        "actual": 15.42
+      },
+      {
+        "end": "2026-01-20",
+        "prediction": 24.41,
+        "actual": 35.49
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 22.98,
+        "actual": 34.03
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 22.45,
+        "actual": 15.71
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 21.13,
+        "actual": 50.48
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 25.15,
+        "actual": 12.07
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 20.29,
+        "actual": 20.44
+      },
+      {
+        "end": "2026-03-03",
+        "prediction": 20.54,
+        "actual": 39.49
+      },
+      {
+        "end": "2026-03-10",
+        "prediction": 25.1,
+        "actual": 28.26
+      },
+      {
+        "end": "2026-03-17",
+        "prediction": 21.95,
+        "actual": 33.89
+      },
+      {
+        "end": "2026-03-24",
+        "prediction": 22.09,
+        "actual": 46.47
+      },
+      {
+        "end": "2026-03-31",
+        "prediction": 26.18,
+        "actual": 30.84
+      },
+      {
+        "end": "2026-04-09",
+        "prediction": 23.75,
+        "actual": 30.69
+      },
+      {
+        "end": "2026-04-16",
+        "prediction": 24.55,
+        "actual": 23.02
+      },
+      {
+        "end": "2026-04-23",
+        "prediction": 22.69,
+        "actual": 15.2
+      },
+      {
+        "end": "2026-04-30",
+        "prediction": 22.05,
+        "actual": 10.62
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 21.75,
+        "actual": 37.89
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 27.31,
+        "actual": 29.85
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 23.6,
+        "actual": 22.32
+      },
+      {
+        "end": "2026-05-29",
+        "prediction": 23.14,
+        "actual": 7.64
+      },
+      {
+        "end": "2026-06-05",
+        "prediction": 20.81,
+        "actual": 7.16
+      },
+      {
+        "end": "2026-06-12",
+        "prediction": 19.57,
+        "actual": 35.47
+      },
+      {
+        "end": "2026-06-19",
+        "prediction": 23.03,
+        "actual": 23.84
+      },
+      {
+        "end": "2026-06-26",
+        "prediction": 22.15,
+        "actual": 12.62
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 20.38,
+        "actual": 18.05
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 20.28,
+        "actual": 8.42
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 22.04,
+        "actual": 30.87
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 23.9,
+        "actual": 13.74
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 24.78,
+        "actual": 32.28
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 20.58,
+        "actual": 15.95
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 21.94,
+        "actual": 21.33
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 23.31,
+        "actual": 16.39
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 23.22,
+        "actual": 20.44
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 22.24,
+        "actual": 8.22
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 23.57,
+        "actual": 27.36
+      },
+      {
+        "end": "2026-09-18",
+        "prediction": 22.7,
+        "actual": 15.54
+      },
+      {
+        "end": "2026-09-25",
+        "prediction": 24.6,
+        "actual": 27.47
+      },
+      {
+        "end": "2026-10-02",
+        "prediction": 21.99,
+        "actual": 14.79
+      },
+      {
+        "end": "2026-10-09",
+        "prediction": 20.27,
+        "actual": 15.11
+      },
+      {
+        "end": "2026-10-16",
+        "prediction": 24.64,
+        "actual": 17.61
+      },
+      {
+        "end": "2026-10-23",
+        "prediction": 22.81,
+        "actual": 8.15
+      },
+      {
+        "end": "2026-10-30",
+        "prediction": 23.41,
+        "actual": 12.31
+      },
+      {
+        "end": "2026-11-06",
+        "prediction": 23.88,
+        "actual": 35.24
+      },
+      {
+        "end": "2026-11-13",
+        "prediction": 21.68,
+        "actual": 10.95
+      },
+      {
+        "end": "2026-11-20",
+        "prediction": 25.08,
+        "actual": 32.59
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 20.01,
+        "actual": 20.59
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 19.89,
+        "actual": 11.34
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 22.26,
+        "actual": 29.79
+      }
+    ]
+  },
+  "MBG.DE": {
+    "asOf": "2026-12-11",
+    "model": "Extra Trees",
+    "forecast": 20.642,
+    "recent": 23.115,
+    "validation": {
+      "20-session average": 9.309,
+      "Log ridge": 9.126,
+      "Extra Trees": 8.885,
+      "Gradient boosting": 9.178
+    },
+    "mae": 7.082,
+    "baselineMae": 8.359,
+    "backtest": [
+      {
+        "end": "2025-12-23",
+        "prediction": 22.99,
+        "actual": 8.92
+      },
+      {
+        "end": "2026-01-06",
+        "prediction": 17.79,
+        "actual": 30.83
+      },
+      {
+        "end": "2026-01-13",
+        "prediction": 21.23,
+        "actual": 16.02
+      },
+      {
+        "end": "2026-01-20",
+        "prediction": 20.48,
+        "actual": 26.7
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 21.21,
+        "actual": 22.37
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 21.9,
+        "actual": 11.62
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 17.71,
+        "actual": 37.48
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 21.8,
+        "actual": 19.75
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 23.34,
+        "actual": 18.03
+      },
+      {
+        "end": "2026-03-03",
+        "prediction": 21.29,
+        "actual": 31.21
+      },
+      {
+        "end": "2026-03-10",
+        "prediction": 21.66,
+        "actual": 22.35
+      },
+      {
+        "end": "2026-03-17",
+        "prediction": 21.77,
+        "actual": 16.11
+      },
+      {
+        "end": "2026-03-24",
+        "prediction": 19.08,
+        "actual": 31.15
+      },
+      {
+        "end": "2026-03-31",
+        "prediction": 21.22,
+        "actual": 14.7
+      },
+      {
+        "end": "2026-04-09",
+        "prediction": 24.28,
+        "actual": 37.53
+      },
+      {
+        "end": "2026-04-16",
+        "prediction": 21.52,
+        "actual": 19.79
+      },
+      {
+        "end": "2026-04-23",
+        "prediction": 20.69,
+        "actual": 19.67
+      },
+      {
+        "end": "2026-04-30",
+        "prediction": 20.24,
+        "actual": 18.79
+      },
+      {
+        "end": "2026-05-08",
+        "prediction": 20.12,
+        "actual": 37.9
+      },
+      {
+        "end": "2026-05-15",
+        "prediction": 20.7,
+        "actual": 12.75
+      },
+      {
+        "end": "2026-05-22",
+        "prediction": 22.0,
+        "actual": 12.26
+      },
+      {
+        "end": "2026-05-29",
+        "prediction": 19.15,
+        "actual": 24.89
+      },
+      {
+        "end": "2026-06-05",
+        "prediction": 20.85,
+        "actual": 33.15
+      },
+      {
+        "end": "2026-06-12",
+        "prediction": 20.16,
+        "actual": 17.27
+      },
+      {
+        "end": "2026-06-19",
+        "prediction": 21.64,
+        "actual": 51.73
+      },
+      {
+        "end": "2026-06-26",
+        "prediction": 24.89,
+        "actual": 25.79
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 27.29,
+        "actual": 22.97
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 23.79,
+        "actual": 30.74
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 24.09,
+        "actual": 24.47
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 22.59,
+        "actual": 13.12
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 19.82,
+        "actual": 23.16
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 21.89,
+        "actual": 25.07
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 19.61,
+        "actual": 17.88
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 19.14,
+        "actual": 13.03
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 18.84,
+        "actual": 26.18
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 20.14,
+        "actual": 17.64
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 20.6,
+        "actual": 18.32
+      },
+      {
+        "end": "2026-09-18",
+        "prediction": 19.56,
+        "actual": 41.34
+      },
+      {
+        "end": "2026-09-25",
+        "prediction": 21.68,
+        "actual": 27.69
+      },
+      {
+        "end": "2026-10-02",
+        "prediction": 22.91,
+        "actual": 17.52
+      },
+      {
+        "end": "2026-10-09",
+        "prediction": 22.84,
+        "actual": 26.42
+      },
+      {
+        "end": "2026-10-16",
+        "prediction": 21.92,
+        "actual": 23.22
+      },
+      {
+        "end": "2026-10-23",
+        "prediction": 21.42,
+        "actual": 20.68
+      },
+      {
+        "end": "2026-10-30",
+        "prediction": 22.31,
+        "actual": 34.23
+      },
+      {
+        "end": "2026-11-06",
+        "prediction": 19.08,
+        "actual": 42.67
+      },
+      {
+        "end": "2026-11-13",
+        "prediction": 24.87,
+        "actual": 15.97
+      },
+      {
+        "end": "2026-11-20",
+        "prediction": 24.89,
+        "actual": 26.46
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 24.99,
+        "actual": 22.77
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 23.45,
+        "actual": 21.7
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 20.2,
+        "actual": 21.16
+      }
+    ]
+  },
+  "RELIANCE.NS": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 18.9,
+    "recent": 20.074,
+    "validation": {
+      "20-session average": 6.818,
+      "Log ridge": 6.122,
+      "Extra Trees": 6.439,
+      "Gradient boosting": 6.371
+    },
+    "mae": 6.967,
+    "baselineMae": 8.8,
+    "backtest": [
+      {
+        "end": "2025-12-12",
+        "prediction": 14.61,
+        "actual": 9.72
+      },
+      {
+        "end": "2025-12-19",
+        "prediction": 14.22,
+        "actual": 11.44
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 14.01,
+        "actual": 9.86
+      },
+      {
+        "end": "2026-01-05",
+        "prediction": 14.55,
+        "actual": 17.44
+      },
+      {
+        "end": "2026-01-12",
+        "prediction": 14.42,
+        "actual": 36.5
+      },
+      {
+        "end": "2026-01-19",
+        "prediction": 16.03,
+        "actual": 26.55
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 17.42,
+        "actual": 14.36
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 17.02,
+        "actual": 25.27
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 17.52,
+        "actual": 13.4
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 16.74,
+        "actual": 21.27
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 16.58,
+        "actual": 19.4
+      },
+      {
+        "end": "2026-03-04",
+        "prediction": 16.84,
+        "actual": 26.11
+      },
+      {
+        "end": "2026-03-11",
+        "prediction": 19.7,
+        "actual": 28.86
+      },
+      {
+        "end": "2026-03-18",
+        "prediction": 19.97,
+        "actual": 10.95
+      },
+      {
+        "end": "2026-03-25",
+        "prediction": 18.47,
+        "actual": 19.53
+      },
+      {
+        "end": "2026-04-06",
+        "prediction": 18.71,
+        "actual": 44.64
+      },
+      {
+        "end": "2026-04-13",
+        "prediction": 22.61,
+        "actual": 32.99
+      },
+      {
+        "end": "2026-04-21",
+        "prediction": 21.83,
+        "actual": 19.94
+      },
+      {
+        "end": "2026-04-28",
+        "prediction": 21.33,
+        "actual": 27.01
+      },
+      {
+        "end": "2026-05-06",
+        "prediction": 22.32,
+        "actual": 27.49
+      },
+      {
+        "end": "2026-05-13",
+        "prediction": 22.22,
+        "actual": 26.89
+      },
+      {
+        "end": "2026-05-20",
+        "prediction": 22.49,
+        "actual": 24.79
+      },
+      {
+        "end": "2026-05-27",
+        "prediction": 22.17,
+        "actual": 10.84
+      },
+      {
+        "end": "2026-06-04",
+        "prediction": 19.91,
+        "actual": 16.69
+      },
+      {
+        "end": "2026-06-11",
+        "prediction": 18.69,
+        "actual": 18.33
+      },
+      {
+        "end": "2026-06-18",
+        "prediction": 18.3,
+        "actual": 22.01
+      },
+      {
+        "end": "2026-06-25",
+        "prediction": 17.62,
+        "actual": 16.7
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 18.95,
+        "actual": 12.9
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 17.86,
+        "actual": 26.38
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 18.88,
+        "actual": 17.79
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 17.92,
+        "actual": 16.62
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 18.6,
+        "actual": 14.95
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 17.57,
+        "actual": 30.59
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 17.26,
+        "actual": 9.09
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 16.44,
+        "actual": 7.74
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 15.07,
+        "actual": 14.68
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 15.64,
+        "actual": 22.11
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 15.17,
+        "actual": 16.71
+      },
+      {
+        "end": "2026-09-21",
+        "prediction": 16.84,
+        "actual": 20.46
+      },
+      {
+        "end": "2026-09-28",
+        "prediction": 17.86,
+        "actual": 24.53
+      },
+      {
+        "end": "2026-10-06",
+        "prediction": 20.31,
+        "actual": 26.58
+      },
+      {
+        "end": "2026-10-13",
+        "prediction": 19.75,
+        "actual": 21.01
+      },
+      {
+        "end": "2026-10-21",
+        "prediction": 21.27,
+        "actual": 25.51
+      },
+      {
+        "end": "2026-10-28",
+        "prediction": 19.37,
+        "actual": 28.51
+      },
+      {
+        "end": "2026-11-04",
+        "prediction": 21.75,
+        "actual": 78.26
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 17.71,
+        "actual": 7.72
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 16.29,
+        "actual": 13.76
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 16.37,
+        "actual": 22.64
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 16.3,
+        "actual": 14.96
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 18.76,
+        "actual": 26.2
+      }
+    ]
+  },
+  "TCS.BO": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 24.175,
+    "recent": 35.504,
+    "validation": {
+      "20-session average": 7.959,
+      "Log ridge": 6.307,
+      "Extra Trees": 6.379,
+      "Gradient boosting": 6.474
+    },
+    "mae": 10.987,
+    "baselineMae": 12.008,
+    "backtest": [
+      {
+        "end": "2025-12-11",
+        "prediction": 15.5,
+        "actual": 8.25
+      },
+      {
+        "end": "2025-12-18",
+        "prediction": 16.29,
+        "actual": 16.51
+      },
+      {
+        "end": "2025-12-26",
+        "prediction": 14.92,
+        "actual": 13.1
+      },
+      {
+        "end": "2026-01-02",
+        "prediction": 15.93,
+        "actual": 12.89
+      },
+      {
+        "end": "2026-01-09",
+        "prediction": 15.72,
+        "actual": 24.51
+      },
+      {
+        "end": "2026-01-19",
+        "prediction": 15.82,
+        "actual": 21.56
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 16.76,
+        "actual": 14.66
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 16.92,
+        "actual": 22.33
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 16.26,
+        "actual": 53.32
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 17.12,
+        "actual": 46.4
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 20.19,
+        "actual": 28.5
+      },
+      {
+        "end": "2026-03-04",
+        "prediction": 23.4,
+        "actual": 18.64
+      },
+      {
+        "end": "2026-03-11",
+        "prediction": 22.81,
+        "actual": 18.1
+      },
+      {
+        "end": "2026-03-18",
+        "prediction": 21.92,
+        "actual": 19.17
+      },
+      {
+        "end": "2026-03-25",
+        "prediction": 17.99,
+        "actual": 28.21
+      },
+      {
+        "end": "2026-04-06",
+        "prediction": 18.21,
+        "actual": 22.64
+      },
+      {
+        "end": "2026-04-13",
+        "prediction": 16.88,
+        "actual": 31.13
+      },
+      {
+        "end": "2026-04-21",
+        "prediction": 18.28,
+        "actual": 25.54
+      },
+      {
+        "end": "2026-04-28",
+        "prediction": 16.88,
+        "actual": 44.12
+      },
+      {
+        "end": "2026-05-06",
+        "prediction": 19.75,
+        "actual": 15.12
+      },
+      {
+        "end": "2026-05-13",
+        "prediction": 19.68,
+        "actual": 30.8
+      },
+      {
+        "end": "2026-05-20",
+        "prediction": 21.19,
+        "actual": 17.94
+      },
+      {
+        "end": "2026-05-27",
+        "prediction": 19.13,
+        "actual": 10.65
+      },
+      {
+        "end": "2026-06-04",
+        "prediction": 18.31,
+        "actual": 78.68
+      },
+      {
+        "end": "2026-06-11",
+        "prediction": 19.29,
+        "actual": 21.18
+      },
+      {
+        "end": "2026-06-18",
+        "prediction": 22.57,
+        "actual": 17.72
+      },
+      {
+        "end": "2026-06-25",
+        "prediction": 23.3,
+        "actual": 38.27
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 24.32,
+        "actual": 42.03
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 21.83,
+        "actual": 23.4
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 22.97,
+        "actual": 43.91
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 20.52,
+        "actual": 16.18
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 22.32,
+        "actual": 41.57
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 20.33,
+        "actual": 39.01
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 20.33,
+        "actual": 28.67
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 23.55,
+        "actual": 17.27
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 24.64,
+        "actual": 30.17
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 20.47,
+        "actual": 13.77
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 21.71,
+        "actual": 19.67
+      },
+      {
+        "end": "2026-09-21",
+        "prediction": 22.45,
+        "actual": 40.83
+      },
+      {
+        "end": "2026-09-28",
+        "prediction": 21.57,
+        "actual": 12.0
+      },
+      {
+        "end": "2026-10-06",
+        "prediction": 22.39,
+        "actual": 19.66
+      },
+      {
+        "end": "2026-10-13",
+        "prediction": 22.17,
+        "actual": 55.59
+      },
+      {
+        "end": "2026-10-21",
+        "prediction": 19.26,
+        "actual": 41.85
+      },
+      {
+        "end": "2026-10-28",
+        "prediction": 19.72,
+        "actual": 18.67
+      },
+      {
+        "end": "2026-11-04",
+        "prediction": 23.18,
+        "actual": 21.02
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 23.25,
+        "actual": 21.9
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 21.27,
+        "actual": 24.43
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 21.33,
+        "actual": 49.28
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 19.85,
+        "actual": 30.26
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 22.14,
+        "actual": 33.19
+      }
+    ]
+  },
+  "INFY.NS": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 23.71,
+    "recent": 33.206,
+    "validation": {
+      "20-session average": 10.766,
+      "Log ridge": 8.016,
+      "Extra Trees": 8.158,
+      "Gradient boosting": 8.331
+    },
+    "mae": 11.88,
+    "baselineMae": 12.383,
+    "backtest": [
+      {
+        "end": "2025-12-12",
+        "prediction": 19.63,
+        "actual": 10.38
+      },
+      {
+        "end": "2025-12-19",
+        "prediction": 19.65,
+        "actual": 14.65
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 19.45,
+        "actual": 24.31
+      },
+      {
+        "end": "2026-01-05",
+        "prediction": 19.44,
+        "actual": 19.75
+      },
+      {
+        "end": "2026-01-12",
+        "prediction": 20.36,
+        "actual": 18.29
+      },
+      {
+        "end": "2026-01-19",
+        "prediction": 20.52,
+        "actual": 39.05
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 19.59,
+        "actual": 11.99
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 18.77,
+        "actual": 16.64
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 19.66,
+        "actual": 54.53
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 20.78,
+        "actual": 47.21
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 20.42,
+        "actual": 33.98
+      },
+      {
+        "end": "2026-03-04",
+        "prediction": 23.66,
+        "actual": 15.56
+      },
+      {
+        "end": "2026-03-11",
+        "prediction": 22.16,
+        "actual": 15.5
+      },
+      {
+        "end": "2026-03-18",
+        "prediction": 21.86,
+        "actual": 24.57
+      },
+      {
+        "end": "2026-03-25",
+        "prediction": 19.67,
+        "actual": 35.34
+      },
+      {
+        "end": "2026-04-06",
+        "prediction": 18.87,
+        "actual": 23.29
+      },
+      {
+        "end": "2026-04-13",
+        "prediction": 18.9,
+        "actual": 30.22
+      },
+      {
+        "end": "2026-04-21",
+        "prediction": 20.32,
+        "actual": 17.7
+      },
+      {
+        "end": "2026-04-28",
+        "prediction": 19.24,
+        "actual": 60.58
+      },
+      {
+        "end": "2026-05-06",
+        "prediction": 21.92,
+        "actual": 17.52
+      },
+      {
+        "end": "2026-05-13",
+        "prediction": 19.34,
+        "actual": 27.05
+      },
+      {
+        "end": "2026-05-20",
+        "prediction": 21.59,
+        "actual": 43.27
+      },
+      {
+        "end": "2026-05-27",
+        "prediction": 19.69,
+        "actual": 10.4
+      },
+      {
+        "end": "2026-06-04",
+        "prediction": 19.95,
+        "actual": 55.43
+      },
+      {
+        "end": "2026-06-11",
+        "prediction": 19.3,
+        "actual": 29.79
+      },
+      {
+        "end": "2026-06-18",
+        "prediction": 21.39,
+        "actual": 24.39
+      },
+      {
+        "end": "2026-06-25",
+        "prediction": 22.17,
+        "actual": 60.02
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 24.3,
+        "actual": 47.99
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 21.73,
+        "actual": 26.38
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 21.85,
+        "actual": 27.75
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 22.16,
+        "actual": 18.74
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 22.91,
+        "actual": 46.67
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 19.32,
+        "actual": 32.88
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 20.17,
+        "actual": 11.55
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 22.0,
+        "actual": 25.56
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 22.87,
+        "actual": 28.4
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 19.63,
+        "actual": 19.1
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 21.26,
+        "actual": 41.83
+      },
+      {
+        "end": "2026-09-21",
+        "prediction": 25.47,
+        "actual": 30.42
+      },
+      {
+        "end": "2026-09-28",
+        "prediction": 22.97,
+        "actual": 14.17
+      },
+      {
+        "end": "2026-10-06",
+        "prediction": 23.75,
+        "actual": 35.23
+      },
+      {
+        "end": "2026-10-13",
+        "prediction": 23.05,
+        "actual": 37.77
+      },
+      {
+        "end": "2026-10-21",
+        "prediction": 20.58,
+        "actual": 49.07
+      },
+      {
+        "end": "2026-10-28",
+        "prediction": 20.03,
+        "actual": 27.43
+      },
+      {
+        "end": "2026-11-04",
+        "prediction": 25.16,
+        "actual": 34.51
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 23.95,
+        "actual": 30.67
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 23.25,
+        "actual": 20.73
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 25.34,
+        "actual": 41.77
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 21.88,
+        "actual": 27.09
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 21.99,
+        "actual": 38.77
+      }
+    ]
+  },
+  "HDFCBANK.NS": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 19.316,
+    "recent": 26.024,
+    "validation": {
+      "20-session average": 5.171,
+      "Log ridge": 4.677,
+      "Extra Trees": 5.016,
+      "Gradient boosting": 5.065
+    },
+    "mae": 8.265,
+    "baselineMae": 8.881,
+    "backtest": [
+      {
+        "end": "2025-12-12",
+        "prediction": 13.44,
+        "actual": 10.11
+      },
+      {
+        "end": "2025-12-19",
+        "prediction": 13.64,
+        "actual": 9.91
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 13.03,
+        "actual": 7.52
+      },
+      {
+        "end": "2026-01-05",
+        "prediction": 12.49,
+        "actual": 18.84
+      },
+      {
+        "end": "2026-01-12",
+        "prediction": 12.35,
+        "actual": 16.12
+      },
+      {
+        "end": "2026-01-19",
+        "prediction": 12.64,
+        "actual": 10.34
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 12.3,
+        "actual": 12.01
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 12.24,
+        "actual": 17.15
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 12.44,
+        "actual": 9.0
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 12.89,
+        "actual": 22.34
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 14.14,
+        "actual": 15.62
+      },
+      {
+        "end": "2026-03-04",
+        "prediction": 14.55,
+        "actual": 15.84
+      },
+      {
+        "end": "2026-03-11",
+        "prediction": 13.89,
+        "actual": 27.45
+      },
+      {
+        "end": "2026-03-18",
+        "prediction": 16.03,
+        "actual": 24.76
+      },
+      {
+        "end": "2026-03-25",
+        "prediction": 15.03,
+        "actual": 59.5
+      },
+      {
+        "end": "2026-04-06",
+        "prediction": 19.88,
+        "actual": 40.74
+      },
+      {
+        "end": "2026-04-13",
+        "prediction": 22.39,
+        "actual": 46.18
+      },
+      {
+        "end": "2026-04-21",
+        "prediction": 28.01,
+        "actual": 24.15
+      },
+      {
+        "end": "2026-04-28",
+        "prediction": 27.25,
+        "actual": 19.14
+      },
+      {
+        "end": "2026-05-06",
+        "prediction": 22.96,
+        "actual": 25.07
+      },
+      {
+        "end": "2026-05-13",
+        "prediction": 19.08,
+        "actual": 24.32
+      },
+      {
+        "end": "2026-05-20",
+        "prediction": 19.86,
+        "actual": 19.83
+      },
+      {
+        "end": "2026-05-27",
+        "prediction": 17.75,
+        "actual": 28.08
+      },
+      {
+        "end": "2026-06-04",
+        "prediction": 20.68,
+        "actual": 15.32
+      },
+      {
+        "end": "2026-06-11",
+        "prediction": 19.17,
+        "actual": 13.45
+      },
+      {
+        "end": "2026-06-18",
+        "prediction": 18.75,
+        "actual": 29.4
+      },
+      {
+        "end": "2026-06-25",
+        "prediction": 17.56,
+        "actual": 27.17
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 18.31,
+        "actual": 5.45
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 16.24,
+        "actual": 31.32
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 18.81,
+        "actual": 16.01
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 17.09,
+        "actual": 41.55
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 19.34,
+        "actual": 15.34
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 17.53,
+        "actual": 13.64
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 14.91,
+        "actual": 4.78
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 13.64,
+        "actual": 8.66
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 13.6,
+        "actual": 18.63
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 13.8,
+        "actual": 17.98
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 14.68,
+        "actual": 24.18
+      },
+      {
+        "end": "2026-09-21",
+        "prediction": 16.62,
+        "actual": 23.32
+      },
+      {
+        "end": "2026-09-28",
+        "prediction": 17.81,
+        "actual": 19.26
+      },
+      {
+        "end": "2026-10-06",
+        "prediction": 19.23,
+        "actual": 25.9
+      },
+      {
+        "end": "2026-10-13",
+        "prediction": 19.54,
+        "actual": 22.6
+      },
+      {
+        "end": "2026-10-21",
+        "prediction": 19.31,
+        "actual": 23.88
+      },
+      {
+        "end": "2026-10-28",
+        "prediction": 19.31,
+        "actual": 17.06
+      },
+      {
+        "end": "2026-11-04",
+        "prediction": 18.72,
+        "actual": 30.3
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 16.99,
+        "actual": 36.32
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 21.12,
+        "actual": 18.75
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 21.25,
+        "actual": 42.18
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 27.97,
+        "actual": 17.26
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 25.23,
+        "actual": 16.75
+      }
+    ]
+  },
+  "ICICIBANK.NS": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 20.562,
+    "recent": 30.238,
+    "validation": {
+      "20-session average": 5.18,
+      "Log ridge": 4.954,
+      "Extra Trees": 5.091,
+      "Gradient boosting": 5.365
+    },
+    "mae": 6.698,
+    "baselineMae": 7.383,
+    "backtest": [
+      {
+        "end": "2025-12-12",
+        "prediction": 13.34,
+        "actual": 10.31
+      },
+      {
+        "end": "2025-12-19",
+        "prediction": 13.8,
+        "actual": 7.62
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 13.98,
+        "actual": 10.28
+      },
+      {
+        "end": "2026-01-05",
+        "prediction": 13.85,
+        "actual": 12.7
+      },
+      {
+        "end": "2026-01-12",
+        "prediction": 12.99,
+        "actual": 27.33
+      },
+      {
+        "end": "2026-01-19",
+        "prediction": 13.24,
+        "actual": 21.86
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 14.7,
+        "actual": 17.18
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 15.24,
+        "actual": 25.77
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 15.95,
+        "actual": 14.19
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 15.35,
+        "actual": 14.45
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 15.29,
+        "actual": 12.93
+      },
+      {
+        "end": "2026-03-04",
+        "prediction": 15.23,
+        "actual": 16.47
+      },
+      {
+        "end": "2026-03-11",
+        "prediction": 14.79,
+        "actual": 36.91
+      },
+      {
+        "end": "2026-03-18",
+        "prediction": 17.61,
+        "actual": 21.59
+      },
+      {
+        "end": "2026-03-25",
+        "prediction": 17.52,
+        "actual": 30.8
+      },
+      {
+        "end": "2026-04-06",
+        "prediction": 20.34,
+        "actual": 24.13
+      },
+      {
+        "end": "2026-04-13",
+        "prediction": 20.99,
+        "actual": 47.79
+      },
+      {
+        "end": "2026-04-21",
+        "prediction": 18.46,
+        "actual": 17.51
+      },
+      {
+        "end": "2026-04-28",
+        "prediction": 17.93,
+        "actual": 23.26
+      },
+      {
+        "end": "2026-05-06",
+        "prediction": 21.06,
+        "actual": 22.83
+      },
+      {
+        "end": "2026-05-13",
+        "prediction": 19.34,
+        "actual": 17.02
+      },
+      {
+        "end": "2026-05-20",
+        "prediction": 19.01,
+        "actual": 9.42
+      },
+      {
+        "end": "2026-05-27",
+        "prediction": 19.02,
+        "actual": 21.29
+      },
+      {
+        "end": "2026-06-04",
+        "prediction": 17.39,
+        "actual": 18.43
+      },
+      {
+        "end": "2026-06-11",
+        "prediction": 16.77,
+        "actual": 23.3
+      },
+      {
+        "end": "2026-06-18",
+        "prediction": 15.7,
+        "actual": 15.3
+      },
+      {
+        "end": "2026-06-25",
+        "prediction": 16.21,
+        "actual": 21.51
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 15.64,
+        "actual": 13.63
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 14.72,
+        "actual": 22.51
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 15.08,
+        "actual": 14.33
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 14.36,
+        "actual": 13.86
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 14.87,
+        "actual": 10.52
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 14.66,
+        "actual": 22.24
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 14.79,
+        "actual": 14.58
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 14.85,
+        "actual": 8.39
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 14.47,
+        "actual": 13.26
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 14.87,
+        "actual": 18.6
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 14.11,
+        "actual": 15.62
+      },
+      {
+        "end": "2026-09-21",
+        "prediction": 14.71,
+        "actual": 17.65
+      },
+      {
+        "end": "2026-09-28",
+        "prediction": 15.8,
+        "actual": 14.6
+      },
+      {
+        "end": "2026-10-06",
+        "prediction": 16.65,
+        "actual": 22.06
+      },
+      {
+        "end": "2026-10-13",
+        "prediction": 15.69,
+        "actual": 16.27
+      },
+      {
+        "end": "2026-10-21",
+        "prediction": 15.27,
+        "actual": 30.24
+      },
+      {
+        "end": "2026-10-28",
+        "prediction": 15.27,
+        "actual": 12.73
+      },
+      {
+        "end": "2026-11-04",
+        "prediction": 15.12,
+        "actual": 20.87
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 14.95,
+        "actual": 51.34
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 16.07,
+        "actual": 7.65
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 15.69,
+        "actual": 39.46
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 19.98,
+        "actual": 44.06
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 20.96,
+        "actual": 9.99
+      }
+    ]
+  },
+  "SBIN.NS": {
+    "asOf": "2026-12-11",
+    "model": "20-session average",
+    "forecast": 24.417,
+    "recent": 24.417,
+    "validation": {
+      "20-session average": 5.724,
+      "Log ridge": 6.567,
+      "Extra Trees": 6.654,
+      "Gradient boosting": 6.783
+    },
+    "mae": 9.438,
+    "baselineMae": 9.438,
+    "backtest": [
+      {
+        "end": "2025-12-12",
+        "prediction": 15.08,
+        "actual": 11.63
+      },
+      {
+        "end": "2025-12-19",
+        "prediction": 15.1,
+        "actual": 12.28
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 15.39,
+        "actual": 5.6
+      },
+      {
+        "end": "2026-01-05",
+        "prediction": 14.17,
+        "actual": 14.38
+      },
+      {
+        "end": "2026-01-12",
+        "prediction": 11.45,
+        "actual": 17.52
+      },
+      {
+        "end": "2026-01-19",
+        "prediction": 13.19,
+        "actual": 13.56
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 13.5,
+        "actual": 25.25
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 18.27,
+        "actual": 41.85
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 26.83,
+        "actual": 51.53
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 36.15,
+        "actual": 25.45
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 37.72,
+        "actual": 12.66
+      },
+      {
+        "end": "2026-03-04",
+        "prediction": 36.11,
+        "actual": 19.27
+      },
+      {
+        "end": "2026-03-11",
+        "prediction": 30.96,
+        "actual": 36.48
+      },
+      {
+        "end": "2026-03-18",
+        "prediction": 25.05,
+        "actual": 29.16
+      },
+      {
+        "end": "2026-03-25",
+        "prediction": 26.04,
+        "actual": 30.95
+      },
+      {
+        "end": "2026-04-06",
+        "prediction": 29.63,
+        "actual": 49.43
+      },
+      {
+        "end": "2026-04-13",
+        "prediction": 37.36,
+        "actual": 30.72
+      },
+      {
+        "end": "2026-04-21",
+        "prediction": 36.04,
+        "actual": 20.94
+      },
+      {
+        "end": "2026-04-28",
+        "prediction": 34.58,
+        "actual": 17.52
+      },
+      {
+        "end": "2026-05-06",
+        "prediction": 32.14,
+        "actual": 27.45
+      },
+      {
+        "end": "2026-05-13",
+        "prediction": 24.71,
+        "actual": 58.91
+      },
+      {
+        "end": "2026-05-20",
+        "prediction": 35.25,
+        "actual": 23.83
+      },
+      {
+        "end": "2026-05-27",
+        "prediction": 35.7,
+        "actual": 15.18
+      },
+      {
+        "end": "2026-06-04",
+        "prediction": 35.43,
+        "actual": 14.57
+      },
+      {
+        "end": "2026-06-11",
+        "prediction": 33.47,
+        "actual": 15.32
+      },
+      {
+        "end": "2026-06-18",
+        "prediction": 17.64,
+        "actual": 18.43
+      },
+      {
+        "end": "2026-06-25",
+        "prediction": 15.95,
+        "actual": 16.65
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 16.31,
+        "actual": 18.64
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 17.31,
+        "actual": 17.95
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 17.93,
+        "actual": 20.22
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 18.41,
+        "actual": 21.86
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 19.72,
+        "actual": 10.46
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 18.15,
+        "actual": 26.01
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 20.45,
+        "actual": 22.8
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 21.11,
+        "actual": 7.64
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 18.47,
+        "actual": 11.3
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 18.59,
+        "actual": 22.07
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 17.27,
+        "actual": 14.9
+      },
+      {
+        "end": "2026-09-21",
+        "prediction": 14.96,
+        "actual": 26.86
+      },
+      {
+        "end": "2026-09-28",
+        "prediction": 19.74,
+        "actual": 20.96
+      },
+      {
+        "end": "2026-10-06",
+        "prediction": 21.62,
+        "actual": 6.59
+      },
+      {
+        "end": "2026-10-13",
+        "prediction": 18.88,
+        "actual": 25.55
+      },
+      {
+        "end": "2026-10-21",
+        "prediction": 21.54,
+        "actual": 12.17
+      },
+      {
+        "end": "2026-10-28",
+        "prediction": 17.91,
+        "actual": 17.68
+      },
+      {
+        "end": "2026-11-04",
+        "prediction": 17.01,
+        "actual": 26.5
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 21.31,
+        "actual": 34.15
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 24.13,
+        "actual": 25.5
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 26.6,
+        "actual": 22.58
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 27.52,
+        "actual": 33.5
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 29.36,
+        "actual": 10.11
+      }
+    ]
+  },
+  "ITC.NS": {
+    "asOf": "2026-12-11",
+    "model": "Log ridge",
+    "forecast": 18.031,
+    "recent": 22.134,
+    "validation": {
+      "20-session average": 5.995,
+      "Log ridge": 5.613,
+      "Extra Trees": 6.04,
+      "Gradient boosting": 6.212
+    },
+    "mae": 7.916,
+    "baselineMae": 10.707,
+    "backtest": [
+      {
+        "end": "2025-12-12",
+        "prediction": 12.51,
+        "actual": 8.07
+      },
+      {
+        "end": "2025-12-19",
+        "prediction": 12.57,
+        "actual": 5.48
+      },
+      {
+        "end": "2025-12-29",
+        "prediction": 12.36,
+        "actual": 10.12
+      },
+      {
+        "end": "2026-01-05",
+        "prediction": 12.67,
+        "actual": 77.77
+      },
+      {
+        "end": "2026-01-12",
+        "prediction": 16.13,
+        "actual": 17.22
+      },
+      {
+        "end": "2026-01-19",
+        "prediction": 11.89,
+        "actual": 16.59
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 15.86,
+        "actual": 18.78
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 15.96,
+        "actual": 20.49
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 15.91,
+        "actual": 37.08
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 18.0,
+        "actual": 22.01
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 16.48,
+        "actual": 21.35
+      },
+      {
+        "end": "2026-03-04",
+        "prediction": 18.65,
+        "actual": 15.61
+      },
+      {
+        "end": "2026-03-11",
+        "prediction": 17.88,
+        "actual": 11.85
+      },
+      {
+        "end": "2026-03-18",
+        "prediction": 17.91,
+        "actual": 21.99
+      },
+      {
+        "end": "2026-03-25",
+        "prediction": 18.41,
+        "actual": 29.44
+      },
+      {
+        "end": "2026-04-06",
+        "prediction": 17.91,
+        "actual": 20.6
+      },
+      {
+        "end": "2026-04-13",
+        "prediction": 15.45,
+        "actual": 18.65
+      },
+      {
+        "end": "2026-04-21",
+        "prediction": 16.94,
+        "actual": 16.43
+      },
+      {
+        "end": "2026-04-28",
+        "prediction": 16.5,
+        "actual": 14.03
+      },
+      {
+        "end": "2026-05-06",
+        "prediction": 15.72,
+        "actual": 28.56
+      },
+      {
+        "end": "2026-05-13",
+        "prediction": 17.46,
+        "actual": 17.15
+      },
+      {
+        "end": "2026-05-20",
+        "prediction": 14.71,
+        "actual": 10.5
+      },
+      {
+        "end": "2026-05-27",
+        "prediction": 15.64,
+        "actual": 28.55
+      },
+      {
+        "end": "2026-06-04",
+        "prediction": 16.23,
+        "actual": 29.79
+      },
+      {
+        "end": "2026-06-11",
+        "prediction": 14.82,
+        "actual": 10.36
+      },
+      {
+        "end": "2026-06-18",
+        "prediction": 15.3,
+        "actual": 13.56
+      },
+      {
+        "end": "2026-06-25",
+        "prediction": 16.68,
+        "actual": 5.55
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 15.27,
+        "actual": 12.52
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 15.5,
+        "actual": 20.98
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 15.15,
+        "actual": 14.33
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 14.6,
+        "actual": 8.65
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 14.78,
+        "actual": 13.14
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 15.06,
+        "actual": 16.79
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 14.9,
+        "actual": 15.79
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 14.34,
+        "actual": 21.96
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 14.41,
+        "actual": 10.19
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 13.39,
+        "actual": 42.62
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 15.6,
+        "actual": 8.67
+      },
+      {
+        "end": "2026-09-21",
+        "prediction": 13.39,
+        "actual": 24.58
+      },
+      {
+        "end": "2026-09-28",
+        "prediction": 15.56,
+        "actual": 16.86
+      },
+      {
+        "end": "2026-10-06",
+        "prediction": 16.04,
+        "actual": 40.78
+      },
+      {
+        "end": "2026-10-13",
+        "prediction": 17.47,
+        "actual": 48.08
+      },
+      {
+        "end": "2026-10-21",
+        "prediction": 17.5,
+        "actual": 10.45
+      },
+      {
+        "end": "2026-10-28",
+        "prediction": 16.15,
+        "actual": 11.55
+      },
+      {
+        "end": "2026-11-04",
+        "prediction": 18.24,
+        "actual": 29.36
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 18.9,
+        "actual": 22.29
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 18.8,
+        "actual": 28.43
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 19.51,
+        "actual": 21.55
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 20.13,
+        "actual": 22.35
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 18.02,
+        "actual": 13.7
+      }
+    ]
+  },
+  "BHARTIARTL.BO": {
+    "asOf": "2026-12-11",
+    "model": "Extra Trees",
+    "forecast": 18.958,
+    "recent": 19.29,
+    "validation": {
+      "20-session average": 8.35,
+      "Log ridge": 7.087,
+      "Extra Trees": 6.973,
+      "Gradient boosting": 7.046
+    },
+    "mae": 5.775,
+    "baselineMae": 5.983,
+    "backtest": [
+      {
+        "end": "2025-12-11",
+        "prediction": 13.94,
+        "actual": 11.36
+      },
+      {
+        "end": "2025-12-18",
+        "prediction": 16.36,
+        "actual": 16.18
+      },
+      {
+        "end": "2025-12-26",
+        "prediction": 15.13,
+        "actual": 19.91
+      },
+      {
+        "end": "2026-01-02",
+        "prediction": 17.94,
+        "actual": 10.59
+      },
+      {
+        "end": "2026-01-09",
+        "prediction": 16.25,
+        "actual": 16.61
+      },
+      {
+        "end": "2026-01-19",
+        "prediction": 16.86,
+        "actual": 9.1
+      },
+      {
+        "end": "2026-01-27",
+        "prediction": 16.63,
+        "actual": 10.78
+      },
+      {
+        "end": "2026-02-03",
+        "prediction": 16.67,
+        "actual": 13.17
+      },
+      {
+        "end": "2026-02-10",
+        "prediction": 16.02,
+        "actual": 24.46
+      },
+      {
+        "end": "2026-02-17",
+        "prediction": 16.48,
+        "actual": 10.13
+      },
+      {
+        "end": "2026-02-24",
+        "prediction": 16.09,
+        "actual": 24.59
+      },
+      {
+        "end": "2026-03-04",
+        "prediction": 15.59,
+        "actual": 24.96
+      },
+      {
+        "end": "2026-03-11",
+        "prediction": 17.48,
+        "actual": 22.8
+      },
+      {
+        "end": "2026-03-18",
+        "prediction": 17.88,
+        "actual": 19.57
+      },
+      {
+        "end": "2026-03-25",
+        "prediction": 18.16,
+        "actual": 26.31
+      },
+      {
+        "end": "2026-04-06",
+        "prediction": 18.04,
+        "actual": 23.04
+      },
+      {
+        "end": "2026-04-13",
+        "prediction": 16.74,
+        "actual": 19.74
+      },
+      {
+        "end": "2026-04-21",
+        "prediction": 17.46,
+        "actual": 9.28
+      },
+      {
+        "end": "2026-04-28",
+        "prediction": 15.26,
+        "actual": 17.82
+      },
+      {
+        "end": "2026-05-06",
+        "prediction": 15.0,
+        "actual": 30.6
+      },
+      {
+        "end": "2026-05-13",
+        "prediction": 18.33,
+        "actual": 33.11
+      },
+      {
+        "end": "2026-05-20",
+        "prediction": 19.61,
+        "actual": 40.87
+      },
+      {
+        "end": "2026-05-27",
+        "prediction": 18.62,
+        "actual": 13.63
+      },
+      {
+        "end": "2026-06-04",
+        "prediction": 20.42,
+        "actual": 12.21
+      },
+      {
+        "end": "2026-06-11",
+        "prediction": 19.84,
+        "actual": 15.42
+      },
+      {
+        "end": "2026-06-18",
+        "prediction": 19.73,
+        "actual": 19.84
+      },
+      {
+        "end": "2026-06-25",
+        "prediction": 18.07,
+        "actual": 19.8
+      },
+      {
+        "end": "2026-07-03",
+        "prediction": 19.73,
+        "actual": 15.51
+      },
+      {
+        "end": "2026-07-10",
+        "prediction": 20.06,
+        "actual": 20.99
+      },
+      {
+        "end": "2026-07-17",
+        "prediction": 20.54,
+        "actual": 16.47
+      },
+      {
+        "end": "2026-07-24",
+        "prediction": 19.51,
+        "actual": 18.34
+      },
+      {
+        "end": "2026-07-31",
+        "prediction": 20.57,
+        "actual": 18.54
+      },
+      {
+        "end": "2026-08-07",
+        "prediction": 19.64,
+        "actual": 7.3
+      },
+      {
+        "end": "2026-08-14",
+        "prediction": 16.66,
+        "actual": 22.49
+      },
+      {
+        "end": "2026-08-21",
+        "prediction": 19.39,
+        "actual": 16.84
+      },
+      {
+        "end": "2026-08-28",
+        "prediction": 16.3,
+        "actual": 17.6
+      },
+      {
+        "end": "2026-09-04",
+        "prediction": 16.48,
+        "actual": 27.47
+      },
+      {
+        "end": "2026-09-11",
+        "prediction": 19.66,
+        "actual": 12.8
+      },
+      {
+        "end": "2026-09-21",
+        "prediction": 17.86,
+        "actual": 20.78
+      },
+      {
+        "end": "2026-09-28",
+        "prediction": 19.44,
+        "actual": 18.42
+      },
+      {
+        "end": "2026-10-06",
+        "prediction": 18.41,
+        "actual": 22.18
+      },
+      {
+        "end": "2026-10-13",
+        "prediction": 17.43,
+        "actual": 23.72
+      },
+      {
+        "end": "2026-10-21",
+        "prediction": 17.46,
+        "actual": 32.17
+      },
+      {
+        "end": "2026-10-28",
+        "prediction": 17.39,
+        "actual": 26.84
+      },
+      {
+        "end": "2026-11-04",
+        "prediction": 18.1,
+        "actual": 31.01
+      },
+      {
+        "end": "2026-11-12",
+        "prediction": 19.5,
+        "actual": 21.95
+      },
+      {
+        "end": "2026-11-19",
+        "prediction": 20.22,
+        "actual": 17.73
+      },
+      {
+        "end": "2026-11-27",
+        "prediction": 21.04,
+        "actual": 16.02
+      },
+      {
+        "end": "2026-12-04",
+        "prediction": 20.62,
+        "actual": 24.54
+      },
+      {
+        "end": "2026-12-11",
+        "prediction": 19.21,
+        "actual": 17.75
+      }
+    ]
+  }
+}
