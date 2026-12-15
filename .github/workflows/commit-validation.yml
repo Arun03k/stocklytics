@@ -1,0 +1,58 @@
+name: Commit Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+
+permissions:
+  contents: read
+
+jobs:
+  commit-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate conventional commits
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-zA-Z0-9._/-]+\))?!?: [^[:space:]].*$'
+
+          failed=0
+
+          if ! [[ "$PR_TITLE" =~ $pattern ]]; then
+            echo "Invalid pull request title."
+            failed=1
+          fi
+
+          commits=$(git log --no-merges --format=%s "$BASE_SHA..$HEAD_SHA")
+
+          while IFS= read -r message; do
+            if ! [[ "$message" =~ $pattern ]]; then
+              printf 'Invalid commit: %s\n' "$message"
+              failed=1
+            fi
+          done <<< "$commits"
+
+          if [[ "$failed" -ne 0 ]]; then
+            echo "Expected format: type(scope): description"
+            exit 1
+          fi
+
+          echo "All commit messages and PR title are valid."
