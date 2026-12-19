@@ -32,6 +32,7 @@ test.beforeEach(async ({ page }) => {
     const name = region === 'US' ? 'S&P 500' : region === 'Europe' ? 'DAX' : 'Sensex'
     return route.fulfill({ json: [{ name, symbol: '^TEST', level: 101, changePercent: 1, closes: [100, 101], asOf: '2025-12-15T20:00:00Z' }] })
   })
+  await page.route('**/api/v1/stocks/*/risk', route => route.fulfill({ json: { required: 240, available: 180 } }))
   await page.route('**/api/v1/stocks/*/history?*', route => {
     const url = new URL(route.request().url())
     const timeframe = url.searchParams.get('timeframe')

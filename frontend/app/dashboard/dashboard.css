@@ -79,7 +79,7 @@
 .indices span { color: var(--ink); font-size: 18px; font-weight: 600; letter-spacing: -.04em; }
 .indices b { margin-left: 10px; font-weight: 500; }
 .indices svg { width: min(35%,140px); }
-.market .workspace { grid-template-columns: clamp(235px,19vw,300px) minmax(0,1fr); gap: var(--gap); }
+.market .workspace { grid-template-columns: clamp(235px,19vw,300px) minmax(0,1fr) clamp(280px,22vw,350px); gap: var(--gap); }
 .sidebar, .insights, .analysis { min-width: 0; display: grid; grid-template-columns: minmax(0,1fr); gap: var(--gap); align-items: start; }
 .market .watch { padding: 16px 0 0; }
 .market .watch-head { padding: 0 16px 14px; }
@@ -131,8 +131,28 @@
 .market .stats { display: flex; padding: 10px 0; gap: 8px 20px; flex-wrap: wrap; }
 .market .stats div { display: flex; gap: 7px; align-items: center; }
 .market .stats dd { font: 12px var(--mono); margin: 0; }
+.market :is(.risk,.activity) { padding: 15px 16px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.market :is(.activity) ul { list-style: none; padding: 0; margin: 0; }
 .market summary { cursor: pointer; color: var(--accent); font-weight: 550; font-size: 12px; }
 .market summary:hover { text-decoration: underline; }
+.activity-title, .risk-title, .backtest dl div, .legend {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px;
+}
+.activity strong, .risk b, .backtest dd { color: var(--ink); }
+.risk-title { margin-bottom: 14px; }
+.risk-title span { font-size: 11px; }
+.forecast { color: var(--accent); font: 600 32px/1.3 var(--mono); letter-spacing: -.05em; }
+.trailing { margin: 6px 0 10px; }
+.risk-plot { min-width: 0; font-size: 10px; }
+.legend { justify-content: end; gap: 14px; }
+.legend span::before { content: ''; display: inline-block; vertical-align: middle; width: 16px; height: 2px; margin-right: 5px; background: var(--accent); }
+.legend span + span::before { background: #8491a5; }
+.risk .recharts-cartesian-axis-tick-value { fill: var(--muted); }
+.backtest { margin-top: 8px; border-top: 1px solid var(--rule); padding-top: 10px; }
+.backtest p, .backtest h3 { margin-top: 12px; }
+.backtest h3 { font-size: 14px; color: var(--ink); }
+.backtest dl { background: var(--sunken); padding: 8px 10px; margin-top: 8px; border-radius: 6px; }
+.backtest dd { font: 12px var(--mono); }
 .market .ledger { margin: var(--gap) 0 0; }
 .market .ledger-title { padding: 14px 18px; }
 .market .ledger-title span, .market .footer { font-size: 12px; }
@@ -141,6 +161,7 @@
 .market thead { background: var(--sunken); }
 @media (max-width: 1160px) {
   .market .workspace { grid-template-columns: 248px minmax(0,1fr); }
+  .insights { grid-column: 1 / -1; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .indices > div { padding-inline: 16px; }
   .indices span { font-size: 16px; }
   .indices b { margin-left: 6px; }

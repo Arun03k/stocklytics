@@ -1,6 +1,14 @@
 name: stocklytics
 
 services:
+  risk:
+    build: ./risk
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health')"]
+      interval: 10s
+      timeout: 4s
+      retries: 10
+
   history-db:
     image: postgres:15-alpine
     environment:
@@ -19,6 +27,7 @@ services:
   market-api:
     build: ./api-nest
     environment:
+      RISK_API_URL: http://risk:8100
       TWELVE_DATA_API_KEY: ${TWELVE_DATA_API_KEY:-}
       SYMBOLS: ${SYMBOLS:-}
       DATABASE_URL: postgresql://stocklytics:stocklytics@history-db:5432/stocklytics_history
@@ -27,6 +36,7 @@ services:
       BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
+      risk: {condition: service_started}
       history-db: {condition: service_healthy}
 
   frontend:

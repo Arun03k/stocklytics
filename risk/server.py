@@ -16,6 +16,11 @@ class History(BaseModel):
     closes: list[PositiveFloat] = Field(max_length=2000)
 
 
+@app.get("/health")
+def health():
+    return {"ready": True}
+
+
 @lru_cache(maxsize=128)
 def cached_forecast(dates, closes):
     return forecast(dates, closes)

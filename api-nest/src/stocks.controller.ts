@@ -38,6 +38,11 @@ export class StocksController {
     return this.stocks.quote(symbol);
   }
 
+  @Get(':symbol/risk')
+  risk(@Param('symbol') symbol: string) {
+    return this.stocks.analyze(symbol, 'forecast');
+  }
+
   @Get(':symbol/history')
   history(@Param('symbol') symbol: string, @Query('timeframe') timeframe: unknown = '1d',
     @Query('warmup') warmup?: string) {
