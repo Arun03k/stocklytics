@@ -11,6 +11,11 @@ test.beforeEach(async ({ page }) => {
     volume: 100, avg_volume: 120, market_cap: null, last_updated: '2025-12-15T20:00:00Z',
   }))
   await page.route('**/api/v1/stocks/', route => route.fulfill({ json: quotes }))
+  await page.route('**/api/v1/stocks/indices?*', route => {
+    const region = new URL(route.request().url()).searchParams.get('market')
+    const name = region === 'US' ? 'S&P 500' : region === 'Europe' ? 'DAX' : 'Sensex'
+    return route.fulfill({ json: [{ name, symbol: '^TEST', level: 101, changePercent: 1, closes: [100, 101], asOf: '2025-12-15T20:00:00Z' }] })
+  })
   await page.route('**/api/v1/stocks/*/history?*', route => {
     const url = new URL(route.request().url())
     const timeframe = url.searchParams.get('timeframe')
@@ -20,6 +25,18 @@ test.beforeEach(async ({ page }) => {
     }))
     return route.fulfill({ json: { symbol: url.pathname.split('/')[4], timeframe, data } })
   })
+})
+
+test('theme persists and indices switch with the market', async ({ page }) => {
+  await page.goto('/dashboard')
+  await expect(page.getByText('S&P 500', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Switch to light mode' }).click()
+  await page.reload()
+  await expect(page.locator('.market')).toHaveAttribute('data-theme', 'light')
+  await page.getByRole('button', { name: 'Europe' }).click()
+  await expect(page.getByText('DAX', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'India' }).click()
+  await expect(page.getByText('Sensex', { exact: true })).toBeVisible()
 })
 
 test('a reviewer can search for an equity and inspect its recent candles', async ({ page }) => {
