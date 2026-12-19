@@ -119,6 +119,15 @@
 }
 .market .chart-heading button:hover { color: var(--ink); background: var(--sunken); }
 .market .chart-heading button[aria-pressed=true] { color: var(--accent); background: var(--tint); }
+.tools button:nth-child(3) { margin-left: 8px; }
+.terminal-chart { overflow: hidden; margin-top: 11px; touch-action: pan-y; }
+.terminal-chart svg { display: block; cursor: crosshair; }
+.terminal-chart text { font: 11px var(--mono); fill: var(--muted); }
+.terminal-chart .indicator { font-size: 12px; fill: var(--ink); }
+.terminal-chart .last-price { fill: var(--bg); font-weight: bold; }
+.terminal-chart .gridline { stroke: var(--rule); stroke-width: .8; }
+.ohlc { display: flex; gap: 4px 12px; align-items: center; color: var(--muted); font: 11.5px/1.6 var(--mono); flex-wrap: wrap; margin-bottom: 3px; }
+.ohlc b { font-weight: 500; }
 .market .stats { display: flex; padding: 10px 0; gap: 8px 20px; flex-wrap: wrap; }
 .market .stats div { display: flex; gap: 7px; align-items: center; }
 .market .stats dd { font: 12px var(--mono); margin: 0; }
@@ -165,6 +174,7 @@
   .market .stock-lookup summary { padding-block: 8px; }
   .market .equity { gap: 8px; }
   .market .chart-heading { padding-top: 7px; }
+  .market .ohlc { gap: 3px 8px; }
   .market .ledger-title, .market .footer { flex-wrap: wrap; gap: 6px; }
 }
 @media (max-width: 410px) {

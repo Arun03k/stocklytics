@@ -37,6 +37,16 @@ test('Yahoo Finance serves three markets with local currencies and trading-sessi
     }
     const [currency, exchangeTimezoneName] = fixtures.get(symbol);
     const interval = url.searchParams.get('interval');
+    if (interval === '1h' && url.searchParams.get('range') === '1mo') {
+      return Response.json({ chart: { result: [{
+        meta: { symbol, currency, exchangeTimezoneName },
+        timestamp: [last - 86400, last - 1800, last],
+        indicators: { quote: [{
+          open: [99, 102, 105], high: [102, 104, 105], low: [98, 101, 105],
+          close: [100, 103, 105], volume: [200, 300, 0],
+        }] },
+      }] } });
+    }
     if (unavailable === symbol && interval === '1d') return new Response(null, { status: 503 });
     return Response.json({ chart: { result: [{
       meta: { symbol, currency, exchangeTimezoneName, regularMarketPrice: 103, regularMarketTime: last },
@@ -56,6 +66,11 @@ test('Yahoo Finance serves three markets with local currencies and trading-sessi
   assert.deepEqual(indices.map(item => item.level), [105, null, 105]);
   assert.deepEqual(indices[0].closes, [100, 105]);
   assert.equal((await originalFetch(base + '/indices?market=unknown')).status, 400);
+  const hourly = await (await originalFetch(base + '/AAPL/history?timeframe=1d&warmup=true')).json();
+  assert.deepEqual(hourly.warmup.map(item => item.close), [100]);
+  assert.deepEqual(hourly.data, [{
+    timestamp: '2025-12-15T16:30:00.000Z', open: 102, high: 105, low: 101, close: 105, volume: 300,
+  }]);
   unavailable = 'SAP.DE';
   const unavailableList = await originalFetch(base);
   assert.equal(unavailableList.status, 200);

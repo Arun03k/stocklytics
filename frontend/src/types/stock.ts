@@ -27,6 +27,7 @@ export interface StockHistory {
   symbol: string
   timeframe: string
   data: Candle[]
+  warmup?: Candle[]
   stale?: boolean
   fetched_at?: string
 }

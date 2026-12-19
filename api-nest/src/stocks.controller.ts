@@ -39,10 +39,11 @@ export class StocksController {
   }
 
   @Get(':symbol/history')
-  history(@Param('symbol') symbol: string, @Query('timeframe') timeframe: unknown = '1d') {
+  history(@Param('symbol') symbol: string, @Query('timeframe') timeframe: unknown = '1d',
+    @Query('warmup') warmup?: string) {
     if (!isTimeframe(timeframe)) {
       throw new BadRequestException('Unsupported timeframe.');
     }
-    return this.stocks.history(symbol, timeframe);
+    return this.stocks.history(symbol, timeframe, warmup === 'true');
   }
 }

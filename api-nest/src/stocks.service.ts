@@ -2,18 +2,38 @@ import { BadGatewayException, BadRequestException, Injectable, NotFoundException
 import { numeric, record, TwelveData } from './twelve-data.js';
 import { benchmarks, companies, listing } from './markets.js';
 import { YahooFinance } from './yahoo-finance.js';
-import { HistoryStore, type History } from './history-store.js';
+import { HistoryStore, type Candle, type History } from './history-store.js';
 
 const dailyRanges = { '5d': 5, '1w': 7, '1m': 30, '3m': 90, '6m': 180, y: 365 };
 const weeklyRanges = { '2y': 104, '5y': 260 };
 type Timeframe = '1d' | keyof typeof dailyRanges | keyof typeof weeklyRanges;
-type Backfill = '1d' | 'y' | '5y';
+type Backfill = '1d' | 'y' | '5y' | 'hourly';
 const backfills = {
+  hourly: { interval: '1h', yahooRange: '1mo', yahooInterval: '1h', outputsize: '180' },
   '1d': { interval: '1h', yahooRange: '5d', yahooInterval: '1h', outputsize: '24' },
   y: { interval: '1day', yahooRange: '1y', yahooInterval: '1d', outputsize: '366' },
   '5y': { interval: '1week', yahooRange: '5y', yahooInterval: '1wk', outputsize: '260' },
 } as const;
 const day = 86_400_000;
+
+function hourlyBars(candles: Candle[]) {
+  const bars: Candle[] = [];
+  for (const candle of candles) {
+    const previous = bars.at(-1);
+    // Yahoo can append a quote-only point inside the final hour of a session.
+    const flat = candle.open === candle.close && candle.high === candle.close && candle.low === candle.close;
+    if (previous && flat && candle.volume === 0 &&
+        Date.parse(candle.timestamp) - Date.parse(previous.timestamp) < 3_600_000) {
+      bars[bars.length - 1] = {
+        ...previous, close: candle.close,
+        high: Math.max(previous.high, candle.close), low: Math.min(previous.low, candle.close),
+      };
+    } else {
+      bars.push(candle);
+    }
+  }
+  return bars;
+}
 
 export function isTimeframe(value: unknown): value is Timeframe {
   return typeof value === 'string' &&
@@ -107,9 +127,10 @@ export class StocksService {
     return this.yahoo.search(query, market);
   }
 
-  async history(input: string, timeframe: Timeframe) {
+  async history(input: string, timeframe: Timeframe, warmup = false): Promise<History & { warmup?: History['data'] }> {
     const symbol = this.tracked(input);
-    const coverage: Backfill = timeframe === '1d' ? '1d' : Object.hasOwn(weeklyRanges, timeframe) ? '5y' : 'y';
+    const coverage: Backfill = timeframe === '1d' ? (warmup ? 'hourly' : '1d')
+      : Object.hasOwn(weeklyRanges, timeframe) ? '5y' : 'y';
     const { interval } = backfills[coverage];
     const source = this.useTwelveData ? 'twelve-data' : 'yahoo';
     const history = await this.store.get(
@@ -117,16 +138,25 @@ export class StocksService {
       () => this.fetchHistory(symbol, coverage),
     );
     if (timeframe === coverage) return history;
-    const last = Date.parse(history.data.at(-1)!.timestamp);
-    const data = Object.hasOwn(weeklyRanges, timeframe)
-      ? history.data.slice(-weeklyRanges[timeframe as keyof typeof weeklyRanges])
-      : history.data.filter(candle => Date.parse(candle.timestamp) >= last - (dailyRanges[timeframe as keyof typeof dailyRanges] - 1) * day);
+    const bars = coverage === 'hourly' && source === 'yahoo' ? hourlyBars(history.data) : history.data;
+    const last = Date.parse(bars.at(-1)!.timestamp);
+    // Regular sessions for all supported venues stay within a single UTC date.
+    let data: Candle[];
+    if (timeframe === '1d') {
+      data = bars.filter(candle => Date.parse(candle.timestamp) >= Math.floor(last / day) * day);
+    } else if (Object.hasOwn(weeklyRanges, timeframe)) {
+      data = bars.slice(-weeklyRanges[timeframe as keyof typeof weeklyRanges]);
+    } else {
+      const cutoff = last - (dailyRanges[timeframe as keyof typeof dailyRanges] - 1) * day;
+      data = bars.filter(candle => Date.parse(candle.timestamp) >= cutoff);
+    }
+    if (warmup) return { ...history, data, timeframe, warmup: bars.slice(0, bars.length - data.length) };
     return { ...history, data, timeframe };
   }
 
   private async fetchHistory(symbol: string, timeframe: Backfill): Promise<History> {
     const info = listing(symbol)!;
-    const intraday = timeframe === '1d';
+    const intraday = timeframe === '1d' || timeframe === 'hourly';
     const { interval, yahooRange, yahooInterval, outputsize } = backfills[timeframe];
     if (!this.useTwelveData) {
       const { candles, meta } = await this.yahoo.chart(symbol, yahooRange, yahooInterval);
@@ -172,6 +202,7 @@ export class StocksService {
     const latest = candles.at(-1)!.session;
     if (timeframe === '1d') return candles.filter(candle => candle.session === latest);
     if (timeframe === '5y') return candles.slice(-weeklyRanges['5y']);
+    if (timeframe === 'hourly') return candles;
     const cutoff = Date.parse(latest) - (dailyRanges.y - 1) * day;
     return candles.filter(candle => Date.parse(candle.session) >= cutoff);
   }

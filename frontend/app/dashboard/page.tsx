@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useSyncExternalStore } from 'react'
-import { Bookmark, Plus, Search } from 'lucide-react'
+import { Bookmark, ChartCandlestick, ChartLine, Plus, Search } from 'lucide-react'
 import { MarketHeader } from '../../src/components/MarketHeader'
 import './dashboard.css'
 import { PriceChart, periodDate } from '../../src/components/ui/PriceChart'
@@ -27,6 +27,9 @@ export default function Dashboard() {
   const persistedLight = useSyncExternalStore(subscribeTheme, savedTheme, () => false)
   const [override, setOverride] = useState<boolean>()
   const light = override ?? persistedLight
+  const [line, setLine] = useState(false)
+  const [showRsi, setShowRsi] = useState(true)
+  const [showMacd, setShowMacd] = useState(true)
   const [search, setSearch] = useState('')
   const [symbol, selectSymbol] = useState('')
   const [selectedRegion, setSelectedRegion] = useState(0)
@@ -39,7 +42,7 @@ export default function Dashboard() {
   const alternate = useStockData<StockQuote>(symbol && !savedStock ? `/stocks/${encodeURIComponent(symbol)}` : null, 60_000)
   const results = useStockData<Listing[]>(submitted ? `/stocks/search?q=${encodeURIComponent(submitted)}` : null, null)
   const stock = symbol ? savedStock ?? alternate?.data : quotes[0]
-  const history = useStockData<StockHistory>(stock ? `/stocks/${encodeURIComponent(stock.symbol)}/history?timeframe=${range}` : null, 60_000)
+  const history = useStockData<StockHistory>(stock ? `/stocks/${encodeURIComponent(stock.symbol)}/history?timeframe=${range}&warmup=true` : null, 60_000)
   const candles = history?.data?.data ?? []
   const source = stock?.source
   const providerUrl = source === 'Twelve Data' ? 'https://twelvedata.com/' : 'https://finance.yahoo.com/'
@@ -118,10 +121,17 @@ export default function Dashboard() {
                 <div className="ranges" role="group" aria-label="Chart range">
                   {ranges.map(r => <button key={r} type="button" aria-pressed={range === r} onClick={() => setRange(r)}>{r === 'y' ? '1Y' : r.toUpperCase()}</button>)}
                 </div>
+                <div className="tools" role="group" aria-label="Chart type and indicators">
+                  <button type="button" title="Candlestick chart" aria-label="Candlestick chart" aria-pressed={!line} onClick={() => setLine(false)}><ChartCandlestick size={17} /></button>
+                  <button type="button" title="Line chart" aria-label="Line chart" aria-pressed={line} onClick={() => setLine(true)}><ChartLine size={17} /></button>
+                  <button type="button" aria-pressed={showRsi} onClick={() => setShowRsi(!showRsi)}>RSI</button>
+                  <button type="button" aria-pressed={showMacd} onClick={() => setShowMacd(!showMacd)}>MACD</button>
+                </div>
               </div>
               {history?.failed && <p role="alert" className="notice">Price history unavailable. Retrying automatically.</p>}
               {history?.data?.stale && <p role="status" className="notice">Showing the last stored history while the provider is unavailable.</p>}
-              {candles.length ? <PriceChart key={stock.symbol + range} data={candles} intraday={intraday} currency={stock.currency} /> : <p className="chart empty">{history?.failed ? 'Waiting for history…' : 'Loading price history…'}</p>}
+              {candles.length ? <PriceChart key={stock.symbol + range} data={candles} warmup={history?.data?.warmup}
+                line={line} showRsi={showRsi} showMacd={showMacd} intraday={intraday} currency={stock.currency} /> : <p className="chart empty">{history?.failed ? 'Waiting for history…' : 'Loading price history…'}</p>}
               <dl className="stats">{[['Session volume', compact(stock.volume)], ...(stock.avg_volume === null ? [] : [['Avg. daily volume', compact(stock.avg_volume)]]), ...(stock.market_cap === null ? [] : [['Market cap', stock.currency + ' ' + compact(stock.market_cap)]])].map(([label, value]) =>
                 <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
             </> : <p className="empty">{alternate?.failed ? `Quote unavailable for ${symbol}.` : feed?.failed ? 'Waiting for the feed to reconnect…' : 'Loading equity details…'}</p>}
