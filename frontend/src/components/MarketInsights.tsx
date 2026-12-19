@@ -1,7 +1,18 @@
-import { Activity as Pulse } from 'lucide-react'
+import { Activity as Pulse, Newspaper } from 'lucide-react'
 import { useStockData } from '../hooks/useStockData'
 import { signed } from '../lib/api'
 
+const tones = ['positive', 'neutral', 'negative'] as const
+type Tone = typeof tones[number]
+type Headline = {
+  title: string
+  source: string
+  url: string
+  publishedAt: string
+  label: Tone
+  confidence: number
+}
+type Sentiment = { articles: Headline[]; counts: Record<Tone, number>; fetchedAt: string }
 type Session = {
   date: string
   change: number
@@ -14,6 +25,40 @@ type ActivityResult = (Detection | { available: number; required: number }) & { 
 
 function day(date: string) {
   return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+}
+
+function Headlines({ items }: { items: Headline[] }) {
+  return <ul>{items.map(article => <li key={article.url}>
+    <div className="story-source">
+      <span>{article.source} · <time dateTime={article.publishedAt}>{day(article.publishedAt)}</time></span>
+      <span className={article.label} title="FinBERT confidence">{article.label} {Math.round(article.confidence * 100)}%</span>
+    </div>
+    <a href={article.url} target="_blank" rel="noopener noreferrer">{article.title} ↗</a>
+  </li>)}</ul>
+}
+
+export function News({ symbol }: { symbol: string }) {
+  const request = useStockData<Sentiment>(`/stocks/${encodeURIComponent(symbol)}/sentiment`, 600_000)
+  const data = request?.data
+  const articles = data?.articles ?? []
+  return <section className="panel news" aria-label="News sentiment">
+    <h2><Newspaper size={16} /> News sentiment</h2>
+    <p>FinBERT · {symbol} · Last 7 days</p>
+    {!request && <p role="status">Analyzing headlines…</p>}
+    {request?.failed && <p className="notice" role="status">News refresh failed. Retrying automatically.</p>}
+    {data && (articles.length === 0 ? <p>No recent matching English headlines.</p> : <>
+      <div className="distribution" aria-hidden="true">{tones.map(tone =>
+        <span key={tone} className={tone} style={{ width: data.counts[tone] / articles.length * 100 + '%' }} />)}</div>
+      <div className="counts">{tones.map(tone =>
+        <span key={tone} className={tone}>{data.counts[tone]} {tone}</span>)}</div>
+      <Headlines items={articles.slice(0, 3)} />
+      {articles.length > 3 && <details>
+        <summary>More headlines ({articles.length - 3})</summary>
+        <Headlines items={articles.slice(3)} />
+      </details>}
+      <p className="news-note">Percentages show model confidence in each headline’s tone. Google News · Checked {data.fetchedAt.slice(11, 16)} UTC</p>
+    </>)}
+  </section>
 }
 
 function Sessions({ data }: { data: Detection }) {

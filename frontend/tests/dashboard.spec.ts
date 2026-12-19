@@ -33,6 +33,14 @@ test.beforeEach(async ({ page }) => {
     return route.fulfill({ json: [{ name, symbol: '^TEST', level: 101, changePercent: 1, closes: [100, 101], asOf: '2025-12-15T20:00:00Z' }] })
   })
   await page.route('**/api/v1/stocks/*/risk', route => route.fulfill({ json: { required: 240, available: 180 } }))
+  await page.route('**/api/v1/stocks/*/sentiment', route => {
+    const symbol = new URL(route.request().url()).pathname.split('/')[4]
+    return route.fulfill({ json: {
+      fetchedAt: '2025-12-15T20:00:00Z', counts: { positive: 1, neutral: 0, negative: 0 },
+      articles: [{ title: symbol + ' reports higher earnings', source: 'Press', publishedAt: '2025-12-15T10:00:00Z',
+        url: 'https://news.google.com/rss/articles/123', confidence: 0.94, label: 'positive' }],
+    } })
+  })
   await page.route('**/api/v1/stocks/*/anomalies', route => route.fulfill({ json: {
     trainingSessions: 180, usesVolume: true, threshold: 97,
     sessions: [{ date: '2025-12-15', change: -5.44, volumeRatio: 3.2, flagged: true, percentile: 99 }],
@@ -66,6 +74,22 @@ test('theme persists and terminal tools switch charts, indicators and indices', 
   await expect(page.getByText('Signal needs 34 closes')).toHaveCount(0)
   await page.getByRole('button', { name: 'RSI' }).click()
   await expect(page.getByText('Needs 15 closes')).toHaveCount(0)
+})
+
+test('switches analysis with the listing and handles separate feed failures', async ({ page }) => {
+  await page.route('**/api/v1/stocks/RELIANCE.NS/sentiment', route => route.abort())
+  await page.goto('/dashboard')
+  await expect(page.getByRole('link', { name: /AAPL reports/ })).toBeVisible()
+  await expect(page.getByText('positive 94%')).toBeVisible()
+  await page.getByRole('button', { name: 'Europe' }).click()
+  await expect(page.getByRole('link', { name: /SAP.DE reports/ })).toBeVisible()
+  await expect(page.getByText('3.20× volume')).toBeVisible()
+  await page.getByText('How alerts work').click()
+  await expect(page.getByText(/Isolation Forest/)).toBeVisible()
+  await page.getByRole('button', { name: 'India' }).click()
+  await expect(page.getByText(/News refresh failed/)).toBeVisible()
+  await expect(page.locator('.news a')).toHaveCount(0)
+  await expect(page.getByText('3.20× volume')).toBeVisible()
 })
 
 test('a reviewer can search for an equity and inspect its recent candles', async ({ page }) => {

@@ -3,6 +3,7 @@ env
 .env.*
 !.env.example
 .venv/
+risk/finbert/
 __pycache__/
 *.py[cod]
 *.egg-info/

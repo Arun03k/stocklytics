@@ -128,6 +128,13 @@ export class StocksService {
     return this.yahoo.search(query, market);
   }
 
+  async sentiment(input: string) {
+    const symbol = this.tracked(input);
+    const { market, name } = listing(symbol)!;
+    const company = name === symbol ? (await this.quote(symbol)).company_name : name;
+    return this.infer('sentiment', symbol, { symbol, company, market });
+  }
+
   async analyze(input: string, task: 'forecast' | 'anomalies') {
     const symbol = this.tracked(input);
     const started = new Date().toISOString();

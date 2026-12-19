@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from 'react'
 import { Bookmark, ChartCandlestick, ChartLine, Plus, Search } from 'lucide-react'
 import { MarketHeader } from '../../src/components/MarketHeader'
 import { LiveRisk } from '../../src/components/RiskOutlook'
-import { Activity } from '../../src/components/MarketInsights'
+import { Activity, News } from '../../src/components/MarketInsights'
 import './dashboard.css'
 import { PriceChart, periodDate } from '../../src/components/ui/PriceChart'
 import { useStockData } from '../../src/hooks/useStockData'
@@ -142,6 +142,7 @@ export default function Dashboard() {
         </div>
         <div className="insights">
           {stock && <LiveRisk key={'risk-' + stock.symbol} symbol={stock.symbol} />}
+          {stock && <News key={stock.symbol} symbol={stock.symbol} />}
         </div>
       </div>
       {stock && candles.length > 0 && <section className="panel ledger"><div className="ledger-title"><h2>Recent candles</h2>
