@@ -1,5 +1,6 @@
 import { BadRequestException, Controller, Get, Param, Query } from '@nestjs/common';
 import { isTimeframe, StocksService } from './stocks.service.js';
+import { benchmarks } from './markets.js';
 
 @Controller('stocks')
 export class StocksController {
@@ -22,6 +23,14 @@ export class StocksController {
       throw new BadRequestException('Market must be US, Europe, or India.');
     }
     return this.stocks.search(query.trim(), market);
+  }
+
+  @Get('indices')
+  indices(@Query('market') market: string) {
+    if (typeof market !== 'string' || !Object.hasOwn(benchmarks, market)) {
+      throw new BadRequestException('Market must be US, Europe, or India.');
+    }
+    return this.stocks.indices(market as keyof typeof benchmarks);
   }
 
   @Get(':symbol')

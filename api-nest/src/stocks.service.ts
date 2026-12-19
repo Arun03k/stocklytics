@@ -1,6 +1,6 @@
 import { BadGatewayException, BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { numeric, record, TwelveData } from './twelve-data.js';
-import { companies, listing } from './markets.js';
+import { benchmarks, companies, listing } from './markets.js';
 import { YahooFinance } from './yahoo-finance.js';
 import { HistoryStore, type History } from './history-store.js';
 
@@ -41,6 +41,23 @@ export class StocksService {
     const results = await Promise.allSettled(quotes);
     const available = results.flatMap(result => result.status === 'fulfilled' ? [result.value] : []);
     return available.length ? available : quotes[0];
+  }
+
+  async indices(market: keyof typeof benchmarks) {
+    const items = benchmarks[market];
+    const results = await Promise.allSettled(items.map(async ({ symbol, name }) => {
+      const { meta, candles, dateFor } = await this.yahoo.chart(symbol, '1mo', '1d');
+      const level = numeric(meta.regularMarketPrice);
+      const asOf = new Date(numeric(meta.regularMarketTime) * 1000);
+      const session = dateFor(asOf);
+      const closes = candles.filter(c => c.session < session).map(c => c.close);
+      const previous = closes.at(-1);
+      if (!previous || previous < 0 || level <= 0) throw new BadGatewayException('Index unavailable.');
+      return { symbol, name, level, changePercent: 100 * (level / previous - 1),
+        asOf: asOf.toISOString(), closes: [...closes, level] };
+    }));
+    return results.map((result, i) => result.status === 'fulfilled' ? result.value :
+      { symbol: items[i].symbol, name: items[i].name, level: null });
   }
 
   async quote(input: string) {

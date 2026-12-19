@@ -1,5 +1,5 @@
 import { BadGatewayException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
-import { listing } from './markets.js';
+import { benchmarks, listing } from './markets.js';
 import { numeric, record } from './twelve-data.js';
 
 function array(value: unknown): unknown[] {
@@ -57,8 +57,11 @@ export class YahooFinance {
     const chart = record((await this.request(url)).chart);
     const result = record(array(chart.result)[0]);
     const meta = record(result.meta);
-    if (meta.symbol !== symbol || meta.currency !== listing(symbol)?.currency ||
-      (meta.instrumentType !== undefined && meta.instrumentType !== 'EQUITY') || typeof meta.exchangeTimezoneName !== 'string') {
+    const index = Object.values(benchmarks).flat().find(item => item.symbol === symbol);
+    const currency = index?.currency ?? listing(symbol)?.currency;
+    if (meta.symbol !== symbol || !currency || meta.currency !== currency ||
+      (meta.instrumentType !== undefined && meta.instrumentType !== (index ? 'INDEX' : 'EQUITY')) ||
+      typeof meta.exchangeTimezoneName !== 'string') {
       throw new BadGatewayException('Invalid Yahoo Finance market metadata.');
     }
 
@@ -67,7 +70,8 @@ export class YahooFinance {
     });
     const dateFor = (timestamp: Date) => exchangeDate.format(timestamp);
     const prices = record(array(record(result.indicators).quote)[0]);
-    const [opens, highs, lows, closes, volumes] = [prices.open, prices.high, prices.low, prices.close, prices.volume].map(array);
+    const [opens, highs, lows, closes] = [prices.open, prices.high, prices.low, prices.close].map(array);
+    const volumes = index && prices.volume == null ? [] : array(prices.volume);
     const candles = array(result.timestamp).flatMap((value, index) => {
       const ohlc = [opens[index], highs[index], lows[index], closes[index]];
       if (ohlc.some(price => price == null)) return [];
