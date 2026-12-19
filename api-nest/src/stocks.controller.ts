@@ -43,6 +43,11 @@ export class StocksController {
     return this.stocks.analyze(symbol, 'forecast');
   }
 
+  @Get(':symbol/anomalies')
+  anomalies(@Param('symbol') symbol: string) {
+    return this.stocks.analyze(symbol, 'anomalies');
+  }
+
   @Get(':symbol/history')
   history(@Param('symbol') symbol: string, @Query('timeframe') timeframe: unknown = '1d',
     @Query('warmup') warmup?: string) {

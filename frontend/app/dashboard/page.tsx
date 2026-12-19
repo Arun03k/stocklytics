@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from 'react'
 import { Bookmark, ChartCandlestick, ChartLine, Plus, Search } from 'lucide-react'
 import { MarketHeader } from '../../src/components/MarketHeader'
 import { LiveRisk } from '../../src/components/RiskOutlook'
+import { Activity } from '../../src/components/MarketInsights'
 import './dashboard.css'
 import { PriceChart, periodDate } from '../../src/components/ui/PriceChart'
 import { useStockData } from '../../src/hooks/useStockData'
@@ -108,6 +109,7 @@ export default function Dashboard() {
               </div>}
             </details>
           </aside>
+          {stock && <Activity key={stock.symbol} symbol={stock.symbol} />}
         </div>
         <div className="analysis">
           <section className="panel detail" aria-label="Selected equity">

@@ -128,10 +128,10 @@ export class StocksService {
     return this.yahoo.search(query, market);
   }
 
-  async analyze(input: string, task: 'forecast') {
+  async analyze(input: string, task: 'forecast' | 'anomalies') {
     const symbol = this.tracked(input);
     const started = new Date().toISOString();
-    const history = await this.store.get(
+    const history = task === 'anomalies' ? await this.history(symbol, 'y') : await this.store.get(
       { source: this.useTwelveData ? 'twelve-data' : 'yahoo', symbol, interval: '1day', timeframe: 'risk' },
       () => this.fetchHistory(symbol, 'risk'),
     );
@@ -145,6 +145,7 @@ export class StocksService {
     const bars = [...sessions.values()];
     const result = await this.infer(task, symbol, {
       dates: [...sessions.keys()], closes: bars.map(bar => bar.close),
+      volumes: task === 'anomalies' ? bars.map(bar => bar.volume) : undefined,
     });
     return { ...result, stale: history.stale ?? false };
   }

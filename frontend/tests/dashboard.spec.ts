@@ -33,6 +33,10 @@ test.beforeEach(async ({ page }) => {
     return route.fulfill({ json: [{ name, symbol: '^TEST', level: 101, changePercent: 1, closes: [100, 101], asOf: '2025-12-15T20:00:00Z' }] })
   })
   await page.route('**/api/v1/stocks/*/risk', route => route.fulfill({ json: { required: 240, available: 180 } }))
+  await page.route('**/api/v1/stocks/*/anomalies', route => route.fulfill({ json: {
+    trainingSessions: 180, usesVolume: true, threshold: 97,
+    sessions: [{ date: '2025-12-15', change: -5.44, volumeRatio: 3.2, flagged: true, percentile: 99 }],
+  } }))
   await page.route('**/api/v1/stocks/*/history?*', route => {
     const url = new URL(route.request().url())
     const timeframe = url.searchParams.get('timeframe')
