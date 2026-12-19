@@ -81,7 +81,3 @@ For direct development, leave `TWELVE_DATA_API_KEY` unset for the default feed o
 Run `npm test` in `api-nest/` for HTTP contract tests. Set `TEST_DATABASE_URL` to a PostgreSQL test database to run the integration test. The local Compose database listens on `127.0.0.1:5433`; the integration test creates and removes an isolated schema. GitHub Actions runs it against PostgreSQL. Set `DATABASE_URL` on NestJS for persistent history when running directly.
 
 From `frontend/`, run `npm run lint`, `npm run typecheck`, and `npm run build`. To run the browser checks against a running dashboard, install Chromium with `npx playwright install chromium` and run `npm test`. Automated tests use upstream fixtures so provider availability and credits do not affect CI.
-
-### Archived simulator
-
-The former FastAPI simulator, samples worker, and monitoring configuration are kept in the repo. Use `docker compose -f docker-compose.simulated.yml up --build -d --wait` to run them separately. Its API is on port 8001 and its samples remain synthetic. Stop it with the same Compose file and `down`. Add `--profile monitoring` to start Prometheus and Grafana with that stack.
