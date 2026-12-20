@@ -6,6 +6,10 @@ Stocklytics is a Next.js dashboard for exploring U.S., European and Indian equit
 
 The terminal opens at `/dashboard`. The [standalone TradingView demo](https://stocklytics-nine.vercel.app/demo) includes 24 featured stocks. Choose **Open another ticker**, select an exchange and enter a symbol to chart additional U.S., European and BSE listings. Availability and timing depend on TradingView. The demo runs without a backend service or API key. Locally, preview it at [localhost:3000/demo](http://localhost:3000/demo).
 
+## Deploy on Vercel
+
+Leave **Root Directory** empty so Vercel reads `vercel.json` from the repository root. The web service builds from `frontend/`, the market API from `api-nest/`, and the private inference service from `risk/`. The API reaches the inference service through the `RISK_API_URL` binding. Check `/api/v1/health` and `/dashboard` on the preview before promoting a deployment.
+
 ## Run the full stack
 
 Start Docker, then run this from the project root:
