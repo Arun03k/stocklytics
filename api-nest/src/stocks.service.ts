@@ -1,4 +1,4 @@
-import { BadGatewayException, BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadGatewayException, BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { numeric, record, TwelveData } from './twelve-data.js';
 import { benchmarks, companies, listing } from './markets.js';
 import { YahooFinance } from './yahoo-finance.js';
@@ -43,6 +43,7 @@ export function isTimeframe(value: unknown): value is Timeframe {
 
 @Injectable()
 export class StocksService {
+  private readonly logger = new Logger(StocksService.name);
   private readonly watchlist: string[];
   private readonly useTwelveData = Boolean(process.env.TWELVE_DATA_API_KEY?.trim());
 
@@ -165,7 +166,12 @@ export class StocksService {
         body: JSON.stringify(body), signal: AbortSignal.timeout(60_000),
       });
       if (response.ok) return { ...record(await response.json()), symbol };
-    } catch {
+      this.logger.warn(`Analysis ${task} returned HTTP ${response.status}`);
+    } catch (error) {
+      const cause = error instanceof Error ? error.cause : undefined;
+      const code = cause instanceof Error && 'code' in cause ? cause.code : undefined;
+      const reason = typeof code === 'string' ? code : error instanceof Error ? error.name : 'unknown';
+      this.logger.warn(`Analysis ${task} failed (${reason}, ${process.env.RISK_API_URL ? 'configured' : 'local'} endpoint)`);
       throw new BadGatewayException('Could not reach the analysis service.');
     }
     throw new BadGatewayException('Analysis unavailable for this listing.');

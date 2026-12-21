@@ -16,6 +16,10 @@ USER node
 CMD ["node", "dist/main.js"]
 
 FROM server AS vercel
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+USER node
 ENV PORT=80
 EXPOSE 80
 
