@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="414" viewBox="0 0 1060 414" role="img" aria-labelledby="title description">
+  <title id="title">Stocklytics request flow</title>
+  <desc id="description">The Next.js dashboard calls the NestJS API. The API requests market data, optionally stores candles in PostgreSQL and sends analysis requests to a private FastAPI service. FastAPI fetches headlines from Google News RSS.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M1 1L7 4L1 7" fill="none" stroke="#90a5c1" stroke-width="1.5" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #c4d2e6; font-size: 18px }
+      .title { fill: #f0f5ff; font-weight: 600; font-size: 22px }
+      .edge { stroke: #90a5c1; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+      .label { font-family: Consolas, monospace; font-size: 16px; fill: #aec2dd; text-anchor: middle }
+      .box { fill: #111b29; stroke: #35475e; stroke-width: 1.5 }
+      .icon { stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round }
+    </style>
+  </defs>
+  <rect width="1060" height="414" rx="14" fill="#090f19"/>
+  <!-- Arrows follow requests from caller to dependency. -->
+  <path class="edge" d="M284 101H398"/>
+  <path class="edge" d="M660 101H774"/>
+  <path class="edge" d="M462 172V207H154V240"/>
+  <path class="edge" d="M530 172V240"/>
+  <path class="edge" d="M660 313H774"/>
+  <g class="label">
+    <text class="label" x="342" y="88">/api/v1</text>
+    <text class="label" x="718" y="88">Quotes</text>
+    <text class="label" x="308" y="230">Read / write</text>
+    <text class="label" x="603" y="213">Private</text>
+    <text class="label" x="718" y="300">RSS</text>
+  </g>
+  <g transform="translate(24 30)">
+    <rect class="box" width="260" height="142" rx="10"/>
+    <g class="icon" stroke="#70acff" transform="translate(21 24)">
+      <rect width="26" height="20" rx="3"/><path d="M5 14l5-5 4 3 7-7M13 20v5m-6 0h12"/>
+    </g>
+    <text class="title" x="60" y="45">Next.js</text>
+    <text x="21" y="83">Interactive charts</text>
+    <text x="21" y="111">Watchlist and insights</text>
+  </g>
+  <g transform="translate(400 30)">
+    <rect width="260" height="142" rx="10" fill="#10223b" stroke="#5794df" stroke-width="1.5"/>
+    <g class="icon" stroke="#70acff" transform="translate(21 24)">
+      <rect width="26" height="10" rx="2"/><rect y="15" width="26" height="10" rx="2"/>
+      <path d="M5 5h2m-2 15h2"/>
+    </g>
+    <text class="title" x="60" y="45">NestJS API</text>
+    <text x="21" y="83">Quotes and history</text>
+    <text x="21" y="111">Analysis requests</text>
+  </g>
+  <g transform="translate(776 30)">
+    <rect class="box" width="260" height="142" rx="10"/>
+    <path class="icon" stroke="#ffb067" d="M25 25v24m-3-18h6v10h-6zM35 20v24m-3-18h6v12h-6zM45 30v22m-3-17h6v10h-6z"/>
+    <text class="title" x="60" y="45">Market data</text>
+    <text x="21" y="83">Yahoo Finance</text>
+    <text x="21" y="111">Twelve Data (optional)</text>
+  </g>
+  <g transform="translate(24 242)">
+    <rect class="box" width="260" height="142" rx="10" stroke-dasharray="6 4"/>
+    <g class="icon" stroke="#70acff" transform="translate(21 23)">
+      <ellipse cx="13" cy="5" rx="12" ry="5"/>
+      <path d="M1 5v17c0 7 24 7 24 0V5M1 13c0 7 24 7 24 0"/>
+    </g>
+    <text class="title" x="60" y="45">PostgreSQL</text>
+    <text x="21" y="83">Optional history store</text>
+    <text x="21" y="111">Candles and coverage</text>
+  </g>
+  <g transform="translate(400 242)">
+    <rect width="260" height="142" rx="10" fill="#0c2729" stroke="#36b8a5" stroke-width="1.5"/>
+    <path class="icon" stroke="#55dcca" d="M20 38h7l5-14 6 25 4-11h7"/>
+    <text class="title" x="60" y="45">FastAPI</text>
+    <text x="21" y="83">scikit-learn models</text>
+    <text x="21" y="111">FinBERT on ONNX Runtime</text>
+  </g>
+  <g transform="translate(776 242)">
+    <rect class="box" width="260" height="142" rx="10"/>
+    <g class="icon" stroke="#ffb067" transform="translate(22 24)">
+      <rect width="24" height="24" rx="3"/><path d="M5 6h14M5 12h14M5 18h8"/>
+    </g>
+    <text class="title" x="60" y="45">Google News</text>
+    <text x="21" y="83">English headlines</text>
+    <text x="21" y="111">Last seven days</text>
+  </g>
+</svg>
