@@ -1,4 +1,20 @@
 import { expect, test } from '@playwright/test'
+import { indicators } from '../src/lib/indicators'
+
+test('indicators seed on full windows and use only earlier closes', () => {
+  const rising = indicators(Array.from({ length: 40 }, (_, i) => 100 + i))
+  expect(rising.rsi[13]).toBeNull()
+  expect(rising.rsi[14]).toBeCloseTo(100)
+  expect(rising.macd[24]).toBeNull()
+  expect(rising.macd[25]).toBeCloseTo(7)
+  expect(rising.signal[32]).toBeNull()
+  expect(rising.signal[33]).toBeCloseTo(7)
+  expect(rising.histogram[33]).toBeCloseTo(0)
+  const flat = indicators([...Array(34).fill(100), 110])
+  expect(flat.rsi[33]).toBe(50)
+  expect(flat.macd[34]).toBeCloseTo(10 * (2 / 13 - 2 / 27))
+  expect(flat.histogram[34]).toBeCloseTo(8 * (2 / 13 - 2 / 27))
+})
 
 test.beforeEach(async ({ page }) => {
   const quotes = [
@@ -11,6 +27,24 @@ test.beforeEach(async ({ page }) => {
     volume: 100, avg_volume: 120, market_cap: null, last_updated: '2025-12-15T20:00:00Z',
   }))
   await page.route('**/api/v1/stocks/', route => route.fulfill({ json: quotes }))
+  await page.route('**/api/v1/stocks/indices?*', route => {
+    const region = new URL(route.request().url()).searchParams.get('market')
+    const name = region === 'US' ? 'S&P 500' : region === 'Europe' ? 'DAX' : 'Sensex'
+    return route.fulfill({ json: [{ name, symbol: '^TEST', level: 101, changePercent: 1, closes: [100, 101], asOf: '2025-12-15T20:00:00Z' }] })
+  })
+  await page.route('**/api/v1/stocks/*/risk', route => route.fulfill({ json: { required: 240, available: 180 } }))
+  await page.route('**/api/v1/stocks/*/sentiment', route => {
+    const symbol = new URL(route.request().url()).pathname.split('/')[4]
+    return route.fulfill({ json: {
+      fetchedAt: '2025-12-15T20:00:00Z', counts: { positive: 1, neutral: 0, negative: 0 },
+      articles: [{ title: symbol + ' reports higher earnings', source: 'Press', publishedAt: '2025-12-15T10:00:00Z',
+        url: 'https://news.google.com/rss/articles/123', confidence: 0.94, label: 'positive' }],
+    } })
+  })
+  await page.route('**/api/v1/stocks/*/anomalies', route => route.fulfill({ json: {
+    trainingSessions: 180, usesVolume: true, threshold: 97,
+    sessions: [{ date: '2025-12-15', change: -5.44, volumeRatio: 3.2, flagged: true, percentile: 99 }],
+  } }))
   await page.route('**/api/v1/stocks/*/history?*', route => {
     const url = new URL(route.request().url())
     const timeframe = url.searchParams.get('timeframe')
@@ -20,6 +54,42 @@ test.beforeEach(async ({ page }) => {
     }))
     return route.fulfill({ json: { symbol: url.pathname.split('/')[4], timeframe, data } })
   })
+})
+
+test('theme persists and terminal tools switch charts, indicators and indices', async ({ page }) => {
+  await page.goto('/dashboard')
+  await expect(page.getByText('S&P 500', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Switch to light mode' }).click()
+  await page.reload()
+  await expect(page.locator('.market')).toHaveAttribute('data-theme', 'light')
+  await page.getByRole('button', { name: 'Europe' }).click()
+  await expect(page.getByText('DAX', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'India' }).click()
+  await expect(page.getByText('Sensex', { exact: true })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Candlesticks and volume' })).toBeVisible()
+  await page.getByRole('button', { name: 'Line chart' }).click()
+  await expect(page.getByRole('img', { name: 'Closing prices' })).toBeVisible()
+  await expect(page.getByText('Signal needs 34 closes')).toBeVisible()
+  await page.getByRole('button', { name: 'MACD' }).click()
+  await expect(page.getByText('Signal needs 34 closes')).toHaveCount(0)
+  await page.getByRole('button', { name: 'RSI' }).click()
+  await expect(page.getByText('Needs 15 closes')).toHaveCount(0)
+})
+
+test('switches analysis with the listing and handles separate feed failures', async ({ page }) => {
+  await page.route('**/api/v1/stocks/RELIANCE.NS/sentiment', route => route.abort())
+  await page.goto('/dashboard')
+  await expect(page.getByRole('link', { name: /AAPL reports/ })).toBeVisible()
+  await expect(page.getByText('positive 94%')).toBeVisible()
+  await page.getByRole('button', { name: 'Europe' }).click()
+  await expect(page.getByRole('link', { name: /SAP.DE reports/ })).toBeVisible()
+  await expect(page.getByText('3.20× volume')).toBeVisible()
+  await page.getByText('How alerts work').click()
+  await expect(page.getByText(/Isolation Forest/)).toBeVisible()
+  await page.getByRole('button', { name: 'India' }).click()
+  await expect(page.getByText(/News refresh failed/)).toBeVisible()
+  await expect(page.locator('.news a')).toHaveCount(0)
+  await expect(page.getByText('3.20× volume')).toBeVisible()
 })
 
 test('a reviewer can search for an equity and inspect its recent candles', async ({ page }) => {

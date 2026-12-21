@@ -1,3 +1,21 @@
+export const benchmarks = {
+  US: [
+    { symbol: '^GSPC', name: 'S&P 500', currency: 'USD' },
+    { symbol: '^IXIC', name: 'Nasdaq Composite', currency: 'USD' },
+    { symbol: '^DJI', name: 'Dow Jones', currency: 'USD' },
+  ],
+  Europe: [
+    { symbol: '^GDAXI', name: 'DAX', currency: 'EUR' },
+    { symbol: '^FTSE', name: 'FTSE 100', currency: 'GBP' },
+    { symbol: '^FCHI', name: 'CAC 40', currency: 'EUR' },
+  ],
+  India: [
+    { symbol: '^NSEI', name: 'Nifty 50', currency: 'INR' },
+    { symbol: '^BSESN', name: 'Sensex', currency: 'INR' },
+    { symbol: '^NSEBANK', name: 'Nifty Bank', currency: 'INR' },
+  ],
+};
+
 export const companies = {
   AAPL: { name: 'Apple Inc.', currency: 'USD', market: 'US', exchange: 'Nasdaq', mic: 'XNGS' },
   GOOGL: { name: 'Alphabet Inc.', currency: 'USD', market: 'US', exchange: 'Nasdaq', mic: 'XNGS' },
@@ -5,7 +23,11 @@ export const companies = {
   TSLA: { name: 'Tesla, Inc.', currency: 'USD', market: 'US', exchange: 'Nasdaq', mic: 'XNGS' },
   AMZN: { name: 'Amazon.com, Inc.', currency: 'USD', market: 'US', exchange: 'Nasdaq', mic: 'XNGS' },
   'SAP.DE': { name: 'SAP SE', currency: 'EUR', market: 'Europe', exchange: 'Xetra', mic: 'XETR' },
+  'SIE.DE': { name: 'Siemens AG', currency: 'EUR', market: 'Europe', exchange: 'Xetra', mic: 'XETR' },
+  'ALV.DE': { name: 'Allianz SE', currency: 'EUR', market: 'Europe', exchange: 'Xetra', mic: 'XETR' },
   'RELIANCE.NS': { name: 'Reliance Industries Limited', currency: 'INR', market: 'India', exchange: 'NSE', mic: 'XNSE' },
+  'TCS.NS': { name: 'Tata Consultancy Services', currency: 'INR', market: 'India', exchange: 'NSE', mic: 'XNSE' },
+  'INFY.NS': { name: 'Infosys Limited', currency: 'INR', market: 'India', exchange: 'NSE', mic: 'XNSE' },
 } as const;
 
 type Venue = { currency: string; market: string; exchange: string; mic?: string };

@@ -1,9 +1,15 @@
 name: stocklytics-simple
 
 services:
+  risk:
+    extends:
+      file: docker-compose.yml
+      service: risk
+
   market-api:
     build: ./api-nest
     environment:
+      RISK_API_URL: http://risk:8100
       TWELVE_DATA_API_KEY: ${TWELVE_DATA_API_KEY:-}
       SYMBOLS: ${SYMBOLS:-}
       BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}

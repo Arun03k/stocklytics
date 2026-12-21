@@ -1,7 +1,8 @@
+import { Gauge } from 'lucide-react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useStockData } from '../hooks/useStockData'
 
-export type Outlook = {
+type Outlook = {
   asOf: string
   forecast: number
   recent: number
@@ -17,21 +18,14 @@ type Result = Outlook | { required: number; available: number }
 
 export function LiveRisk({ symbol }: { symbol: string }) {
   const request = useStockData<Result>(`/stocks/${encodeURIComponent(symbol)}/risk`, 300_000)
-  return <RiskOutlook data={request?.data} failed={request?.failed} />
-}
-
-export function RiskOutlook({ data, snapshot, failed }: {
-  data?: Result
-  snapshot?: string
-  failed?: boolean
-}) {
+  const data = request?.data
   return <section className="panel risk" aria-label="Risk Outlook">
     <div className="risk-title">
-      <h2>Risk Outlook</h2>
-      {data && 'asOf' in data && <span>{snapshot ? `Yahoo snapshot · ${snapshot} · ` : 'As of '}{data.asOf}</span>}
+      <h2><Gauge size={17} /> Risk Outlook</h2>
+      {data && 'asOf' in data && <span>As of {data.asOf}</span>}
     </div>
-    {failed && <p role="status" className="notice">Forecast refresh failed. Retrying automatically.</p>}
-    {!data && !failed && <p role="status">Evaluating forecasts…</p>}
+    {request?.failed && <p role="status" className="notice">Forecast refresh failed. Retrying automatically.</p>}
+    {!request && <p role="status">Evaluating forecasts…</p>}
     {data && ('required' in data
       ? <p>Backtesting needs {data.required} daily closes. This listing has {data.available}.</p>
       : <Results data={data} />)}
@@ -56,7 +50,7 @@ function Results({ data }: { data: Outlook }) {
             <CartesianGrid vertical={false} stroke="var(--rule)" strokeDasharray="3 4" />
             <XAxis dataKey="end" tickFormatter={date => date.slice(5)} minTickGap={30} tickLine={false} axisLine={false} />
             <YAxis width={48} unit="%" tickLine={false} axisLine={false} />
-            <Tooltip formatter={value => Number(value).toFixed(2) + '%'} labelFormatter={end => 'Through ' + end} />
+            <Tooltip contentStyle={{ backgroundColor: 'var(--surface)', borderColor: 'var(--rule)' }} formatter={value => Number(value).toFixed(2) + '%'} labelFormatter={end => 'Through ' + end} />
             <Line dataKey="actual" name="Realized" stroke="#8491a5" strokeWidth={1.7} dot={false} isAnimationActive={false} />
             <Line dataKey="prediction" name="Forecast" stroke="var(--accent)" strokeWidth={2.5} dot={false} isAnimationActive={false} />
           </LineChart>

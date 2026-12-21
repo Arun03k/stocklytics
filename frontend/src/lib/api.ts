@@ -1,4 +1,4 @@
-const base = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+const base = process.env.NEXT_PUBLIC_VERCEL_ENV ? '' : process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
 export async function fetchData<T>(path: string, signal: AbortSignal): Promise<T> {
   const response = await fetch(`${base}/api/v1${path}`, { signal, cache: 'no-store' })

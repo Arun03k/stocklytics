@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": { "root": "frontend", "framework": "nextjs" },
+    "market": {
+      "root": "api-nest",
+      "runtime": "container",
+      "entrypoint": "Dockerfile#vercel",
+      "bindings": [
+        { "type": "service", "service": "risk", "format": "url", "env": "RISK_API_URL" }
+      ]
+    },
+    "risk": {
+      "root": "risk",
+      "runtime": "container",
+      "entrypoint": "Dockerfile#vercel"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "market" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}
