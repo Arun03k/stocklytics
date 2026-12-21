@@ -1,54 +1,117 @@
 # Stocklytics
 
-Stocklytics is a Next.js dashboard for exploring U.S., European and Indian equities. Its NestJS API serves quotes and historical open, high, low, close and volume data from [Yahoo Finance](https://finance.yahoo.com/), with support for [Twelve Data](https://twelvedata.com/) as a configurable provider. The watchlist supports search by ticker or company, and the dashboard pairs the closing-price chart with a table of recent candles.
+**[Open the live dashboard](https://stocklytics-nine.vercel.app/dashboard)** · [Backtest results](#backtest-results) · [Architecture](#architecture) · [Machine learning](#machine-learning) · [Run locally](#run-locally) · [API](#api)
 
-## Public demo
+Stocklytics is a trading terminal for US, European and Indian equities. It combines candlestick charts and nine regional indices with five-session volatility forecasts, Isolation Forest anomaly detection and FinBERT news sentiment.
 
-The terminal opens at `/dashboard`. The [standalone TradingView demo](https://stocklytics-nine.vercel.app/demo) includes 24 featured stocks. Choose **Open another ticker**, select an exchange and enter a symbol to chart additional U.S., European and BSE listings. Availability and timing depend on TradingView. The demo runs without a backend service or API key. Locally, preview it at [localhost:3000/demo](http://localhost:3000/demo).
+[![US dashboard showing Apple candlesticks, RSI, MACD, a volatility backtest and FinBERT headlines in dark mode](docs/screenshots/us.png)](https://stocklytics-nine.vercel.app/dashboard)
 
-## Deploy on Vercel
+| Europe · SAP SE (`SAP.DE`) | India · Reliance Industries (`RELIANCE.NS`) |
+| --- | --- |
+| [![European dashboard showing SAP's closing prices in light mode with DAX, FTSE 100 and CAC 40](docs/screenshots/europe.png)](docs/screenshots/europe.png) | [![Indian dashboard showing Reliance candlesticks in rupees with Nifty 50, Sensex and Nifty Bank](docs/screenshots/india.png)](docs/screenshots/india.png) |
 
-Leave **Root Directory** empty so Vercel reads `vercel.json` from the repository root. The web service builds from `frontend/`, the market API from `api-nest/`, and the private inference service from `risk/`. The API reaches the inference service through the `RISK_API_URL` binding. Check `/api/v1/health` and `/dashboard` on the preview before promoting a deployment.
+## Explore the terminal
 
-## Run the full stack
+1. **Switch markets.** Start with Apple (`AAPL`), then select **Europe** or **India**. The watchlist, currency and three regional indices change together. Use **Find more stocks** to search outside the watchlist.
+2. **Inspect a session.** Choose candles or a closing-price line. Hover over the chart or focus it and use the arrow keys to compare price, volume, RSI and MACD at the same point in time. The sun and moon controls save your theme preference.
+3. **Check the forecast.** Expand **Backtest** in **Risk Outlook** to see how the selected model performed against a simple baseline. **Unusual activity** highlights atypical sessions. **News sentiment** links each classified headline to its source.
 
-Start Docker, then run this from the project root:
+The [standalone TradingView demo](https://stocklytics-nine.vercel.app/demo) offers 24 featured stocks and a separate ticker picker. It runs without the API or model service.
+
+## Backtest results
+
+For Apple, Extra Trees reduced mean absolute error (MAE) by **14.0%** compared with using the trailing 20 sessions’ volatility as the forecast. Its predictions differed from realized volatility by 8.82 percentage points on average, compared with 10.26 for the baseline.
+
+Each backtest covers **50 non-overlapping five-session periods** through **18 December 2026**. Both MAE columns use percentage points of annualized volatility. Lower is better.
+
+| Listing · live result | Selected model | Model MAE | Baseline MAE | MAE reduction |
+| --- | --- | ---: | ---: | ---: |
+| [Apple · AAPL](https://stocklytics-nine.vercel.app/api/v1/stocks/AAPL/risk) | Extra Trees | 8.819 | 10.259 | 14.0% |
+| [SAP · SAP.DE](https://stocklytics-nine.vercel.app/api/v1/stocks/SAP.DE/risk) | Log ridge | 15.291 | 17.835 | 14.3% |
+| [Reliance · RELIANCE.NS](https://stocklytics-nine.vercel.app/api/v1/stocks/RELIANCE.NS/risk) | Log ridge | 6.874 | 8.759 | 21.5% |
+
+Select a listing to inspect the live API response. The `backtest` array pairs each prediction with its realized outcome. Calculate the reduction as `100 × (1 − mae / baselineMae)`. Results change as new sessions arrive. These examples measure historical error for three listings and offer no guarantee of future performance.
+
+## Architecture
+
+![Next.js calls NestJS, which fetches provider data, optionally stores history in PostgreSQL and sends analysis requests to FastAPI. FastAPI retrieves Google News headlines.](docs/architecture.svg)
+
+- **[Next.js and TypeScript](frontend/app/dashboard/page.tsx)** render the terminal and refresh quotes, indices and price history every minute. The [indicator code](frontend/src/lib/indicators.ts) uses earlier candles to initialize Wilder’s 14-period RSI and MACD (12, 26, 9). The 1D chart uses hourly bars in UTC. Longer dashboard ranges use daily bars with exchange session dates.
+- **[NestJS](api-nest/src/stocks.service.ts)** validates listings, fetches market data and exposes one public API. The forecast and anomaly routes exclude the UTC fetch date to avoid incomplete sessions. Independent requests let the chart remain usable when a news or model request fails.
+- **[FastAPI](risk/server.py)** runs scikit-learn and ONNX Runtime on CPU. It caches results for repeated inputs and serializes forecast training within each process. The Vercel deployment exposes this service to the market API through a private binding.
+- **[PostgreSQL](api-nest/src/history-store.ts)** stores candles and coverage metadata in the full Docker stack. With `DATABASE_URL` configured, the API shares concurrent refreshes for the same series, updates both tables in one transaction and can return cached data marked `stale` after a provider failure.
+
+## Machine learning
+
+### Five-session volatility forecast
+
+[Forecast implementation](risk/forecast.py) · [Tests for look-ahead bias](risk/test_forecast.py)
+
+The model estimates the size of price swings in either direction. A displayed value of **21.10%** means the next five sessions’ expected volatility expressed at an annual rate. It does not predict a 21.10% price move.
+
+| Step | Method |
+| --- | --- |
+| Target | Compute daily log returns in percent. For the next five returns, take the square root of 252 times their mean squared value. |
+| Inputs | Use up to five years of daily closes, with at least 240 required. Eight features capture trailing volatility over 5, 10, 20 and 60 sessions, returns over 1, 5 and 20 sessions, and the largest absolute daily return over 20 sessions. |
+| Candidates | Compare standardized ridge regression, Extra Trees and histogram gradient boosting with the trailing 20-session volatility baseline. The three regressors learn `log1p` of the target. |
+| Selection | Reserve two equal sets of up to 50 periods each. Use the earlier set to select the candidate with the lowest MAE for each listing. The baseline can win. Keep the later set for testing. |
+| Walk-forward test | Split each phase into four chronological blocks. Refit at each block boundary using only outcomes already known at that point. Compare the selected model and baseline on the same later periods, then refit the winner for the latest forecast. |
+
+### Headline sentiment
+
+[News pipeline](risk/news.py) · [Pinned model download](risk/download_model.py)
+
+The service filters English Google News RSS results by company, ticker and publication date. It removes duplicate titles and scores up to 12 headlines from the last seven days in one batch. The quantized **FinBERT** model assigns positive, neutral or negative labels. Results are cached in ten-minute windows.
+
+The [US screenshot](docs/screenshots/us.png) shows a headline labeled **Neutral 79%**. That number is the model’s confidence in the headline’s tone. FinBERT sees at most 128 tokens per headline and has no access to the full article or subsequent prices.
+
+### Unusual trading activity
+
+[Anomaly detector](risk/anomalies.py) · [Anomaly and sentiment tests](risk/test_insights.py)
+
+A **128-tree Isolation Forest** learns from earlier sessions and scores the most recent 20 separately. It requires at least 140 completed sessions. The inputs are daily log return and the log of volume relative to the median of the previous 20 sessions. A score above the 97th percentile of training scores triggers a flag.
+
+In the Apple example, volume reached **3.60 times** its recent median and the session scored at the **98.1st percentile**. The flag identifies an unusual session without assigning a cause.
+
+A volume ratio requires at least 15 positive past observations. If any recent ratio is missing or fewer than 90% of training ratios are available, the detector uses returns alone.
+
+## Run locally
+
+With Docker Compose installed, run the following from the repository root. The first build downloads the pinned FinBERT weights. The default configuration requires no API key.
 
 ```sh
 docker compose up --build -d --wait
 ```
 
-Open the [dashboard](http://localhost:3000). Select **AAPL** (Nasdaq, USD), **SAP.DE** (Xetra, EUR) or **RELIANCE.NS** (NSE, INR) and switch between **1D** and **1M**. Search by ticker, company, exchange or market. The **1D** chart shows hourly candles from the most recent available trading session in UTC. Daily charts use exchange session dates. The quote timestamp reflects when the provider last observed a price. Quotes can be delayed and remain at the last available price when a market is closed.
+Open the [local dashboard](http://localhost:3000/dashboard) and check [API health](http://localhost:8000/api/v1/health). Stop the services with `docker compose down`. The named PostgreSQL volume persists across normal shutdowns.
 
-The default feed uses Yahoo Finance’s unofficial chart endpoint without a key. Availability and update frequency depend on the upstream service. For a licensed integration, copy `.env.example` to `.env` and set `TWELVE_DATA_API_KEY` to a server-side key with access to the exchanges and intervals you need. The Twelve Data public `demo` key serves AAPL only. Review the provider’s usage and display terms before hosting a public instance. [Twelve Data coverage and licensing](https://twelvedata.com/pricing)
+For a lighter setup without PostgreSQL, use `docker compose -f docker-compose-simple.yml up --build -d --wait` instead. Stop it with `docker compose -f docker-compose-simple.yml down`.
 
-Leave `SYMBOLS` blank for the starter watchlist or set up to 25 comma-separated tickers. Use **Find more stocks** in the local dashboard to look up listings by name or ticker. The default provider accepts U.S. tickers such as `NVDA`, German Xetra symbols such as `SIE.DE`, other supported European suffixes such as `.PA` and `.AS`, and Indian listings on NSE (`.NS`) or BSE (`.BO`). The Twelve Data demo key covers AAPL.
+<details>
+<summary><strong>Configure data providers and history refresh</strong></summary>
 
-## Live analysis
+Copy [`.env.example`](.env.example) to `.env` for Docker Compose overrides.
 
-The terminal starts in dark mode. The sun or moon button saves the theme in this browser. Switch markets to see three Yahoo Finance indices per region with the latest level, change from the previous close and a one-month sparkline. Hover over an index for its quote timestamp. Data may be delayed.
+| Variable | Purpose |
+| --- | --- |
+| `TWELVE_DATA_API_KEY` | Optional server-side key for Twelve Data equity quotes and history. The provider’s public `demo` key covers AAPL only. |
+| `SYMBOLS` | Up to 25 comma-separated watchlist tickers. Leave blank for the provider defaults. |
+| `HISTORY_REFRESH_SYMBOLS` | In the full stack, refresh one year of daily candles for `AAPL,SAP.DE,RELIANCE.NS` by default. Set to an empty string for on-demand ingestion only. |
+| `HISTORY_REFRESH_INTERVAL_MINUTES` | Background refresh interval, 60 minutes by default. |
+| `NEXT_PUBLIC_API_URL` | Market API address for the local frontend. Defaults to `http://localhost:8000`. |
+| `BACKEND_CORS_ORIGINS` | Comma-separated frontend origins allowed by NestJS. |
 
-Select candles or the closing-price line and toggle RSI and MACD independently. Move the pointer across the chart or focus it and use the arrow keys to inspect one bar across all panels. The 1D view uses hourly candles and the longer views use daily candles. Earlier bars initialize Wilder's 14-period RSI and the 12/26-period EMA difference with its 9-period EMA signal. Blue shows MACD, gold shows the signal and the histogram shows their difference. Short histories display the number of closes needed.
+PostgreSQL keys each candle by provider, ticker, interval and timestamp. Hourly history stays fresh for five minutes and daily or weekly history for one hour. Shorter chart ranges share the same underlying series. The API can backfill up to five years for weekly charts and daily risk analysis.
 
-Open [the Docker dashboard](http://localhost:3000/dashboard) and use the U.S., Europe and India buttons to switch watchlists. The standalone TradingView demo runs separately. The first Docker build downloads a pinned, quantized ONNX version of FinBERT. Inference runs on CPU inside the `risk` container.
-
-- **News sentiment** classifies up to 12 English Google News RSS headlines from the past seven days. The service uses the selected company's name and market, filters titles, removes matching duplicates and caches results in ten-minute windows. Each link shows the publisher, date, predicted headline tone and model confidence. Names can be ambiguous and stories may discuss multiple companies. A missing feed and an empty result have distinct states.
-- **Unusual activity** uses one year of daily bars and requires at least 140 completed sessions. Isolation Forest trains on earlier sessions and scores the last 20 separately. Features are daily log returns and the log of volume divided by the median of the previous 20 sessions. A ratio needs at least 15 positive past volumes. The model uses returns alone if recent ratios are missing or fewer than 90% of training ratios are available. Orange bars mark scores above the training set's 97th percentile.
-- **Risk Outlook** uses up to five years of daily closes and requires at least 240. It selects a five-session volatility model on earlier validation dates and compares its error with a trailing baseline on later dates. Both price analyses exclude the UTC fetch date to avoid incomplete sessions.
-
-FinBERT weights © MIH AI B.V., licensed for noncommercial use under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The dashboard uses the [Xenova ONNX conversion](https://huggingface.co/Xenova/finbert) of [ProsusAI FinBERT](https://huggingface.co/ProsusAI/finbert).
-
-Run `docker compose exec -T risk python -m unittest -v` for model, anomaly and feed tests. For local Python 3.12 development, install `risk/requirements.txt` in a virtual environment, then run `python download_model.py` and `python -m uvicorn server:app --port 8100` from `risk/`. NestJS defaults to that local port and accepts `RISK_API_URL` for a separate host.
-
-## Historical prices in PostgreSQL
-
-The full Compose stack runs PostgreSQL with a named volume. NestJS initializes the schema at startup. On first access or refresh, the API backfills up to a year of daily candles or five years of weekly candles. Shorter chart ranges share those stored bars. The intraday route keeps hourly candles for the latest trading session. The primary key is provider, ticker, interval and timestamp. One transaction upserts candles and updates coverage. Freshness is five minutes for hourly history and one hour for daily and weekly history. If a refresh fails, the API can return the last stored range with `stale: true` and its `fetched_at` timestamp.
-
-A background job refreshes one year of daily candles for `HISTORY_REFRESH_SYMBOLS` once an hour by default, starting with AAPL, SAP.DE and RELIANCE.NS. Change the symbols and cadence with `HISTORY_REFRESH_INTERVAL_MINUTES` or leave the refresh list empty for on-demand ingestion only. History for additional listings is fetched when requested. Coverage is limited by the provider and account plan.
-
-Use `docker compose down` to stop the stack. Its PostgreSQL volume persists across normal shutdowns. Use `docker compose -f docker-compose-simple.yml up --build -d --wait` for direct provider access without PostgreSQL.
+</details>
 
 ## API
+
+All routes use `GET`. Try the [live health check](https://stocklytics-nine.vercel.app/api/v1/health) or inspect a response locally.
+
+```sh
+curl "http://localhost:8000/api/v1/stocks/AAPL/risk"
+```
 
 | Route | Returns |
 | --- | --- |
@@ -62,11 +125,21 @@ Use `docker compose down` to stop the stack. Its PostgreSQL volume persists acro
 | `GET /api/v1/stocks/:symbol/anomalies` | Recent activity, return and volume measurements, anomaly percentiles and flags |
 | `GET /api/v1/stocks/:symbol/risk` | Five-session volatility forecast and walk-forward test results |
 
-NestJS serves the API at [localhost:8000](http://localhost:8000/api/v1/health). Concurrent requests for the same in-process series share an upstream call. The browser checks for updated quotes and history once a minute.
+## Development and verification
 
-## Develop and test
+[GitHub Actions](.github/workflows/checks.yml) runs API tests against PostgreSQL, frontend lint and type checks, the Docker build, Python tests and Playwright browser tests. Controlled feed responses keep the automated tests independent of live quote availability.
 
-Use Node.js 24.15 or later in the Node 24 LTS line. In separate terminals:
+<details>
+<summary><strong>Run the services outside Docker</strong></summary>
+
+Use Node.js 24.15+ in the 24 LTS line and Python 3.12. Stop any Docker services using the same ports. Run each service in its own terminal from the repository root. Activate a Python virtual environment before installing the inference dependencies.
+
+```sh
+cd risk
+python -m pip install -r requirements.txt
+python download_model.py
+python -m uvicorn server:app --port 8100
+```
 
 ```sh
 cd api-nest
@@ -80,8 +153,36 @@ npm ci
 npm run dev
 ```
 
-For direct development, leave `TWELVE_DATA_API_KEY` unset for the default feed or set a Twelve Data key in the NestJS process environment. The root `.env` is read by Docker Compose. Stop the Docker demo first if it is using the development ports.
+For direct development, set variables in the process environment. NestJS uses `http://127.0.0.1:8100` for inference unless `RISK_API_URL` is set. Supply `DATABASE_URL` for persistent history.
 
-Run `npm test` in `api-nest/` for HTTP contract tests. Set `TEST_DATABASE_URL` to a PostgreSQL test database to run the integration test. The local Compose database listens on `127.0.0.1:5433`; the integration test creates and removes an isolated schema. GitHub Actions runs it against PostgreSQL. Set `DATABASE_URL` on NestJS for persistent history when running directly.
+</details>
 
-From `frontend/`, run `npm run lint`, `npm run typecheck`, and `npm run build`. To run the browser checks against a running dashboard, install Chromium with `npx playwright install chromium` and run `npm test`. Automated tests use upstream fixtures so provider availability and credits do not affect CI.
+<details>
+<summary><strong>Run the test suites against the Docker stack</strong></summary>
+
+Start the full stack first. Use Node.js 24.15+ for the JavaScript checks. To include the PostgreSQL integration test, set `TEST_DATABASE_URL` to a test database in the shell that runs the API tests. The local Compose database listens on `127.0.0.1:5433`. The test creates and removes an isolated schema.
+
+```sh
+docker compose exec -T risk python -m unittest -v
+npm --prefix api-nest ci
+npm --prefix api-nest test
+cd frontend
+npm ci
+npm run lint
+npm run typecheck
+npm run build
+npx playwright install chromium
+npm test
+```
+
+</details>
+
+### Deploy on Vercel
+
+Leave **Root Directory** empty so Vercel reads [`vercel.json`](vercel.json) from the repository root. The web service builds from `frontend/`, the market API from `api-nest/`, and the private inference service from `risk/`. The `RISK_API_URL` binding connects the two backend services. Verify `/api/v1/health`, then open `/dashboard` and check that all three analysis panels populate.
+
+## Data and model credits
+
+[Yahoo Finance](https://finance.yahoo.com/) supplies the default quotes, history and regional benchmarks through an unofficial endpoint. [Twelve Data](https://twelvedata.com/pricing) is optional for equity data. Coverage and timing depend on the provider. Quotes may be delayed or show the last available session. Review data-provider terms before redistributing market data.
+
+FinBERT weights © MIH AI B.V., licensed for noncommercial use under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The dashboard uses the [Xenova ONNX conversion](https://huggingface.co/Xenova/finbert) of [ProsusAI FinBERT](https://huggingface.co/ProsusAI/finbert).
