@@ -65,6 +65,28 @@ export class StocksService {
     return available.length ? available : quotes[0];
   }
 
+  async portfolio(symbols: string[], base: string) {
+    const stocks = symbols.map(symbol => this.tracked(symbol));
+    const currencies = new Set(stocks.map(symbol => listing(symbol)!.currency));
+    if (currencies.size === 1 && currencies.has(base)) currencies.clear();
+    else currencies.add(base);
+    currencies.delete('USD');
+    const fx = await Promise.all([...currencies].map(async currency => {
+      const { meta, candles } = await this.yahoo.chart('USD' + currency + '=X', '1y', '1d');
+      const rate = numeric(meta.regularMarketPrice);
+      if (rate <= 0) throw new BadGatewayException('Exchange rate unavailable.');
+      return { currency, rate, updated: new Date(numeric(meta.regularMarketTime) * 1000).toISOString(),
+        closes: Object.fromEntries(candles.map(c => [c.session, c.close])) };
+    }));
+    const assets = await Promise.all(stocks.map(async symbol => {
+      const [quote, history] = await Promise.all([this.quote(symbol), this.history(symbol, 'y')]);
+      if (quote.latest_price <= 0) throw new BadGatewayException('Price unavailable.');
+      return { quote, stale: history.stale ?? false,
+        closes: Object.fromEntries(history.data.map(c => [c.timestamp.slice(0, 10), c.close])) };
+    }));
+    return { assets, fx, base, cutoff: new Date().toISOString().slice(0, 10) };
+  }
+
   async indices(market: keyof typeof benchmarks) {
     const items = benchmarks[market];
     const results = await Promise.allSettled(items.map(async ({ symbol, name }) => {

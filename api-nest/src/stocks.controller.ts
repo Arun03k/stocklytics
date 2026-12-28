@@ -14,6 +14,15 @@ export class StocksController {
     return this.stocks.list(symbols);
   }
 
+  @Get('portfolio')
+  portfolio(@Query('symbols') symbols: string, @Query('base') base = 'USD') {
+    const tickers = typeof symbols === 'string' ? [...new Set(symbols.split(','))] : [];
+    if (!tickers.length || tickers.length > 20 || !['USD', 'EUR', 'INR'].includes(base)) {
+      throw new BadRequestException('Choose 1–20 symbols and a USD, EUR or INR base.');
+    }
+    return this.stocks.portfolio(tickers, base);
+  }
+
   @Get('search')
   search(@Query('q') query: unknown, @Query('market') market?: string) {
     if (typeof query !== 'string' || query.trim().length < 2 || query.length > 80) {

@@ -58,9 +58,10 @@ export class YahooFinance {
     const result = record(array(chart.result)[0]);
     const meta = record(result.meta);
     const index = Object.values(benchmarks).flat().find(item => item.symbol === symbol);
-    const currency = index?.currency ?? listing(symbol)?.currency;
+    const fx = /^USD([A-Z]{3})=X$/.exec(symbol)?.[1];
+    const currency = fx ?? index?.currency ?? listing(symbol)?.currency;
     if (meta.symbol !== symbol || !currency || meta.currency !== currency ||
-      (meta.instrumentType !== undefined && meta.instrumentType !== (index ? 'INDEX' : 'EQUITY')) ||
+      (meta.instrumentType !== undefined && meta.instrumentType !== (fx ? 'CURRENCY' : index ? 'INDEX' : 'EQUITY')) ||
       typeof meta.exchangeTimezoneName !== 'string') {
       throw new BadGatewayException('Invalid Yahoo Finance market metadata.');
     }
@@ -71,7 +72,7 @@ export class YahooFinance {
     const dateFor = (timestamp: Date) => exchangeDate.format(timestamp);
     const prices = record(array(record(result.indicators).quote)[0]);
     const [opens, highs, lows, closes] = [prices.open, prices.high, prices.low, prices.close].map(array);
-    const volumes = index && prices.volume == null ? [] : array(prices.volume);
+    const volumes = (index || fx) && prices.volume == null ? [] : array(prices.volume);
     const candles = array(result.timestamp).flatMap((value, index) => {
       const ohlc = [opens[index], highs[index], lows[index], closes[index]];
       if (ohlc.some(price => price == null)) return [];
