@@ -18,6 +18,20 @@ Stocklytics is a trading terminal for US, European and Indian equities. It combi
 
 The [standalone TradingView demo](https://stocklytics-nine.vercel.app/demo) offers 24 featured stocks and a separate ticker picker. It runs without the API or model service.
 
+## Portfolio and risk
+
+Expand **Portfolio** above the watchlist. Select a stock, enter shares and average cost per share in its trading currency, then choose **Add holding**. Switch markets to combine up to 20 listings. Click a holding's ticker to edit its total shares or average cost. Positions persist in this browser. Only ticker symbols and the reporting currency go to the portfolio endpoint.
+
+Choose USD, EUR or INR. Current value uses the latest available prices and Yahoo Finance FX rates via USD. Unrealized P&L converts local price gains at current FX. It excludes currency gains on invested principal, dividends, fees and taxes. This is a virtual holdings tracker with no order execution or transaction ledger.
+
+The [risk calculations](frontend/src/lib/portfolio.ts) use one year of daily closes converted at historical FX rates. Only dates shared by all assets and required FX series before the UTC fetch date are included. A minimum of 60 returns is required. Exchange holidays can create multi-day gaps and markets close at different times.
+
+- **Sharpe and volatility** assume daily rebalancing to current weights and 252 sessions a year. Sharpe divides mean daily excess return by sample standard deviation and multiplies by the square root of 252. Set the annual risk-free rate for your currency (default 0%). Zero variance leaves Sharpe undefined.
+- **95% one-day historical VaR** multiplies portfolio value by the negative fifth percentile of returns (nearest rank, floored at zero). Losses can exceed this estimate.
+- **Monte Carlo** compounds 10,000 seeded paths over 5, 20 or 60 sessions. Sampling whole portfolio returns preserves same-day co-movement but assumes independent draws over time. The band displays the 5th and 95th percentiles around the median.
+
+To run the optional live browser test against Docker, set `LIVE_PORTFOLIO=1` in the test environment and run `npm --prefix frontend test -- portfolio.spec.ts` with Chromium installed.
+
 ## Backtest results
 
 For Apple, Extra Trees reduced mean absolute error (MAE) by **14.0%** compared with using the trailing 20 sessions’ volatility as the forecast. Its predictions differed from realized volatility by 8.82 percentage points on average, compared with 10.26 for the baseline.
@@ -117,6 +131,7 @@ curl "http://localhost:8000/api/v1/stocks/AAPL/risk"
 | --- | --- |
 | `GET /api/v1/health` | NestJS readiness, including PostgreSQL when configured |
 | `GET /api/v1/stocks/` | The watchlist, optionally filtered with `?symbols=AAPL,MSFT` |
+| `GET /api/v1/stocks/portfolio?symbols=AAPL,SAP.DE,RELIANCE.NS&base=USD` | Quotes, daily closes and FX series for browser-side portfolio calculations |
 | `GET /api/v1/stocks/indices?market=US` | Regional benchmarks for US, Europe or India, with individual unavailable states |
 | `GET /api/v1/stocks/:symbol` | Latest available quote, change versus the previous close, and volume |
 | `GET /api/v1/stocks/search?q=siemens&market=Europe` | Yahoo Finance equity matches for a ticker or company name, with optional market filter |

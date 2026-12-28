@@ -3,9 +3,11 @@
 import { useState, useSyncExternalStore } from 'react'
 import { Bookmark, ChartCandlestick, ChartLine, Plus, Search } from 'lucide-react'
 import { MarketHeader } from '../../src/components/MarketHeader'
+import { Portfolio } from '../../src/components/Portfolio'
 import { LiveRisk } from '../../src/components/RiskOutlook'
 import { Activity, News } from '../../src/components/MarketInsights'
 import './dashboard.css'
+import './portfolio.css'
 import { PriceChart, periodDate } from '../../src/components/ui/PriceChart'
 import { useStockData } from '../../src/hooks/useStockData'
 import { compact, money, signed } from '../../src/lib/api'
@@ -71,6 +73,7 @@ export default function Dashboard() {
     }} />
     <main className="wrap">
       <h1 className="visually-hidden">Market overview</h1>
+      <Portfolio stock={stock} select={s => { selectSymbol(s); setSearch('') }} />
       {feed?.failed && <p className="notice" role="alert">Quote feed unavailable. {stock ? 'Showing the last received prices.' : 'Check that the API is running.'} Retrying automatically.</p>}
       <div className="workspace">
         <div className="sidebar">
