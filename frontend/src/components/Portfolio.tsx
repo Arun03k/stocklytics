@@ -24,6 +24,10 @@ function parse(raw: string | null): Position[] {
   return []
 }
 
+export function readPositions() {
+  return parse(read())
+}
+
 export function Portfolio({ stock, select, standalone = false }: { stock?: StockQuote; select: (symbol: string) => void; standalone?: boolean }) {
   const saved = useSyncExternalStore(subscribe, read, () => null)
   const [temporary, setTemporary] = useState<Position[]>()

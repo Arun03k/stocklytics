@@ -2,6 +2,7 @@ import type { StockQuote } from '../types/stock'
 import type { RiskResult } from '../components/RiskOutlook'
 import type { ActivityResult, Sentiment } from '../components/MarketInsights'
 import { fetchData, money, signed } from './api'
+import { portfolio, risk, type Position, type Prices } from './portfolio'
 
 export type Answer = {
   title: string
@@ -98,4 +99,20 @@ export async function research(topic: Topic, stock: StockQuote, signal: AbortSig
   return { title, body: `${flags.length} of the last ${data.sessions.length} sessions were flagged.` +
     (latest ? ` Most recent: ${latest.date}, ${signed(latest.change)}% price change${latest.volumeRatio == null ? '' : ', ' + latest.volumeRatio.toFixed(1) + '× volume'}.` : ''),
     source: 'Isolation Forest · Through ' + data.sessions[0].date + cached }
+}
+
+export async function holdings(book: Position[], base: string, signal: AbortSignal): Promise<Answer> {
+  const title = 'Portfolio · ' + base
+  if (!book.length) return { title, body: 'Add a holding in Portfolio to see your exposure and risk.', links: [{title:'Open Portfolio', url:'#portfolio'}] }
+  const prices = await fetchData<Prices>('/stocks/portfolio?base=' + base + '&symbols=' +
+    book.map(p => encodeURIComponent(p.symbol)).join(','), signal)
+  const { rows, total, dates, returns } = portfolio(book, prices)
+  if (rows.length !== book.length || !Number.isFinite(total) || total <= 0) throw Error('Incomplete prices')
+  const largest = rows.sort((a,b) => b.value - a.value)[0]
+  const stats = risk(returns, 0, 1)
+  const gain = rows.reduce((sum, r) => sum + r.gain, 0)
+  return { title, body: `Value ${money(total, base)}. Unrealized P&L at current FX: ${money(gain, base)}. Largest position: ${largest.symbol} (${(100 * largest.value / total).toFixed(1)}%). ` +
+    (stats ? `Historical one-day 95% VaR: ${money(stats.var95 * total, base)}. Annualized Sharpe ratio at a 0% risk-free rate: ${stats.sharpe?.toFixed(2) ?? 'undefined'}. Losses can exceed VaR.` : 'Risk needs 60 common daily returns.'),
+    source: 'Saved holdings · ' + rows.map(r => r.symbol + ' ' + timestamp(r.quote.last_updated)).join(' · ') +
+      (stats ? ' · Returns through ' + dates.at(-1) : '') + (prices.assets.some(a => a.stale) ? ' · Cached history' : '') }
 }
