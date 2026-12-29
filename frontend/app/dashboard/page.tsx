@@ -164,6 +164,10 @@ export default function Dashboard() {
       </section>}
       </>}
     </main>
-    <footer className="wrap footer"><span>Indices by Yahoo Finance · Quotes may be delayed</span>{source && <a href={providerUrl}>Market data by {source}</a>}</footer>
+    <footer className="wrap footer">
+      <span>© 2026 Arun Kumar</span>
+      <span>Indices by Yahoo Finance · Quotes may be delayed</span>
+      {source && <a href={providerUrl}>Market data by {source}</a>}
+    </footer>
   </div>
 }
