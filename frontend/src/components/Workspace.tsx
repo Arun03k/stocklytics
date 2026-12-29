@@ -4,6 +4,7 @@ import type { StockQuote } from '../types/stock'
 import { money, signed } from '../lib/api'
 import { Activity, News } from './MarketInsights'
 import { LiveRisk } from './RiskOutlook'
+import { Assistant } from './Assistant'
 
 const pages = [
   ['overview','Overview',LayoutGrid], ['markets','Markets',ChartCandlestick],
@@ -16,7 +17,6 @@ const pages = [
 const planned: Record<string,string> = {
   screener: 'Filter stocks by volatility, RSI, trading volume and news sentiment.',
   backtesting: 'Build trading strategies and compare returns, drawdowns and transaction costs. Forecast backtests are available in Model Performance.',
-  assistant: 'Ask questions about your holdings and explore answers grounded in market data and linked news sources.',
 }
 
 function listen(update: () => void) {
@@ -45,12 +45,13 @@ export function Workspace({ active, quotes, stock, choose, light, toggle }: {
   const movers = [...quotes].sort((a,b) => b.change_percent - a.change_percent)
   return <section className="work-page">
     <div className="work-title"><h2>{title}</h2>
-      {['portfolio','insights','performance'].includes(active) && <select aria-label="Selected listing"
+      {['portfolio','insights','performance','assistant'].includes(active) && <select aria-label="Selected listing"
         value={stock?.symbol ?? ''} onChange={e => choose(e.target.value)}>
         {stock && !quotes.some(q=>q.symbol===stock.symbol) && <option>{stock.symbol}</option>}
         {quotes.map(q=><option key={q.symbol} value={q.symbol}>{q.symbol} · {q.company_name}</option>)}
       </select>}
     </div>
+    {active==='assistant' && <Assistant stock={stock} quotes={quotes} choose={choose}/>}
     {active==='overview' && <><p>Watchlist movers · Select a listing to open its chart</p>
       <div className="work-grid">{['US','Europe','India'].map(region=>{
         const list=movers.filter(q=>q.market===region)
