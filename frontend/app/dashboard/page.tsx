@@ -40,10 +40,10 @@ export default function Dashboard() {
   const [range, setRange] = useState<typeof ranges[number]>('3m')
   const [lookup, setLookup] = useState('')
   const [submitted, setSubmitted] = useState('')
-  const feed = useStockData<StockQuote[]>('/stocks/', 60_000)
+  const feed = useStockData<StockQuote[]>('/stocks/', 15_000)
   const quotes = feed?.data ?? []
   const savedStock = quotes.find(q => q.symbol === symbol)
-  const alternate = useStockData<StockQuote>(symbol && !savedStock ? `/stocks/${encodeURIComponent(symbol)}` : null, 60_000)
+  const alternate = useStockData<StockQuote>(symbol && !savedStock ? `/stocks/${encodeURIComponent(symbol)}` : null, 15_000)
   const results = useStockData<Listing[]>(submitted ? `/stocks/search?q=${encodeURIComponent(submitted)}` : null, null)
   const stock = symbol ? savedStock ?? alternate?.data : quotes[0]
   const history = useStockData<StockHistory>(stock ? `/stocks/${encodeURIComponent(stock.symbol)}/history?timeframe=${range}&warmup=true` : null, 60_000)

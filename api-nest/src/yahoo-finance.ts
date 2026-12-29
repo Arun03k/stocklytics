@@ -38,12 +38,16 @@ export class YahooFinance {
       this.cache.delete(idle[0]);
     }
 
+    // Chart metadata carries the latest trade, even on a month of daily bars.
+    const index = symbol.startsWith('^');
+    const quote = range === '5d' && interval === '1d';
+    const ttl = index ? 8_000 : quote ? 12_000 : range === '5d' ? 300_000 : 900_000;
     const entry = {
       expires: Infinity,
       pending: this.load(symbol, range, interval).finally(() => {
-        if (entry.expires === Infinity) entry.expires = Date.now() + 60_000;
+        if (entry.expires === Infinity) entry.expires = Date.now() + Math.min(ttl, 60_000);
       }).then(result => {
-        entry.expires = Date.now() + 60_000 * (range === '5d' ? 5 : 15);
+        entry.expires = Date.now() + ttl;
         return result;
       }),
     };
