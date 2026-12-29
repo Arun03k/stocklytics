@@ -222,6 +222,10 @@ npm test
 
 Leave **Root Directory** empty so Vercel reads [`vercel.json`](vercel.json) from the repository root. The web service builds from `frontend/`, the market API from `api-nest/`, and the private inference service from `risk/`. The `RISK_API_URL` binding connects the two backend services. Verify `/api/v1/health`, then open `/dashboard` and check that all three analysis panels populate.
 
+## Copyright
+
+© 2026 Arun Kumar. All rights reserved for the original Stocklytics code and documentation.
+
 ## Data and model credits
 
 [Yahoo Finance](https://finance.yahoo.com/) supplies the default quotes, history and regional benchmarks through an unofficial endpoint. [Twelve Data](https://twelvedata.com/pricing) is optional for equity data. Coverage and timing depend on the provider. Quotes may be delayed or show the last available session. Review data-provider terms before redistributing market data.

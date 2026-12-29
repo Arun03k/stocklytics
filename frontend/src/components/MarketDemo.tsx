@@ -150,6 +150,7 @@ export function MarketDemo() {
       </div>
     </main>
     <footer className="wrap footer">
+      <span>© 2026 Arun Kumar</span>
       <span>Market data may be delayed or end-of-day.</span>
       <a href="https://github.com/Arun03k/stocklytics">Source code on GitHub</a>
     </footer>
