@@ -38,12 +38,16 @@ export class YahooFinance {
       this.cache.delete(idle[0]);
     }
 
+    // Chart metadata carries the latest trade, even on a month of daily bars.
+    const index = symbol.startsWith('^');
+    const quote = range === '5d' && interval === '1d';
+    const ttl = index ? 8_000 : quote ? 12_000 : range === '5d' ? 300_000 : 900_000;
     const entry = {
       expires: Infinity,
       pending: this.load(symbol, range, interval).finally(() => {
-        if (entry.expires === Infinity) entry.expires = Date.now() + 60_000;
+        if (entry.expires === Infinity) entry.expires = Date.now() + Math.min(ttl, 60_000);
       }).then(result => {
-        entry.expires = Date.now() + 60_000 * (range === '5d' ? 5 : 15);
+        entry.expires = Date.now() + ttl;
         return result;
       }),
     };
@@ -60,7 +64,9 @@ export class YahooFinance {
     const index = Object.values(benchmarks).flat().find(item => item.symbol === symbol);
     const fx = /^USD([A-Z]{3})=X$/.exec(symbol)?.[1];
     const currency = fx ?? index?.currency ?? listing(symbol)?.currency;
-    if (meta.symbol !== symbol || !currency || meta.currency !== currency ||
+    // Yahoo also identifies its USD-to-EUR series by the short ticker EUR=X.
+    const euroAlias = symbol === 'USDEUR=X' && meta.symbol === 'EUR=X' && meta.instrumentType === 'CURRENCY';
+    if ((meta.symbol !== symbol && !euroAlias) || !currency || meta.currency !== currency ||
       (meta.instrumentType !== undefined && meta.instrumentType !== (fx ? 'CURRENCY' : index ? 'INDEX' : 'EQUITY')) ||
       typeof meta.exchangeTimezoneName !== 'string') {
       throw new BadGatewayException('Invalid Yahoo Finance market metadata.');

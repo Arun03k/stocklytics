@@ -131,6 +131,31 @@ test('the watchlist recovers after an API outage', async ({ page }) => {
   await expect(feedAlert).toHaveCount(0)
 })
 
+test('workspace navigation, market selection and mobile sections', async ({ page }) => {
+  await page.goto('/dashboard#overview')
+  await page.getByRole('link', {name:/RELIANCE.NS/}).click()
+  await expect(page.locator('.indices time')).toContainText('IST')
+  for (const name of ['Portfolio','AI Insights','Model Performance','Settings','Stock Screener','Backtesting','AI Assistant']) {
+    await page.getByRole('navigation').getByRole('link', {name}).click()
+    await expect(page.getByRole('heading', {name,exact:true})).toBeVisible()
+  }
+  await expect(page.getByText('Work in progress')).toBeVisible()
+  await page.setViewportSize({width:375,height:812})
+  await page.getByRole('button',{name:/Sections/}).click()
+  await page.getByRole('navigation').getByText('Markets').click()
+  await expect(page.getByRole('heading',{name:'Recent candles'})).toBeVisible()
+})
+
+test('index refresh preserves the previous level during a partial outage', async ({page}) => {
+  await page.clock.install()
+  await page.goto('/dashboard')
+  await expect(page.getByText('S&P 500',{exact:true})).toBeVisible()
+  await page.route('**/api/v1/stocks/indices?*',route=>route.fulfill({json:[{name:'S&P 500',symbol:'^TEST',level:null}]}))
+  await page.clock.fastForward(11000)
+  await expect(page.locator('.indices time')).toContainText('Cached')
+  await expect(page.locator('.indices')).toContainText('101.00')
+})
+
 test('the dashboard fits a phone viewport', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/')

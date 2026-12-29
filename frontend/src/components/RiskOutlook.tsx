@@ -16,7 +16,7 @@ type Outlook = {
 
 type Result = Outlook | { required: number; available: number }
 
-export function LiveRisk({ symbol }: { symbol: string }) {
+export function LiveRisk({ symbol, expanded = false }: { symbol: string; expanded?: boolean }) {
   const request = useStockData<Result>(`/stocks/${encodeURIComponent(symbol)}/risk`, 300_000)
   const data = request?.data
   return <section className="panel risk" aria-label="Risk Outlook">
@@ -28,11 +28,11 @@ export function LiveRisk({ symbol }: { symbol: string }) {
     {!request && <p role="status">Evaluating forecasts…</p>}
     {data && ('required' in data
       ? <p>Backtesting needs {data.required} daily closes. This listing has {data.available}.</p>
-      : <Results data={data} />)}
+      : <Results data={data} expanded={expanded} />)}
   </section>
 }
 
-function Results({ data }: { data: Outlook }) {
+function Results({ data, expanded }: { data: Outlook; expanded: boolean }) {
   const { forecast, recent, backtest, model, validation, mae, baselineMae } = data
   return <>
     {data.stale && <p className="notice">Based on cached prices. The market feed is unavailable.</p>}
@@ -57,7 +57,7 @@ function Results({ data }: { data: Outlook }) {
         </ResponsiveContainer>
       </div>
     </div>
-    <details className="backtest">
+    <details className="backtest" open={expanded}>
       <summary>Backtest · {model} · {mae.toFixed(2)} pp MAE</summary>
       <p>Across {backtest.length} non-overlapping five-session periods ending {backtest[0].end} to {backtest.at(-1)?.end},
         the mean absolute error was <b>{mae.toFixed(2)}</b> percentage points versus <b>{baselineMae.toFixed(2)}</b> for the trailing 20-session baseline. Lower is better.</p>

@@ -4,6 +4,8 @@ import { useState, useSyncExternalStore } from 'react'
 import { Bookmark, ChartCandlestick, ChartLine, Plus, Search } from 'lucide-react'
 import { MarketHeader } from '../../src/components/MarketHeader'
 import { Portfolio } from '../../src/components/Portfolio'
+import { Navigation, Workspace, useWorkspace } from '../../src/components/Workspace'
+import './workspace.css'
 import { LiveRisk } from '../../src/components/RiskOutlook'
 import { Activity, News } from '../../src/components/MarketInsights'
 import './dashboard.css'
@@ -28,6 +30,7 @@ function savedTheme() {
 type Listing = Pick<StockQuote, 'symbol' | 'company_name' | 'exchange'>
 
 export default function Dashboard() {
+  const active = useWorkspace()
   const persistedLight = useSyncExternalStore(subscribeTheme, savedTheme, () => false)
   const [override, setOverride] = useState<boolean>()
   const light = override ?? persistedLight
@@ -40,13 +43,13 @@ export default function Dashboard() {
   const [range, setRange] = useState<typeof ranges[number]>('3m')
   const [lookup, setLookup] = useState('')
   const [submitted, setSubmitted] = useState('')
-  const feed = useStockData<StockQuote[]>('/stocks/', 60_000)
+  const feed = useStockData<StockQuote[]>('/stocks/', 15_000)
   const quotes = feed?.data ?? []
   const savedStock = quotes.find(q => q.symbol === symbol)
-  const alternate = useStockData<StockQuote>(symbol && !savedStock ? `/stocks/${encodeURIComponent(symbol)}` : null, 60_000)
+  const alternate = useStockData<StockQuote>(symbol && !savedStock ? `/stocks/${encodeURIComponent(symbol)}` : null, 15_000)
   const results = useStockData<Listing[]>(submitted ? `/stocks/search?q=${encodeURIComponent(submitted)}` : null, null)
   const stock = symbol ? savedStock ?? alternate?.data : quotes[0]
-  const history = useStockData<StockHistory>(stock ? `/stocks/${encodeURIComponent(stock.symbol)}/history?timeframe=${range}&warmup=true` : null, 60_000)
+  const history = useStockData<StockHistory>(stock && active === 'markets' ? `/stocks/${encodeURIComponent(stock.symbol)}/history?timeframe=${range}&warmup=true` : null, 60_000)
   const candles = history?.data?.data ?? []
   const source = stock?.source
   const providerUrl = source === 'Twelve Data' ? 'https://twelvedata.com/' : 'https://finance.yahoo.com/'
@@ -57,13 +60,15 @@ export default function Dashboard() {
   const matches = watchlist.filter(q => [q.symbol, q.company_name, q.market, q.exchange].join(' ').toLowerCase().includes(query))
   const intraday = range === '1d'
 
-  return <div className="market" data-market={region} data-theme={light ? 'light' : 'dark'}>
-    <MarketHeader light={light} toggleTheme={() => {
+  function toggleTheme() {
       try {
         localStorage.setItem('stocklytics-theme', light ? 'dark' : 'light')
         window.dispatchEvent(new Event('storage'))
       } catch { setOverride(!light) }
-    }} region={region} timestamp={stock?.last_updated} onChange={index => {
+  }
+  function choose(s: string) { selectSymbol(s); setSearch('') }
+  return <div className="market" data-market={region} data-theme={light ? 'light' : 'dark'}>
+    <MarketHeader light={light} toggleTheme={toggleTheme} region={region} timestamp={stock?.last_updated} onChange={index => {
       setSelectedRegion(index)
       const first = quotes.find(q => q.market === regions[index])
       selectSymbol(first?.symbol ?? ['AAPL', 'SAP.DE', 'RELIANCE.NS'][index])
@@ -73,9 +78,11 @@ export default function Dashboard() {
     }} />
     <main className="wrap">
       <h1 className="visually-hidden">Market overview</h1>
-      <Portfolio stock={stock} select={s => { selectSymbol(s); setSearch('') }} />
+      <Navigation active={active}/>
+      {active !== 'markets' && <Workspace active={active} stock={stock} quotes={quotes} choose={choose} light={light} toggle={toggleTheme}/>}
+      {(active === 'markets' || active === 'portfolio') && <Portfolio standalone={active === 'portfolio'} stock={stock} select={choose}/>}
       {feed?.failed && <p className="notice" role="alert">Quote feed unavailable. {stock ? 'Showing the last received prices.' : 'Check that the API is running.'} Retrying automatically.</p>}
-      <div className="workspace">
+      {active === 'markets' && <><div className="workspace">
         <div className="sidebar">
           <aside className="panel watch"><div className="watch-head"><h2><Bookmark size={16} /> Watchlist</h2><span className="count">{matches.length}</span></div>
             <label className="watch-search"><Search size={15} />
@@ -155,6 +162,7 @@ export default function Dashboard() {
             {[c.open, c.high, c.low, c.close].map((n, i) => <td key={i}>{money(n, stock.currency)}</td>)}<td>{compact(c.volume)}</td></tr>)}</tbody>
         </table></div>
       </section>}
+      </>}
     </main>
     <footer className="wrap footer"><span>Indices by Yahoo Finance · Quotes may be delayed</span>{source && <a href={providerUrl}>Market data by {source}</a>}</footer>
   </div>

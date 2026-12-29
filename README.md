@@ -32,6 +32,32 @@ The [risk calculations](frontend/src/lib/portfolio.ts) use one year of daily clo
 
 To run the optional live browser test against Docker, set `LIVE_PORTFOLIO=1` in the test environment and run `npm --prefix frontend test -- portfolio.spec.ts` with Chromium installed.
 
+## Roadmap and progress
+
+The dashboard opens in Markets. Use the navigation bar (Sections on small screens) to switch views. Each section has a shareable URL such as `/dashboard#overview`. A gold dot marks a work-in-progress page.
+
+| Section | Working today | Next milestone |
+| --- | --- | --- |
+| Overview | Regional watchlist movers and advance/decline counts | Sector heatmaps and broader market coverage |
+| Markets | Three markets, nine indices, candles, RSI, MACD and saved themes | Licensed streaming feed, WebSockets and shared Redis cache |
+| Portfolio | Local holdings, FX, P&L, Sharpe, VaR and 10,000 simulated paths | Transaction ledger, Sortino ratio, drawdown, correlation matrix and portfolio optimization |
+| AI Insights | Forecasts, FinBERT and Isolation Forest | SHAP explanations, prediction intervals and market-specific anomaly calibration |
+| Stock Screener | Work in progress | Filter by volatility, RSI, volume and sentiment |
+| Backtesting | Work in progress | Compare trading strategies, benchmarks, transaction costs and drawdowns |
+| AI Assistant | Work in progress | Retrieval with pgvector, cited news and financial tools for portfolio questions |
+| Model Performance | Per-listing forecast backtests and model selection errors | Prediction archive, cross-market leaderboard, model drift and alerts |
+| Settings | Theme preferences and refresh information | Authentication, synced watchlists, currency preferences and notifications |
+
+### Engineering milestones
+
+- [x] Docker Compose, PostgreSQL history, private inference, Vercel deployment and automated checks
+- [x] Faster visible-tab polling, index timestamps, age labels from two minutes onward and cached fallback on partial feed failures
+- [ ] Exchange calendars, freshness alerts and provider failover
+- [ ] Scheduled training, MLflow experiment tracking, model registry and automated promotion gates
+- [ ] Persist forecasts and score them as outcomes arrive, with Evidently drift reports
+- [ ] API quotas, rate limits and integration tests across NestJS and FastAPI
+- [ ] Prometheus and Grafana dashboards for latency, upstream failures and cache hit rates
+
 ## Backtest results
 
 For Apple, Extra Trees reduced mean absolute error (MAE) by **14.0%** compared with using the trailing 20 sessions’ volatility as the forecast. Its predictions differed from realized volatility by 8.82 percentage points on average, compared with 10.26 for the baseline.
@@ -50,7 +76,7 @@ Select a listing to inspect the live API response. The `backtest` array pairs ea
 
 ![Next.js calls NestJS, which fetches provider data, optionally stores history in PostgreSQL and sends analysis requests to FastAPI. FastAPI retrieves Google News headlines.](docs/architecture.svg)
 
-- **[Next.js and TypeScript](frontend/app/dashboard/page.tsx)** render the terminal and refresh quotes, indices and price history every minute. The [indicator code](frontend/src/lib/indicators.ts) uses earlier candles to initialize Wilder’s 14-period RSI and MACD (12, 26, 9). The 1D chart uses hourly bars in UTC. Longer dashboard ranges use daily bars with exchange session dates.
+- **[Next.js and TypeScript](frontend/app/dashboard/page.tsx)** poll indices every 10 seconds, quotes every 15 seconds and chart history every minute while visible. Polls resume on return. Yahoo index and quote caches expire after 8 and 12 seconds respectively. The optional Twelve Data quote cache lasts 15 minutes. Provider timestamps show when prices were observed (IST for India, UTC elsewhere). Polling cannot eliminate upstream delays. The [indicator code](frontend/src/lib/indicators.ts) initializes RSI (14) and MACD (12, 26, 9) with earlier candles. The 1D chart uses hourly bars in UTC. Longer dashboard ranges use daily bars with exchange session dates.
 - **[NestJS](api-nest/src/stocks.service.ts)** validates listings, fetches market data and exposes one public API. The forecast and anomaly routes exclude the UTC fetch date to avoid incomplete sessions. Independent requests let the chart remain usable when a news or model request fails.
 - **[FastAPI](risk/server.py)** runs scikit-learn and ONNX Runtime on CPU. It caches results for repeated inputs and serializes forecast training within each process. The Vercel deployment exposes this service to the market API through a private binding.
 - **[PostgreSQL](api-nest/src/history-store.ts)** stores candles and coverage metadata in the full Docker stack. With `DATABASE_URL` configured, the API shares concurrent refreshes for the same series, updates both tables in one transaction and can return cached data marked `stale` after a provider failure.
