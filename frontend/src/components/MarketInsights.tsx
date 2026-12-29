@@ -12,7 +12,7 @@ type Headline = {
   label: Tone
   confidence: number
 }
-type Sentiment = { articles: Headline[]; counts: Record<Tone, number>; fetchedAt: string }
+export type Sentiment = { articles: Headline[]; counts: Record<Tone, number>; fetchedAt: string }
 type Session = {
   date: string
   change: number
@@ -21,7 +21,7 @@ type Session = {
   percentile: number
 }
 type Detection = { sessions: Session[]; trainingSessions: number; usesVolume: boolean; threshold: number }
-type ActivityResult = (Detection | { available: number; required: number }) & { stale: boolean }
+export type ActivityResult = (Detection | { available: number; required: number }) & { stale: boolean }
 
 function day(date: string) {
   return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })

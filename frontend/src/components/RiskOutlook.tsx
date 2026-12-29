@@ -14,10 +14,10 @@ type Outlook = {
   stale?: boolean
 }
 
-type Result = Outlook | { required: number; available: number }
+export type RiskResult = Outlook | { required: number; available: number }
 
 export function LiveRisk({ symbol, expanded = false }: { symbol: string; expanded?: boolean }) {
-  const request = useStockData<Result>(`/stocks/${encodeURIComponent(symbol)}/risk`, 300_000)
+  const request = useStockData<RiskResult>(`/stocks/${encodeURIComponent(symbol)}/risk`, 300_000)
   const data = request?.data
   return <section className="panel risk" aria-label="Risk Outlook">
     <div className="risk-title">
