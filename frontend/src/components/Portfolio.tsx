@@ -24,14 +24,14 @@ function parse(raw: string | null): Position[] {
   return []
 }
 
-export function Portfolio({ stock, select }: { stock?: StockQuote; select: (symbol: string) => void }) {
+export function Portfolio({ stock, select, standalone = false }: { stock?: StockQuote; select: (symbol: string) => void; standalone?: boolean }) {
   const saved = useSyncExternalStore(subscribe, read, () => null)
   const [temporary, setTemporary] = useState<Position[]>()
   const book = useMemo(() => temporary ?? parse(saved), [temporary, saved])
   const [base, setBase] = useState('USD')
   const [open, setOpen] = useState(false)
   const current = book.find(p => p.symbol === stock?.symbol)
-  const request = useStockData<Prices>(open && book.length ?
+  const request = useStockData<Prices>((open || standalone) && book.length ?
     '/stocks/portfolio?base=' + base + '&symbols=' + book.map(p => encodeURIComponent(p.symbol)).join(',') : null, 60000)
   function save(next: Position[]) {
     try {
@@ -42,11 +42,11 @@ export function Portfolio({ stock, select }: { stock?: StockQuote; select: (symb
   }
   function remove(symbol: string) { save(book.filter(p => p.symbol !== symbol)) }
   return <section className="panel pf" aria-label="Portfolio">
-    <button className="pf-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+    {!standalone && <button className="pf-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
       <Wallet size={17}/>Portfolio <span>{book.length} holdings</span><ChevronDown size={16}/>
-    </button>
-    {open && <div className="pf-body">
-      <p>Virtual holdings · Saved in this browser. Select a stock below or switch markets to add it here.</p>
+    </button>}
+    {(open || standalone) && <div className="pf-body">
+      <p>Virtual holdings · Saved in this browser. Select a stock in Markets or switch markets to add it here.</p>
       {temporary && <p role="alert">Storage unavailable. Changes last only until reload.</p>}
       <div className="pf-flex">
         {stock && <form className="pf-flex" key={stock.symbol + ':' + (current?.shares ?? '') + ':' + current?.cost}
