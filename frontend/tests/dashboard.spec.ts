@@ -135,7 +135,7 @@ test('workspace navigation, market selection and mobile sections', async ({ page
   await page.goto('/dashboard#overview')
   await page.getByRole('link', {name:/RELIANCE.NS/}).click()
   await expect(page.locator('.indices time')).toContainText('IST')
-  for (const name of ['Portfolio','AI Insights','Model Performance','Settings','Stock Screener','Backtesting','AI Assistant']) {
+  for (const name of ['Portfolio','AI Insights','Model Performance','Settings','AI Assistant','Stock Screener','Backtesting']) {
     await page.getByRole('navigation').getByRole('link', {name}).click()
     await expect(page.getByRole('heading', {name,exact:true})).toBeVisible()
   }
@@ -144,6 +144,45 @@ test('workspace navigation, market selection and mobile sections', async ({ page
   await page.getByRole('button',{name:/Sections/}).click()
   await page.getByRole('navigation').getByText('Markets').click()
   await expect(page.getByRole('heading',{name:'Recent candles'})).toBeVisible()
+})
+
+test('research chat uses the selected stock, linked news, comparisons and local holdings', async ({page}) => {
+  await page.goto('/dashboard#assistant')
+  const input = page.getByLabel('Ask about stocks')
+  const log = page.getByRole('log')
+  await expect(page.locator('.assistant aside')).toContainText('AAPL')
+  await input.fill('Reliance news')
+  await input.press('Enter')
+  await expect(log.getByRole('link')).toContainText('RELIANCE.NS reports higher earnings')
+  await expect(page.getByLabel('Selected listing')).toHaveValue('RELIANCE.NS')
+  await input.fill('What about SAP.DE?')
+  await input.press('Enter')
+  await expect(log.getByRole('link').last()).toContainText('SAP.DE reports higher earnings')
+  await page.getByRole('button',{name:'Any unusual activity?'}).click()
+  await expect(log).toContainText('3.2× volume')
+  await page.getByRole('button',{name:'Compare AAPL and SAP.DE risk'}).click()
+  await expect(log.getByText(/Insufficient history/)).toHaveCount(2)
+  await page.getByRole('button',{name:'My portfolio in INR'}).click()
+  await expect(log.getByRole('link',{name:/Open Portfolio/})).toHaveAttribute('href','#portfolio')
+  await page.getByRole('button',{name:'Clear chat'}).click()
+  await expect(log).not.toContainText('Insufficient history')
+  await page.setViewportSize({width:375,height:812})
+  await page.getByRole('button',{name:'Switch to light mode'}).click()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+})
+
+test('research chat rejects unknown tickers and recovers from unavailable feeds', async ({page}) => {
+  await page.route('**/api/v1/stocks/AAPL/risk', r => r.fulfill({status:503}))
+  await page.goto('/dashboard#assistant')
+  await expect(page.locator('.assistant aside')).toContainText('AAPL')
+  await page.getByRole('button',{name:'What is the five-session risk?'}).click()
+  await expect(page.getByRole('log')).toContainText('Data unavailable')
+  await page.getByLabel('Ask about stocks').fill('ZZZZ news')
+  await page.getByLabel('Ask about stocks').press('Enter')
+  await expect(page.getByRole('log')).toContainText('outside the current watchlist')
+  await page.getByLabel('Ask about stocks').fill('zzzz news')
+  await page.getByLabel('Ask about stocks').press('Enter')
+  await expect(page.getByRole('log')).toContainText('couldn’t match')
 })
 
 test('index refresh preserves the previous level during a partial outage', async ({page}) => {
