@@ -44,9 +44,15 @@ The dashboard opens in Markets. Use the navigation bar (Sections on small screen
 | AI Insights | Forecasts, FinBERT and Isolation Forest | SHAP explanations, prediction intervals and market-specific anomaly calibration |
 | Stock Screener | Work in progress | Filter by volatility, RSI, volume and sentiment |
 | Backtesting | Work in progress | Compare trading strategies, benchmarks, transaction costs and drawdowns |
-| AI Assistant | Work in progress | Retrieval with pgvector, cited news and financial tools for portfolio questions |
+| AI Assistant | Research chat with linked news, model results, comparisons and portfolio risk | Semantic retrieval with pgvector and open-ended follow-ups |
 | Model Performance | Per-listing forecast backtests and model selection errors | Prediction archive, cross-market leaderboard, model drift and alerts |
 | Settings | Theme preferences and refresh information | Authentication, synced watchlists, currency preferences and notifications |
+
+### AI Assistant
+
+Open **AI Assistant** at `/dashboard#assistant`. Try “Compare AAPL and SAP.DE risk”, “Reliance news”, “What about AAPL?” or “Review my portfolio in INR”. A single named listing becomes the selection for follow-ups. For other stocks, find the listing in Markets first.
+
+The browser matches supported questions to market API requests using rules. It formats results from the volatility models, FinBERT and Isolation Forest without a generative model or an additional API key. The chat keeps the latest 20 turns in memory until you clear it or leave the section. Only the requested symbols and reporting currency are needed by the portfolio API. Share counts, costs and question text stay in the browser. Portfolio answers default to USD and use a 0% risk-free rate for Sharpe.
 
 ### Engineering milestones
 
