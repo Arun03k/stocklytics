@@ -1,6 +1,24 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createApp } from '../dist/app.js';
+import { YahooFinance } from '../dist/yahoo-finance.js';
+
+test('Yahoo accepts the euro alias only for matching USD-to-EUR currency data', async t => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const meta = { symbol: 'EUR=X', currency: 'EUR', instrumentType: 'CURRENCY', exchangeTimezoneName: 'Europe/London' };
+  globalThis.fetch = async () => Response.json({ chart: { result: [{
+    meta, timestamp: [1700000000],
+    indicators: { quote: [{ open: [0.93], high: [0.94], low: [0.92], close: [0.93] }] },
+  }] } });
+  const load = () => new YahooFinance().chart('USDEUR=X', '1y', '1d');
+  assert.equal((await load()).candles[0].close, 0.93);
+  meta.currency = 'INR';
+  await assert.rejects(load(), /Invalid Yahoo Finance market metadata/);
+  meta.currency = 'EUR';
+  meta.symbol = 'EURUSD=X';
+  await assert.rejects(load(), /Invalid Yahoo Finance market metadata/);
+});
 
 test('Yahoo Finance serves three markets with local currencies and trading-session dates', async (t) => {
   const fixtures = new Map([

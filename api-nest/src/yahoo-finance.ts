@@ -60,7 +60,9 @@ export class YahooFinance {
     const index = Object.values(benchmarks).flat().find(item => item.symbol === symbol);
     const fx = /^USD([A-Z]{3})=X$/.exec(symbol)?.[1];
     const currency = fx ?? index?.currency ?? listing(symbol)?.currency;
-    if (meta.symbol !== symbol || !currency || meta.currency !== currency ||
+    // Yahoo also identifies its USD-to-EUR series by the short ticker EUR=X.
+    const euroAlias = symbol === 'USDEUR=X' && meta.symbol === 'EUR=X' && meta.instrumentType === 'CURRENCY';
+    if ((meta.symbol !== symbol && !euroAlias) || !currency || meta.currency !== currency ||
       (meta.instrumentType !== undefined && meta.instrumentType !== (fx ? 'CURRENCY' : index ? 'INDEX' : 'EQUITY')) ||
       typeof meta.exchangeTimezoneName !== 'string') {
       throw new BadGatewayException('Invalid Yahoo Finance market metadata.');
